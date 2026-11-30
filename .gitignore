@@ -56,4 +56,14 @@ documentacion/evidencias/*_app_monitoreo*.txt
 documentacion/evidencias/*_dashboard_vivo.txt
 documentacion/evidencias/*_dashboard_esp32.txt
 
-.agents/
+# --- Añadido 30-11-2026: más datos locales y salidas generadas ---------
+# Perfiles y sesiones de pruebas experimentales y de demostración (datos fisiológicos reales)
+registros_pruebas_exp/
+registros_demo*/
+# Evidencias crudas locales de las pruebas físicas (se publican solo resúmenes anonimizados)
+documentacion/evidencias/*_REAL*
+# Salidas generadas al ejecutar simulaciones y diagnósticos
+evidencias_simulacion/
+salida_*.txt
+costo_sim.json
+respaldo_pre_*/
