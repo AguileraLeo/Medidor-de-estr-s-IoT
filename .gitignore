@@ -55,3 +55,5 @@ node_modules/
 documentacion/evidencias/*_app_monitoreo*.txt
 documentacion/evidencias/*_dashboard_vivo.txt
 documentacion/evidencias/*_dashboard_esp32.txt
+
+.agents/

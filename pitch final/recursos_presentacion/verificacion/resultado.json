@@ -1,0 +1,131 @@
+[
+  {
+    "name": "19 slides and 14 populated scripts",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Images embedded and decoded",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Chart has accessible table",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Script duration 760 seconds",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Desktop no clipped content",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "Arrow and hash navigation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "End reaches D14",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Script opens with presenter text",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Notes follow navigation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Escape closes dialog",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Index has all sections",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Index reaches historical record",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Historical values selectable",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Chart keyboard navigation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Zoom labels simulation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Clock starts and pauses",
+    "ok": true,
+    "detail": {
+      "elapsed": 1.2045,
+      "clockRunning": false,
+      "active": "H1"
+    }
+  },
+  {
+    "name": "Clock resets without navigation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Presentation mode makes controls inert",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Escape restores controls",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Reduced motion disables animation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "mobile no horizontal overflow",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "landscape no horizontal overflow",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "tablet no horizontal overflow",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "No runtime exceptions",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "No external requests",
+    "ok": true,
+    "detail": []
+  }
+]
