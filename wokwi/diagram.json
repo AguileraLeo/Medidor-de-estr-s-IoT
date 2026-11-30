@@ -1,0 +1,709 @@
+{
+  "version": 1,
+  "author": "Proyecto Medidor de Estres IoT con MQTT (layout reorganizado)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_title",
+      "top": -410,
+      "left": -470,
+      "attrs": {
+        "text": "MEDIDOR DE ESTRES IoT - ESP32 + Wi-Fi/MQTT  (indice EXPERIMENTAL, no es diagnostico medico)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_in",
+      "top": -378,
+      "left": -470,
+      "attrs": {
+        "text": "ENTRADAS SIMULADAS (MAX30102 y GSR no existen en Wokwi)"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_gsr",
+      "top": -260,
+      "left": -455,
+      "attrs": {
+        "value": "131"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_spo2",
+      "top": -260,
+      "left": -320,
+      "attrs": {
+        "value": "887"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_hr",
+      "top": -260,
+      "left": -185,
+      "attrs": {
+        "value": "234"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_gsr",
+      "top": -340,
+      "left": -462,
+      "attrs": {
+        "text": "GSR 0.5-20uS"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_gsr2",
+      "top": -318,
+      "left": -440,
+      "attrs": {
+        "text": "GPIO32"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_spo2",
+      "top": -340,
+      "left": -327,
+      "attrs": {
+        "text": "SpO2 85-100%"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_spo22",
+      "top": -318,
+      "left": -305,
+      "attrs": {
+        "text": "GPIO35"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_hr",
+      "top": -340,
+      "left": -190,
+      "attrs": {
+        "text": "Pulso 40-180"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_hr2",
+      "top": -318,
+      "left": -170,
+      "attrs": {
+        "text": "GPIO34"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_leds",
+      "top": 92,
+      "left": -470,
+      "attrs": {
+        "text": "INDICADORES (220 ohm)"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_blue",
+      "top": 115,
+      "left": -300,
+      "attrs": {
+        "color": "blue"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": 129.3,
+      "left": -225,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_led_blue",
+      "top": 127,
+      "left": -455,
+      "attrs": {
+        "text": "MQTT  GPIO33"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 165,
+      "left": -300,
+      "attrs": {
+        "color": "red"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 179.3,
+      "left": -225,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_led_red",
+      "top": 177,
+      "left": -455,
+      "attrs": {
+        "text": "ALERTA GPIO25"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 215,
+      "left": -300,
+      "attrs": {
+        "color": "green"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 229.3,
+      "left": -225,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_led_green",
+      "top": 227,
+      "left": -455,
+      "attrs": {
+        "text": "NORMAL GPIO26"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_btn",
+      "top": 280,
+      "left": -462,
+      "attrs": {
+        "text": "RECALIBRAR"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_btn2",
+      "top": 298,
+      "left": -455,
+      "attrs": {
+        "text": "GPIO14"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cal",
+      "top": 330,
+      "left": -455,
+      "attrs": {
+        "color": "yellow",
+        "label": "CAL"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sw",
+      "top": 280,
+      "left": -330,
+      "attrs": {
+        "text": "RED GPIO27"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sw2",
+      "top": 298,
+      "left": -345,
+      "attrs": {
+        "text": "izq=ON der=CORTE"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_net",
+      "top": 330,
+      "left": -280,
+      "attrs": {
+        "value": ""
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": 27,
+      "left": 184,
+      "attrs": {},
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_mpu",
+      "top": -2,
+      "left": 200,
+      "attrs": {
+        "text": "MPU6050 movimiento"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_mpu2",
+      "top": 40,
+      "left": 262,
+      "attrs": {
+        "text": "I2C 0x68"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_mpu3",
+      "top": 57,
+      "left": 262,
+      "attrs": {
+        "text": "SDA 21 / SCL 22"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 130,
+      "left": 200,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_bz",
+      "top": 170,
+      "left": 330,
+      "attrs": {
+        "text": "BUZZER GPIO23"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": -160,
+      "left": 300,
+      "attrs": {
+        "temperature": "33"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pull",
+      "top": -156,
+      "left": 325.65,
+      "attrs": {
+        "value": "4700"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ds",
+      "top": -232,
+      "left": 228,
+      "attrs": {
+        "text": "DS18B20 temp. piel GPIO4"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pull",
+      "top": -150,
+      "left": 372,
+      "attrs": {
+        "text": "4.7k"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_leg",
+      "top": 448,
+      "left": -470,
+      "attrs": {
+        "text": "Cables: rojo = 3V3 | negro = GND | color = senal de cada componente"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot_hr:SIG",
+      "esp:34",
+      "orange",
+      [
+        "v258.7"
+      ]
+    ],
+    [
+      "pot_spo2:SIG",
+      "esp:35",
+      "purple",
+      [
+        "v268.3"
+      ]
+    ],
+    [
+      "pot_gsr:SIG",
+      "esp:32",
+      "cyan",
+      [
+        "v277.9"
+      ]
+    ],
+    [
+      "pot_gsr:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v7.5",
+        "h-64",
+        "v606",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "pot_spo2:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v7.5",
+        "h-53.7",
+        "v-88",
+        "h-145.3",
+        "v694",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "pot_hr:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v7.5",
+        "h-53.7",
+        "v-88",
+        "h-280.3",
+        "v694",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "pot_gsr:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v13.5",
+        "h51.3",
+        "v-107",
+        "h339.7",
+        "v313.8"
+      ]
+    ],
+    [
+      "pot_spo2:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v13.5",
+        "h51.3",
+        "v-107",
+        "h204.7",
+        "v313.8"
+      ]
+    ],
+    [
+      "pot_hr:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v13.5",
+        "h121",
+        "v206.8"
+      ]
+    ],
+    [
+      "led_blue:A",
+      "r_blue:1",
+      "blue",
+      []
+    ],
+    [
+      "r_blue:2",
+      "esp:33",
+      "blue",
+      [
+        "h76.2",
+        "v-39"
+      ]
+    ],
+    [
+      "led_blue:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v18",
+        "h-227",
+        "v259",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "led_red:A",
+      "r_red:1",
+      "red",
+      []
+    ],
+    [
+      "r_red:2",
+      "esp:25",
+      "red",
+      [
+        "h86.2",
+        "v-79.4"
+      ]
+    ],
+    [
+      "led_red:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v18",
+        "h-227",
+        "v209",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "led_green:A",
+      "r_green:1",
+      "green",
+      []
+    ],
+    [
+      "r_green:2",
+      "esp:26",
+      "green",
+      [
+        "h96.2",
+        "v-119.8"
+      ]
+    ],
+    [
+      "led_green:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v18",
+        "h-227",
+        "v159",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "sw_net:1",
+      "esp:GND.1",
+      "black",
+      [
+        "h-16.5",
+        "v-46",
+        "h-200",
+        "v104",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "sw_net:2",
+      "esp:27",
+      "gray",
+      [
+        "v14",
+        "h204",
+        "v-253.2"
+      ]
+    ],
+    [
+      "btn_cal:1.l",
+      "esp:GND.1",
+      "black",
+      [
+        "h-35",
+        "v79",
+        "h470",
+        "v-268.4"
+      ]
+    ],
+    [
+      "btn_cal:2.l",
+      "esp:14",
+      "yellow",
+      [
+        "h-15",
+        "v33",
+        "h420",
+        "v-260.6"
+      ]
+    ],
+    [
+      "temp1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v50.9",
+        "h-145.5",
+        "v88.8"
+      ]
+    ],
+    [
+      "temp1:DQ",
+      "esp:4",
+      "gold",
+      [
+        "v370.9",
+        "h-209.1",
+        "v-116"
+      ]
+    ],
+    [
+      "temp1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h15.3",
+        "v-89.1",
+        "h-355",
+        "v228.8"
+      ]
+    ],
+    [
+      "r_pull:1",
+      "esp:3V3",
+      "red",
+      [
+        "v-20",
+        "h-370",
+        "v228.8"
+      ]
+    ],
+    [
+      "r_pull:2",
+      "temp1:DQ",
+      "gold",
+      [
+        "v41.2",
+        "h-39.9"
+      ]
+    ],
+    [
+      "imu1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h-15",
+        "v-224",
+        "h-200",
+        "v228.8"
+      ]
+    ],
+    [
+      "imu1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-50",
+        "v-4.8"
+      ]
+    ],
+    [
+      "imu1:SCL",
+      "esp:22",
+      "blue",
+      [
+        "h-60",
+        "v4.8"
+      ]
+    ],
+    [
+      "imu1:SDA",
+      "esp:21",
+      "green",
+      [
+        "h-45",
+        "v24"
+      ]
+    ],
+    [
+      "bz1:1",
+      "esp:GND.3",
+      "black",
+      [
+        "v18",
+        "h-115",
+        "v-145.6"
+      ]
+    ],
+    [
+      "bz1:2",
+      "esp:23",
+      "magenta",
+      [
+        "v8",
+        "h55",
+        "v-106",
+        "h-167",
+        "v-77.6"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

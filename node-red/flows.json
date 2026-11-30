@@ -1,0 +1,651 @@
+[
+ {
+  "id": "a1b2c3d400000001",
+  "type": "tab",
+  "label": "Medidor de Estrés IoT",
+  "disabled": false,
+  "info": "Flujo rehecho a partir del README del proyecto. Suscrito a broker.hivemq.com, tópicos medidor-estres-iot/esp32-01/#"
+ },
+ {
+  "id": "a1b2c3d400000002",
+  "type": "mqtt-broker",
+  "name": "HiveMQ público",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "closeTopic": "",
+  "willTopic": ""
+ },
+ {
+  "id": "a1b2c3d400000003",
+  "type": "ui_tab",
+  "name": "Medidor de Estrés IoT",
+  "icon": "dashboard",
+  "order": 1,
+  "disabled": false,
+  "hidden": false
+ },
+ {
+  "id": "a1b2c3d400000004",
+  "type": "ui_group",
+  "name": "Estado del dispositivo",
+  "tab": "a1b2c3d400000003",
+  "order": 1,
+  "disp": true,
+  "width": "6",
+  "collapse": false
+ },
+ {
+  "id": "a1b2c3d400000005",
+  "type": "ui_group",
+  "name": "Índice de estrés (experimental)",
+  "tab": "a1b2c3d400000003",
+  "order": 2,
+  "disp": true,
+  "width": "6",
+  "collapse": false
+ },
+ {
+  "id": "a1b2c3d400000006",
+  "type": "ui_group",
+  "name": "Señales (* = simuladas)",
+  "tab": "a1b2c3d400000003",
+  "order": 3,
+  "disp": true,
+  "width": "6",
+  "collapse": false
+ },
+ {
+  "id": "a1b2c3d400000007",
+  "type": "ui_group",
+  "name": "Tendencias",
+  "tab": "a1b2c3d400000003",
+  "order": 4,
+  "disp": true,
+  "width": "12",
+  "collapse": false
+ },
+ {
+  "id": "a1b2c3d400000008",
+  "type": "ui_group",
+  "name": "Control",
+  "tab": "a1b2c3d400000003",
+  "order": 5,
+  "disp": true,
+  "width": "6",
+  "collapse": false
+ },
+ {
+  "id": "a1b2c3d400000017",
+  "type": "mqtt in",
+  "name": "datos (JSON cada 1 s)",
+  "topic": "medidor-estres-iot/esp32-01/datos",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "a1b2c3d400000002",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "wires": [
+   [
+    "a1b2c3d400000009"
+   ]
+  ],
+  "x": 150,
+  "y": 140,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000009",
+  "type": "function",
+  "name": "Validar JSON",
+  "outputs": 1,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "func": "let d;\ntry { d = JSON.parse(msg.payload); } catch (e) {\n    node.warn('JSON inválido descartado: ' + String(msg.payload).slice(0, 80));\n    node.status({fill:'red', shape:'ring', text:'JSON inválido descartado'});\n    return null;\n}\nconst ok = d && typeof d.indice_estres === 'number' && typeof d.estado === 'string'\n        && typeof d.hr_lpm === 'number' && typeof d.gsr_us === 'number';\nif (!ok) {\n    node.warn('Mensaje con formato distinto al documentado: descartado');\n    node.status({fill:'red', shape:'ring', text:'formato inválido descartado'});\n    return null;\n}\nnode.status({fill:'green', shape:'dot', text:d.estado + ' · ' + d.indice_estres.toFixed(1) + ' %'});\nmsg.payload = d;\nreturn msg;",
+  "wires": [
+   [
+    "a1b2c3d40000000a",
+    "a1b2c3d40000000b",
+    "a1b2c3d40000000c"
+   ]
+  ],
+  "x": 380,
+  "y": 140,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000b",
+  "type": "debug",
+  "name": "JSON recibido",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "wires": [],
+  "x": 600,
+  "y": 80,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000c",
+  "type": "trigger",
+  "name": "Vigía 5 s",
+  "op1": "Recibiendo datos",
+  "op2": "SIN DATOS > 5 s",
+  "op1type": "str",
+  "op2type": "str",
+  "duration": "5",
+  "extend": true,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "wires": [
+   [
+    "a1b2c3d400000015"
+   ]
+  ],
+  "x": 600,
+  "y": 200,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000a",
+  "type": "function",
+  "name": "Repartir a widgets",
+  "outputs": 8,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "func": "const d = msg.payload;\nconst est = d.estado === 'CALIBRANDO' ? 'CALIBRANDO ' + d.calibracion_pct + ' %' : d.estado;\nconst extra = (d.movimiento ? ' · movimiento' : '') + (d.muestras_offline ? ' · ' + d.muestras_offline + ' muestras sin red' : '');\nreturn [\n  {payload: d.indice_estres},\n  {payload: d.hr_lpm},\n  {payload: d.spo2_pct},\n  {payload: d.gsr_us},\n  {payload: d.temp_c},\n  {payload: est + extra},\n  [{topic:'Índice %', payload:d.indice_estres}, {topic:'Entrar ALERTA (75)', payload:75}, {topic:'Salir ALERTA (65)', payload:65}],\n  [{topic:'Pulso (lpm)*', payload:d.hr_lpm}, {topic:'RMSSD (ms)*', payload:d.hrv_rmssd_ms}]\n];",
+  "wires": [
+   [
+    "a1b2c3d40000000d"
+   ],
+   [
+    "a1b2c3d40000000e"
+   ],
+   [
+    "a1b2c3d40000000f"
+   ],
+   [
+    "a1b2c3d400000010"
+   ],
+   [
+    "a1b2c3d400000011"
+   ],
+   [
+    "a1b2c3d400000012"
+   ],
+   [
+    "a1b2c3d400000013"
+   ],
+   [
+    "a1b2c3d400000014"
+   ]
+  ],
+  "x": 620,
+  "y": 320,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000d",
+  "type": "ui_gauge",
+  "name": "Índice",
+  "group": "a1b2c3d400000005",
+  "order": 1,
+  "width": "6",
+  "height": "4",
+  "gtype": "gage",
+  "title": "Índice de estrés",
+  "label": "%",
+  "format": "{{value | number:1}}",
+  "min": 0,
+  "max": 100,
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ],
+  "seg1": "65",
+  "seg2": "75",
+  "diff": false,
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 240,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000e",
+  "type": "ui_gauge",
+  "name": "Pulso",
+  "group": "a1b2c3d400000006",
+  "order": 1,
+  "width": "3",
+  "height": "3",
+  "gtype": "gage",
+  "title": "Pulso*",
+  "label": "lpm",
+  "format": "{{value | number:0}}",
+  "min": 40,
+  "max": 180,
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ],
+  "seg1": "",
+  "seg2": "",
+  "diff": false,
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 280,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000000f",
+  "type": "ui_gauge",
+  "name": "SpO2",
+  "group": "a1b2c3d400000006",
+  "order": 2,
+  "width": "3",
+  "height": "3",
+  "gtype": "gage",
+  "title": "SpO₂*",
+  "label": "%",
+  "format": "{{value | number:1}}",
+  "min": 85,
+  "max": 100,
+  "colors": [
+   "#ca3838",
+   "#e6e600",
+   "#00b500"
+  ],
+  "seg1": "90",
+  "seg2": "94",
+  "diff": false,
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 320,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000010",
+  "type": "ui_gauge",
+  "name": "GSR",
+  "group": "a1b2c3d400000006",
+  "order": 3,
+  "width": "3",
+  "height": "3",
+  "gtype": "gage",
+  "title": "GSR*",
+  "label": "µS",
+  "format": "{{value | number:1}}",
+  "min": 0,
+  "max": 20,
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ],
+  "seg1": "",
+  "seg2": "",
+  "diff": false,
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 360,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000011",
+  "type": "ui_gauge",
+  "name": "Temperatura",
+  "group": "a1b2c3d400000006",
+  "order": 4,
+  "width": "3",
+  "height": "3",
+  "gtype": "gage",
+  "title": "Temp. piel",
+  "label": "°C",
+  "format": "{{value | number:1}}",
+  "min": 25,
+  "max": 40,
+  "colors": [
+   "#2b6cb0",
+   "#00b500",
+   "#e6e600"
+  ],
+  "seg1": "",
+  "seg2": "",
+  "diff": false,
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 400,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000012",
+  "type": "ui_text",
+  "group": "a1b2c3d400000004",
+  "order": 2,
+  "width": "6",
+  "height": "1",
+  "name": "Estado",
+  "label": "Estado del sistema",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 440,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000015",
+  "type": "ui_text",
+  "group": "a1b2c3d400000004",
+  "order": 3,
+  "width": "6",
+  "height": "1",
+  "name": "Datos",
+  "label": "Datos",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "className": "",
+  "wires": [],
+  "x": 900,
+  "y": 200,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000013",
+  "type": "ui_chart",
+  "name": "Índice vs umbrales",
+  "group": "a1b2c3d400000007",
+  "order": 1,
+  "width": "6",
+  "height": "5",
+  "label": "Índice vs histéresis (75 / 65)",
+  "chartType": "line",
+  "legend": "true",
+  "xformat": "HH:mm:ss",
+  "interpolate": "linear",
+  "nodata": "esperando datos…",
+  "dot": false,
+  "ymin": "0",
+  "ymax": "100",
+  "removeOlder": "2",
+  "removeOlderPoints": "",
+  "removeOlderUnit": "60",
+  "cutout": 0,
+  "useOneColor": false,
+  "useUTC": false,
+  "colors": [
+   "#1f77b4",
+   "#ca3838",
+   "#00b500",
+   "#ff7f0e",
+   "#9467bd",
+   "#8c564b",
+   "#e377c2",
+   "#7f7f7f",
+   "#bcbd22"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "",
+  "wires": [
+   []
+  ],
+  "x": 920,
+  "y": 480,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000014",
+  "type": "ui_chart",
+  "name": "HR y RMSSD",
+  "group": "a1b2c3d400000007",
+  "order": 2,
+  "width": "6",
+  "height": "5",
+  "label": "Pulso y variabilidad (simulados)",
+  "chartType": "line",
+  "legend": "true",
+  "xformat": "HH:mm:ss",
+  "interpolate": "linear",
+  "nodata": "esperando datos…",
+  "dot": false,
+  "ymin": "",
+  "ymax": "",
+  "removeOlder": "2",
+  "removeOlderPoints": "",
+  "removeOlderUnit": "60",
+  "cutout": 0,
+  "useOneColor": false,
+  "useUTC": false,
+  "colors": [
+   "#1f77b4",
+   "#ca3838",
+   "#00b500",
+   "#ff7f0e",
+   "#9467bd",
+   "#8c564b",
+   "#e377c2",
+   "#7f7f7f",
+   "#bcbd22"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "",
+  "wires": [
+   []
+  ],
+  "x": 920,
+  "y": 520,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001a",
+  "type": "mqtt in",
+  "name": "estado (online / LWT offline)",
+  "topic": "medidor-estres-iot/esp32-01/estado",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "a1b2c3d400000002",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "wires": [
+   [
+    "a1b2c3d400000018"
+   ]
+  ],
+  "x": 160,
+  "y": 600,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000018",
+  "type": "function",
+  "name": "Conexión",
+  "outputs": 2,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "func": "const on = String(msg.payload).trim() === 'online';\nconst txt = on ? 'EN LÍNEA' : 'DESCONECTADO (LWT)';\nnode.status({fill: on ? 'green' : 'red', shape:'dot', text: txt});\nconst toast = on ? null : {payload: 'El ESP32 se desconectó (último testamento del broker)', topic: 'Conexión'};\nreturn [{payload: txt}, toast];",
+  "wires": [
+   [
+    "a1b2c3d400000019"
+   ],
+   [
+    "a1b2c3d400000016"
+   ]
+  ],
+  "x": 400,
+  "y": 600,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000019",
+  "type": "ui_text",
+  "group": "a1b2c3d400000004",
+  "order": 1,
+  "width": "6",
+  "height": "1",
+  "name": "Conexión ESP32",
+  "label": "Conexión ESP32",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "className": "",
+  "wires": [],
+  "x": 640,
+  "y": 580,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001d",
+  "type": "mqtt in",
+  "name": "alerta (cambio de estado)",
+  "topic": "medidor-estres-iot/esp32-01/alerta",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "a1b2c3d400000002",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "wires": [
+   [
+    "a1b2c3d40000001b"
+   ]
+  ],
+  "x": 150,
+  "y": 680,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001b",
+  "type": "function",
+  "name": "Evento → aviso",
+  "outputs": 2,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "func": "let e; try { e = JSON.parse(msg.payload); } catch (x) { node.warn('Evento inválido descartado'); return null; }\nif (e.evento === 'ALERTA') {\n  return [{topic:'ALERTA', payload:'Índice ' + e.indice_estres + ' % sobre 75 %: alerta activada'}, {payload:'Alerta de estrés'}];\n}\nif (e.desde === 'ALERTA') return [{topic:'Fin de alerta', payload:'Índice ' + e.indice_estres + ' % bajo 65 %: vuelve a NORMAL'}, null];\nreturn [{topic:'Estado', payload:'Nuevo estado: ' + e.evento}, null];",
+  "wires": [
+   [
+    "a1b2c3d400000016"
+   ],
+   [
+    "a1b2c3d40000001c"
+   ]
+  ],
+  "x": 400,
+  "y": 680,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d400000016",
+  "type": "ui_toast",
+  "position": "top right",
+  "displayTime": "6",
+  "highlight": "",
+  "sendall": true,
+  "outputs": 0,
+  "ok": "OK",
+  "cancel": "",
+  "raw": false,
+  "className": "",
+  "topic": "",
+  "name": "Notificación",
+  "wires": [],
+  "x": 660,
+  "y": 660,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001c",
+  "type": "ui_audio",
+  "name": "Alerta sonora",
+  "group": "a1b2c3d400000004",
+  "voice": "",
+  "always": true,
+  "wires": [],
+  "x": 650,
+  "y": 720,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001f",
+  "type": "ui_button",
+  "name": "Recalibrar",
+  "group": "a1b2c3d400000008",
+  "order": 1,
+  "width": "6",
+  "height": "1",
+  "passthru": false,
+  "label": "Recalibrar línea base",
+  "tooltip": "Publica 'recalibrar' en medidor-estres-iot/esp32-01/cmd",
+  "color": "",
+  "bgcolor": "",
+  "className": "",
+  "icon": "",
+  "payload": "recalibrar",
+  "payloadType": "str",
+  "topic": "",
+  "topicType": "str",
+  "wires": [
+   [
+    "a1b2c3d40000001e"
+   ]
+  ],
+  "x": 160,
+  "y": 780,
+  "z": "a1b2c3d400000001"
+ },
+ {
+  "id": "a1b2c3d40000001e",
+  "type": "mqtt out",
+  "name": "cmd",
+  "topic": "medidor-estres-iot/esp32-01/cmd",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "a1b2c3d400000002",
+  "wires": [],
+  "x": 400,
+  "y": 780,
+  "z": "a1b2c3d400000001"
+ }
+]

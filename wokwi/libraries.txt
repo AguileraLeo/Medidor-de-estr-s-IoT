@@ -1,0 +1,4 @@
+# Librerías del Library Manager de Wokwi
+PubSubClient
+OneWire
+DallasTemperature
