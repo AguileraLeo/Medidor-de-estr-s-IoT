@@ -1,0 +1,931 @@
+"""app_monitoreo.py - Medidor de Estrés IoT: participantes, prueba inicial, monitoreo continuo e historial.
+FASE 2 (29-11-2026). Se ejecuta en el PC. Archivo NUEVO: no modifica nada validado.
+
+Reutiliza (importa, sin modificarlos):
+  - dashboard/puente_serial_vivo.py  -> conexión raw REPL con el ESP32, parada con Ctrl+C sin reinicio,
+                                         lectura de las líneas VIVO (validado 29-11 01:14, 61/61).
+  - esp32-micropython/pruebas/prueba_dashboard_vivo.py -> se ejecuta tal cual en el ESP32
+                                         (algoritmo de pulso y DS18B20 validados; LED 18/19/21 siempre en 0).
+
+Almacenamiento LOCAL (archivos JSON administrados por Python, sin servicios externos):
+  registros_participantes/participantes.json            perfiles {id, nombre, creado, verificacion}
+  registros_participantes/sesiones/<id>/<sesion>.json   series reales de BPM y temperatura
+  (una sesión de 1 h ocupa ~70 KB; el almacenamiento del navegador tiene ~5 MB y depende del navegador)
+  La prueba inicial NO se guarda como sesión: solo su confirmación en el perfil.
+
+Uso (Python 3.13 del proyecto, tiene pyserial):
+  python app_monitoreo.py                       # ESP32 real en COM3 (se conecta solo al pulsar "Conectar ESP32")
+  python app_monitoreo.py --simulacion --datos CARPETA [--duracion-prueba 12]
+        # PRUEBAS EN EL PC: datos SIMULADOS, guardados en otra carpeta y marcados como "simulacion"
+Abrir http://127.0.0.1:8765/
+"""
+
+import argparse
+import datetime
+import json
+import math
+import os
+import queue
+import random
+import re
+import secrets
+import sys
+import threading
+import time
+import unicodedata
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+CARPETA = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, CARPETA)
+import puente_serial_vivo as base          # noqa: E402  (reutiliza la comunicación validada)
+
+PROYECTO = base.PROYECTO
+DATOS_REALES = os.path.join(PROYECTO, "registros_participantes")
+HTML = os.path.join(CARPETA, "app_monitoreo.html")
+CSS = os.path.join(CARPETA, "app_monitoreo.css")
+
+# ---------------- Criterios (PROPUESTA, a confirmar por el equipo) ----------------
+PRUEBA_S = 60                  # Duración de la prueba inicial
+CONTEO_S = 30                  # Conteo manual en los primeros 30 s
+MIN_FRACCION_PANELES = 0.75    # Apto si >= 75 % de los paneles de 5 s tienen BPM válido (9 de 12)
+MIN_FRACCION_TEMP = 0.90       # ... y >= 90 % de las líneas traen temperatura válida
+MIN_FRACCION_LINEAS = 0.90     # ... y llegaron >= 90 % de las líneas esperadas (sin cortes)
+BPM_VIGENTE_MS = 6500          # Un BPM solo es "actual" si su panel tiene <= 6,5 s
+HUECO_S = 3.0                  # Sin línea en 3 s = pérdida de conexión
+GUARDADO_PARCIAL_S = 30        # La sesión en curso se respalda cada 30 s
+CONFIRMACION_BORRADO = "BORRAR TODO"
+APAGAR = threading.Event()     # /api/apagar o Ctrl+C: cierre seguro
+
+# ---------------- Verificación de señal ANTES de la prueba (29-11) ----------------
+# Solo LEE lo que ya envía el ESP32 (bpm, cal, var de cada panel de 5 s). No cambia UMBRAL ni RANGO_MINIMO.
+PANELES_VALIDOS_PARA_INICIAR = 2   # "Iniciar prueba" se habilita con 2 paneles válidos consecutivos y recientes
+PANEL_RECIENTE_S = BPM_VIGENTE_MS / 1000   # el último panel debe tener <= 6,5 s
+SEPARACION_MAX_PANELES_S = 7.5     # dos paneles consecutivos llegan cada 5 s; más separación = hubo un corte
+# ---------------- Sincronización de la prueba con los paneles del ESP32 (29-11) ----------------
+# Cada panel resume los 5 s ANTERIORES a su llegada. La prueba se alinea así:
+#   panel A llega  -> empieza la preparación de 5 s (la cuenta regresiva)
+#   panel B llega  -> resume justo la preparación (NO se cuenta); inicia la medición (t = 0)
+#   paneles B+1 ... B+12 -> los 12 paneles de los 60 s (cada uno con datos posteriores al inicio)
+PANEL_S = 5                        # el ESP32 envía un panel de BPM cada 5 s
+TOLERANCIA_SINC_S = 1.5            # un panel que llega más de 1,5 s fuera de su tiempo = sincronización perdida
+
+
+def leer_rango_minimo_esp32():
+    """RANGO_MINIMO del programa del ESP32, SOLO para mostrarlo como referencia (no se usa para decidir)."""
+    try:
+        with open(base.SCRIPT_ESP32, encoding="utf-8") as f:
+            m = re.search(r"^RANGO_MINIMO\s*=\s*(\d+)", f.read(), re.M)
+        return int(m.group(1)) if m else None
+    except OSError:
+        return None
+
+
+RANGO_MINIMO_ESP32 = leer_rango_minimo_esp32()
+
+
+def ahora_iso():
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+
+def escribir_json(ruta, datos):
+    """Escritura atómica: archivo temporal + reemplazo (no deja archivos a medias)."""
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, ruta)
+
+
+def leer_json(ruta, defecto):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return defecto
+
+
+ID_VALIDO = re.compile(r"^[ps]_[0-9a-zA-Z_]{6,40}$")
+
+
+# ---------------------------------------------------------------- almacenamiento
+class Almacen:
+    def __init__(self, carpeta, origen):
+        self.carpeta = carpeta
+        self.origen = origen
+        self.lock = threading.RLock()
+        self.ruta_perfiles = os.path.join(carpeta, "participantes.json")
+        os.makedirs(os.path.join(carpeta, "sesiones"), exist_ok=True)
+        if not os.path.exists(self.ruta_perfiles):
+            escribir_json(self.ruta_perfiles, {"version": 1, "origen": origen, "participantes": []})
+        datos = leer_json(self.ruta_perfiles, {})
+        if datos.get("origen") not in (None, origen):
+            raise SystemExit(f"La carpeta {carpeta} tiene datos de origen '{datos.get('origen')}', "
+                             f"no '{origen}'. No se mezclan datos reales y simulados.")
+        self.recuperar_parciales()
+
+    # --- perfiles
+    def perfiles(self):
+        with self.lock:
+            return leer_json(self.ruta_perfiles, {"participantes": []}).get("participantes", [])
+
+    def guardar_perfiles(self, lista):
+        with self.lock:
+            escribir_json(self.ruta_perfiles, {"version": 1, "origen": self.origen, "participantes": lista})
+
+    def perfil(self, pid):
+        return next((p for p in self.perfiles() if p["id"] == pid), None)
+
+    def crear(self, nombre):
+        nombre = unicodedata.normalize("NFC", " ".join(str(nombre).split()))
+        if not nombre or len(nombre) > 40 or any(unicodedata.category(c).startswith("C") for c in nombre):
+            raise ValueError("Escribe un nombre o apodo de 1 a 40 caracteres.")
+        with self.lock:
+            lista = self.perfiles()
+            if any(p["nombre"].casefold() == nombre.casefold() for p in lista):
+                raise ValueError("Ya existe un participante con ese nombre o apodo. Selecciónalo en la lista.")
+            p = {"id": "p_" + secrets.token_hex(6), "nombre": nombre, "creado": ahora_iso(), "verificacion": None}
+            lista.append(p)
+            self.guardar_perfiles(lista)
+            return p
+
+    def verificar(self, pid, verificacion):
+        with self.lock:
+            lista = self.perfiles()
+            for p in lista:
+                if p["id"] == pid:
+                    p["verificacion"] = verificacion
+            self.guardar_perfiles(lista)
+
+    # --- sesiones
+    def carpeta_sesiones(self, pid):
+        if not ID_VALIDO.match(pid or ""):
+            raise ValueError("ID inválido")
+        return os.path.join(self.carpeta, "sesiones", pid)
+
+    def guardar_sesion(self, s, parcial=False):
+        ruta = os.path.join(self.carpeta_sesiones(s["participante_id"]), s["id"] + (".parcial.json" if parcial else ".json"))
+        with self.lock:
+            escribir_json(ruta, s)
+            if not parcial:
+                try:
+                    os.remove(ruta.replace(".json", ".parcial.json"))
+                except FileNotFoundError:
+                    pass
+
+    def sesiones(self, pid):
+        car = self.carpeta_sesiones(pid)
+        if not os.path.isdir(car):
+            return []
+        res = []
+        for n in sorted(os.listdir(car)):
+            if n.endswith(".json") and not n.endswith(".parcial.json"):
+                s = leer_json(os.path.join(car, n), None)
+                if s and s.get("participante_id") == pid:
+                    res.append({k: s.get(k) for k in ("id", "inicio", "fin", "duracion_s", "origen", "interrumpida", "resumen")})
+        return res
+
+    def sesion(self, pid, sid):
+        if not ID_VALIDO.match(sid or ""):
+            raise ValueError("ID inválido")
+        s = leer_json(os.path.join(self.carpeta_sesiones(pid), sid + ".json"), None)
+        return s if s and s.get("participante_id") == pid else None
+
+    def recuperar_parciales(self):
+        """Si la app se cerró de golpe, la sesión respaldada se conserva marcada como interrumpida."""
+        raiz = os.path.join(self.carpeta, "sesiones")
+        for pid in os.listdir(raiz):
+            car = os.path.join(raiz, pid)
+            for n in os.listdir(car) if os.path.isdir(car) else []:
+                if n.endswith(".parcial.json"):
+                    s = leer_json(os.path.join(car, n), None)
+                    if s:
+                        s["interrumpida"] = True
+                        s["fin"] = s.get("fin") or s.get("ultimo_respaldo")
+                        t = s["temp"][-1][0] if s.get("temp") else 0
+                        cerrar_datos(s, t, "Sesión interrumpida (la aplicación se cerró); recuperada del respaldo")
+                        self.guardar_sesion(s)
+
+    def borrar_todo(self):
+        """Borra SOLO perfiles y sesiones de esta carpeta (no evidencias, código ni configuración)."""
+        import shutil
+        with self.lock:
+            shutil.rmtree(os.path.join(self.carpeta, "sesiones"), ignore_errors=True)
+            os.makedirs(os.path.join(self.carpeta, "sesiones"), exist_ok=True)
+            self.guardar_perfiles([])
+
+
+# ---------------------------------------------------------------- estado de la aplicación
+class EstadoApp(base.Estado):
+    """Estado del puente validado + prueba inicial y sesión de monitoreo."""
+
+    def __init__(self, origen, puerto, registro, almacen, duracion_prueba):
+        super().__init__(origen, puerto, registro)
+        self.almacen = almacen
+        self.duracion_prueba = duracion_prueba
+        self.prueba = None          # {pid, t0, lineas:[(t,d)], fin, eventos, _ultima, _perdida, _pulso_ok}
+        self.sesion = None          # dict de la sesión en curso
+        self.lock_app = threading.RLock()
+        self.conectando = False
+        self.paneles = []           # últimos paneles de BPM recibidos: {pc, np, bpm, cal, var}
+        self.ultimo_aborto = None   # motivo de la última prueba detenida sin resultados
+
+    # Se intercepta cada línea VIVO que el puente validado reparte a los navegadores
+    def emitir(self, evento, datos):
+        super().emitir(evento, datos)
+        if evento == "datos":
+            self.nueva_linea(datos)
+
+    # ---- verificación de señal (solo lectura de los paneles del ESP32)
+    def senal(self):
+        """Estado de la señal de pulso para la pantalla de preparación.
+        SIN SEÑAL: no llegan datos, no hay panel reciente o el ESP32 no detecta latidos.
+        SEÑAL DÉBIL: llegan paneles, pero el ESP32 no entrega un BPM válido (variación baja, inestable...).
+        SEÑAL VÁLIDA: el último panel (<= 6,5 s) trae un BPM válido del ESP32.
+        listo_prueba: los 2 últimos paneles son válidos, consecutivos (np seguido, sin corte) y recientes."""
+        with self.lock_app:
+            paneles = list(self.paneles)
+        ahora = time.time()
+        conexion = self.resumen()["conexion"]
+        r = {"estado": "SIN SEÑAL", "var": None, "var_min": RANGO_MINIMO_ESP32, "cal": None, "bpm": None,
+             "edad_panel_s": None, "consecutivos": 0, "requeridos": PANELES_VALIDOS_PARA_INICIAR,
+             "listo_prueba": False, "motivo": "", "consejo": ""}
+        if conexion != "conectado":
+            r.update(motivo="El ESP32 no está enviando datos.", consejo="Conecta el ESP32 y espera a que lleguen datos.")
+            return r
+        if not paneles:
+            r.update(motivo="Esperando el primer panel de pulso (llega cada 5 s).",
+                     consejo="Coloca la yema del dedo sobre el sensor, con presión suave, y espera.")
+            return r
+        u = paneles[-1]
+        edad = ahora - u["pc"]
+        r.update(var=u["var"], cal=u["cal"], edad_panel_s=round(edad, 1))
+        if edad > PANEL_RECIENTE_S:
+            r.update(motivo=f"No llega un panel de pulso desde hace {edad:.0f} s.", consejo="Espera unos segundos.")
+            return r
+        if isinstance(u["bpm"], int):
+            r.update(estado="SEÑAL VÁLIDA", bpm=u["bpm"])
+        elif u["cal"] == "SIN DATOS":
+            r.update(estado="SIN SEÑAL", motivo="El ESP32 no detecta latidos nuevos.",
+                     consejo="Coloca la yema del dedo cubriendo todo el sensor, con presión suave, y no la muevas.")
+        else:
+            r["estado"] = "SEÑAL DÉBIL"
+            if u["cal"] == "INESTABLE":
+                r.update(motivo="Señal inestable (probable movimiento).",
+                         consejo="Apoya la mano sobre la mesa y mantén el dedo quieto unos segundos.")
+            else:
+                r.update(motivo="Señal débil: la onda del pulso es pequeña" +
+                         (f" (variación {u['var']}; el ESP32 exige al menos {RANGO_MINIMO_ESP32})." if u["var"] is not None and RANGO_MINIMO_ESP32 else "."),
+                         consejo="Ajusta suavemente la posición del dedo: cubre todo el sensor con la yema, "
+                                 "sin apretar fuerte ni dejarlo flojo. Si el dedo está frío, caliéntalo un momento.")
+        # paneles válidos consecutivos desde el más reciente hacia atrás
+        n = 0
+        for i in range(len(paneles) - 1, -1, -1):
+            p = paneles[i]
+            if not isinstance(p["bpm"], int):
+                break
+            if n > 0:
+                sig = paneles[i + 1]
+                if not (isinstance(p["np"], int) and isinstance(sig["np"], int) and sig["np"] == p["np"] + 1
+                        and sig["pc"] - p["pc"] <= SEPARACION_MAX_PANELES_S):
+                    break
+            n += 1
+        r["consecutivos"] = n
+        r["listo_prueba"] = r["estado"] == "SEÑAL VÁLIDA" and n >= PANELES_VALIDOS_PARA_INICIAR
+        if r["estado"] == "SEÑAL VÁLIDA":
+            r["motivo"] = (f"Señal válida: {u['bpm']} BPM. Puedes iniciar la prueba." if r["listo_prueba"] else
+                           f"Señal válida ({n} de {PANELES_VALIDOS_PARA_INICIAR} paneles seguidos). Mantén el dedo quieto.")
+            r["consejo"] = "Mantén el dedo quieto y la presión suave."
+        return r
+
+    def evento_prueba(self, p, t, texto):
+        """Registra un evento de la prueba (pérdida o recuperación). No inventa valores ni reinicia el tiempo."""
+        t = round(t, 1)
+        p["eventos"].append([t, texto])
+        self.anotar(f"[APP] Prueba inicial t={t:.1f}s: {texto}")
+        super().emitir("prueba_evento", {"t": t, "texto": texto})
+
+    # ---- prueba inicial sincronizada: sincronizando -> preparacion -> midiendo
+    def paneles_prueba(self):
+        return max(1, int(self.duracion_prueba // PANEL_S))
+
+    def linea_prueba(self, p, d, ahora):
+        es_panel = d.get("pn") == 1
+        npn = d.get("np")
+        if p["fase"] == "sincronizando":
+            if not es_panel:
+                return
+            if not isinstance(d.get("bpm"), int):
+                return self.abortar_prueba(p, f"La señal dejó de ser válida mientras se sincronizaba ({d.get('cal')}, variación "
+                                              f"{d.get('var')}). Ajusta suavemente la posición del dedo y vuelve a intentarlo.")
+            p.update(fase="preparacion", t_fase=ahora, np_sinc=npn)
+            self.anotar(f"[APP] Prueba inicial: sincronizada con el panel {npn}; preparación de {PANEL_S} s")
+            super().emitir("prueba_fase", {"fase": "preparacion", "s": PANEL_S})
+            return
+        if p["fase"] == "preparacion":
+            if not es_panel:
+                return
+            if not (isinstance(npn, int) and npn == p["np_sinc"] + 1 and ahora - p["t_fase"] <= SEPARACION_MAX_PANELES_S):
+                return self.abortar_prueba(p, f"Se perdió la sincronización durante la preparación (llegó el panel {npn}, "
+                                              f"se esperaba el {p['np_sinc'] + 1}). Repite la prueba.")
+            sn = self.senal()
+            if not sn["listo_prueba"]:
+                return self.abortar_prueba(p, f"La señal dejó de ser válida durante la preparación ({sn['estado']}). "
+                                              f"{sn['motivo']} {sn['consejo']}")
+            p.update(fase="midiendo", t0=ahora, np0=npn, _ultima=ahora)
+            self.anotar(f"[APP] Prueba inicial: MEDICIÓN iniciada (t=0) con el panel {npn} (resume la preparación, no se cuenta); "
+                        f"se cuentan los paneles {npn + 1}–{npn + self.paneles_prueba()}")
+            super().emitir("prueba_fase", {"fase": "midiendo", "duracion": self.duracion_prueba})
+            return
+        # midiendo
+        t = ahora - p["t0"]
+        if t > self.duracion_prueba + TOLERANCIA_SINC_S:
+            return
+        p["lineas"].append((round(t, 2), d))
+        super().emitir("prueba_linea", {"t": round(t, 2), "d": d})
+        p["_ultima"] = ahora
+        if p["_perdida"]:
+            p["_perdida"] = False
+            self.evento_prueba(p, t, "Conexión con el ESP32 recuperada")
+        if es_panel:
+            ok = isinstance(d.get("bpm"), int)
+            if p["_pulso_ok"] and not ok:
+                self.evento_prueba(p, t, f"Pérdida de señal de pulso (panel {npn}: {d.get('cal')}, variación {d.get('var')})")
+            elif p["_pulso_ok"] is False and ok:
+                self.evento_prueba(p, t, f"Señal de pulso recuperada (panel {npn}: {d.get('bpm')} BPM)")
+            p["_pulso_ok"] = ok
+            if isinstance(npn, int) and npn >= p["np0"] + self.paneles_prueba():
+                self.cerrar_prueba(p)
+
+    def abortar_prueba(self, p, motivo):
+        """La prueba no llega a medirse (señal o sincronización perdida antes de empezar): se informa, sin resultados."""
+        p["fin"] = time.time()
+        self.prueba = None
+        self.ultimo_aborto = motivo
+        self.anotar(f"[APP] Prueba inicial DETENIDA sin resultados: {motivo}")
+        super().emitir("prueba_abortada", {"motivo": motivo})
+
+    def cerrar_prueba(self, p):
+        """Cierra la prueba al llegar su último panel (o al vencer el plazo); guarda SOLO la confirmación si fue apta."""
+        if p["fin"] is not None:
+            return
+        p["fin"] = time.time()
+        res = resultado_prueba(p["lineas"], self.duracion_prueba, p["eventos"], p["np0"])
+        if res["apto"]:
+            self.almacen.verificar(p["pid"], {"apto": True, "fecha": ahora_iso(), "bpm_validos": res["bpm_validos"],
+                                              "paneles": res["paneles_esperados"], "bpm_prom": res["bpm_prom"],
+                                              "temp_min": res["temp_min"], "temp_max": res["temp_max"],
+                                              "duracion_s": self.duracion_prueba, "origen": self.origen})
+        self.anotar(f"[APP] Prueba inicial TERMINADA participante {p['pid']}: apto={res['apto']} "
+                    f"BPM válidos {res['bpm_validos']}/{res['paneles_esperados']} prom {res['bpm_prom']} "
+                    f"temp {res['temp_min']}–{res['temp_max']} líneas {res['lineas']} motivos {res['motivos']} "
+                    f"eventos {res['eventos']} sincronización {res['sincronizacion']}")
+        super().emitir("prueba_fin", {"resultado": res})
+
+    def nueva_linea(self, d):
+        ahora = time.time()
+        with self.lock_app:
+            if d.get("pn") == 1:
+                self.paneles.append({"pc": ahora, "np": d.get("np"), "bpm": d.get("bpm") if isinstance(d.get("bpm"), int) else None,
+                                     "cal": d.get("cal"), "var": d.get("var")})
+                del self.paneles[:-6]
+            p = self.prueba
+            if p and p["fin"] is None:
+                self.linea_prueba(p, d, ahora)
+            super().emitir("senal", self.senal())
+            s = self.sesion
+            if s:
+                t = round(ahora - s["_t0"], 1)
+                tc = d.get("tc") if isinstance(d.get("tc"), (int, float)) else None
+                s["temp"].append([t, tc])
+                punto = {"t": t, "tc": tc}
+                if d.get("pn") == 1:
+                    bpm = d.get("bpm") if isinstance(d.get("bpm"), int) else None
+                    s["bpm"].append([t, bpm, d.get("cal")])
+                    punto.update(bpm=bpm, cal=d.get("cal"), panel=True)
+                s["_ultima"] = ahora
+                if s["_perdida"]:
+                    s["_perdida"] = False
+                    s["eventos"].append([t, "Conexión recuperada"])
+                    super().emitir("sesion_evento", {"t": t, "texto": "Conexión recuperada"})
+                super().emitir("sesion_punto", punto)
+
+    def vigilar(self):
+        """Cada segundo: pérdidas de conexión durante la sesión y respaldo parcial."""
+        while True:
+            time.sleep(1)
+            with self.lock_app:
+                ahora = time.time()
+                p = self.prueba
+                if p and p["fin"] is None:
+                    if p["fase"] in ("sincronizando", "preparacion") and ahora - p["t_fase"] > SEPARACION_MAX_PANELES_S:
+                        self.abortar_prueba(p, "No llegó a tiempo el panel esperado del ESP32: no se pudo sincronizar la prueba. "
+                                               "Revisa la conexión y vuelve a intentarlo.")
+                    elif p["fase"] == "midiendo":
+                        if not p["_perdida"] and ahora - p["_ultima"] > HUECO_S and ahora - p["t0"] <= self.duracion_prueba:
+                            p["_perdida"] = True
+                            self.evento_prueba(p, ahora - p["t0"], "Pérdida de conexión con el ESP32 (sin datos > 3 s)")
+                        if ahora - p["t0"] > self.duracion_prueba + 3:
+                            self.cerrar_prueba(p)    # faltó el último panel: el resultado informa la sincronización perdida
+                if ahora - (self.ultimo_dato or 0) > 1.5:
+                    super().emitir("senal", self.senal())   # sin líneas nuevas: la pantalla igual se actualiza
+                s = self.sesion
+                if not s:
+                    continue
+                if not s["_perdida"] and ahora - s["_ultima"] > HUECO_S:
+                    s["_perdida"] = True
+                    t = round(ahora - s["_t0"], 1)
+                    s["eventos"].append([t, "Pérdida de conexión con el ESP32 (sin datos > 3 s)"])
+                    super().emitir("sesion_evento", {"t": t, "texto": "Pérdida de conexión con el ESP32"})
+                if ahora - s["_respaldo"] >= GUARDADO_PARCIAL_S:
+                    s["_respaldo"] = ahora
+                    self.almacen.guardar_sesion(publica(s, ultimo_respaldo=ahora_iso()), parcial=True)
+
+    def lectura_actual_valida(self):
+        """¿Hay lecturas ACTUALES y válidas? (requisito para iniciar un monitoreo)"""
+        r = self.resumen()
+        d = self.ultimo_datos
+        if r["conexion"] != "conectado" or not d:
+            return False, "El ESP32 no está enviando datos."
+        if not isinstance(d.get("tc"), (int, float)):
+            return False, "El DS18B20 no tiene una lectura válida reciente."
+        if not (isinstance(d.get("bpm"), int) and isinstance(d.get("pe"), int) and d["pe"] <= BPM_VIGENTE_MS):
+            return False, "Aún no hay un BPM válido y reciente. Coloca el dedo y espera unos segundos."
+        return True, "Lecturas actuales válidas"
+
+
+def publica(s, **extra):
+    d = {k: v for k, v in s.items() if not k.startswith("_")}
+    d.update(extra)
+    return d
+
+
+def resultado_prueba(lineas, duracion, eventos=None, np0=None):
+    """Resultados de la prueba inicial (no se guardan como sesión).
+    np0 = número del panel con que empezó la medición: se cuentan SOLO los paneles np0+1 ... np0+N (N = duración / 5)."""
+    esperados_p = max(1, int(duracion // PANEL_S))
+    todos = [(t, d) for t, d in lineas if d.get("pn") == 1]
+    if np0 is None:
+        paneles = todos
+    else:
+        paneles = [(t, d) for t, d in todos if isinstance(d.get("np"), int) and np0 < d["np"] <= np0 + esperados_p]
+    problemas = []
+    desvios = []
+    if np0 is not None:
+        nps = [d["np"] for _, d in paneles]
+        faltan = sorted(set(range(np0 + 1, np0 + esperados_p + 1)) - set(nps))
+        if faltan:
+            problemas.append(f"faltan {len(faltan)} panel(es) ({', '.join(map(str, faltan))})")
+        if len(nps) != len(set(nps)) or nps != sorted(nps):
+            problemas.append("paneles repetidos o fuera de orden")
+        desvios = [abs(t - PANEL_S * (d["np"] - np0)) for t, d in paneles]
+        if desvios and max(desvios) > TOLERANCIA_SINC_S:
+            problemas.append(f"un panel llegó {max(desvios):.1f} s fuera de su tiempo")
+    else:
+        problemas.append("la prueba no tiene panel de inicio")
+    sinc = {"ok": not problemas, "np_inicio": np0, "paneles_contados": [d.get("np") for _, d in paneles],
+            "excluidos": len(todos) - len(paneles), "desvio_max_s": round(max(desvios), 2) if desvios else None,
+            "problemas": problemas}
+    validos = [(t, d["bpm"]) for t, d in paneles if isinstance(d.get("bpm"), int)]
+    temps = [d["tc"] for _, d in lineas if isinstance(d.get("tc"), (int, float))]
+    esperadas_l = max(1, int(duracion))
+    calidades = {}
+    for _, d in paneles:
+        calidades[d.get("cal")] = calidades.get(d.get("cal"), 0) + 1
+    pa = [d.get("pa") for _, d in lineas if isinstance(d.get("pa"), int)]
+    mu = [d.get("mu") for _, d in lineas[1:] if isinstance(d.get("mu"), int)]
+    motivos = []
+    if problemas:
+        motivos.append("Se perdió la sincronización con los paneles del ESP32: " + "; ".join(problemas) +
+                       ". Estos resultados NO son válidos; repite la prueba")
+    # Desfase (solo informativo, NO cambia el conteo): el primer panel resume los 5 s anteriores a su llegada,
+    # así que si llega t s después del inicio, incluye (5 - t) s de señal previa al inicio de la prueba.
+    previo_s = round(max(0.0, 5.0 - paneles[0][0]), 1) if paneles else None
+    if len(validos) < math.ceil(MIN_FRACCION_PANELES * esperados_p):
+        motivos.append(f"BPM válidos {len(validos)}/{esperados_p} (se necesitan {math.ceil(MIN_FRACCION_PANELES * esperados_p)})")
+    if len(temps) < MIN_FRACCION_TEMP * esperadas_l:
+        motivos.append(f"temperatura válida en {len(temps)} de {esperadas_l} s")
+    if len(lineas) < MIN_FRACCION_LINEAS * esperadas_l:
+        motivos.append(f"llegaron {len(lineas)} de {esperadas_l} datos (posible corte)")
+    return {
+        "paneles": [{"t": t, "bpm": d.get("bpm") if isinstance(d.get("bpm"), int) else None,
+                     "txt": d.get("txt"), "cal": d.get("cal"), "var": d.get("var"), "tc": d.get("tc")} for t, d in paneles],
+        "bpm_validos": len(validos), "paneles_esperados": esperados_p, "lineas": len(lineas),
+        "bpm_prom": round(sum(b for _, b in validos) / len(validos), 1) if validos else None,
+        "bpm_conteo": round(sum(b for t, b in validos if t <= CONTEO_S + 0.5) / max(1, len([1 for t, _ in validos if t <= CONTEO_S + 0.5])), 1)
+                      if any(t <= CONTEO_S + 0.5 for t, _ in validos) else None,
+        "temp_min": min(temps) if temps else None, "temp_max": max(temps) if temps else None,
+        "temp_validas": len(temps), "calidades": calidades,
+        "muestras_min": min(mu) if mu else None, "pausa_max": max(pa) if pa else None,
+        "leds": sorted({d.get("leds") for _, d in lineas if d.get("leds")}),
+        "apto": not motivos, "motivos": motivos,
+        "eventos": list(eventos or []), "primer_panel_previo_s": previo_s, "sincronizacion": sinc,
+    }
+
+
+# ---------------------------------------------------------------- simulación (SOLO pruebas en el PC)
+def hilo_simulacion(estado):
+    """Genera líneas con el MISMO formato que el ESP32. Origen 'simulacion': nunca se guarda en la carpeta real.
+    Escenario controlable por /api/simulacion: dedo | sin_dedo | sin_temp | corte."""
+    estado.cambiar("SIMULACIÓN en el PC (sin ESP32): datos ficticios para pruebas lógicas", activo=True)
+    estado.t0 = time.time()
+    n = 0; np_ = 0; t_panel = None; bpm_base = 72.0; panel = None; tok = 0
+    t_ini = time.time()
+    while True:
+        time.sleep(1)
+        esc = estado.escenario
+        if esc == "corte":
+            continue
+        n += 1
+        t_ms = int((time.time() - t_ini) * 1000)
+        tc = None if esc == "sin_temp" else round(26.0 + 0.5 * math.sin(n / 40) + n * 0.005, 1)
+        if tc is not None:
+            tok += 1
+        pn = 0
+        if n % 5 == 0:
+            np_ += 1; pn = 1; t_panel = t_ms
+            if esc == "sin_dedo":
+                panel = {"bpm": None, "txt": "Sin lectura válida (variación 640)", "cal": "SEÑAL DÉBIL", "var": 640, "est": "AVISO",
+                         "prob": ["Pulso: señal débil. Ajusta la posición del dedo"]}
+            elif esc == "sin_latidos":
+                panel = {"bpm": None, "txt": "Sin latidos recientes", "cal": "SIN DATOS", "var": 300, "est": "AVISO",
+                         "prob": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"]}
+            elif esc == "inestable":
+                panel = {"bpm": None, "txt": "Sin lectura válida (variación 60000)", "cal": "INESTABLE", "var": 60000, "est": "AVISO",
+                         "prob": ["Pulso: señal inestable. No muevas la mano"]}
+            else:
+                bpm_base += random.uniform(-2, 2)
+                b = int(round(bpm_base + 6 * math.sin(n / 30)))
+                panel = {"bpm": b, "txt": f"{b} BPM", "cal": "VÁLIDA", "var": 2500, "est": "OK", "prob": []}
+        d = {"n": n, "t": t_ms, "pn": pn, "np": np_, "pe": None if t_panel is None else t_ms - t_panel,
+             "bpm": panel["bpm"] if panel else None, "txt": panel["txt"] if panel else "Esperando el primer panel",
+             "cal": panel["cal"] if panel else "CALCULANDO", "var": panel["var"] if panel else None,
+             "est": "FALLO" if tc is None else (panel["est"] if panel else "OK"), "tc": tc, "te": 300 if tc else None,
+             "tok": tok, "terr": 0, "mu": 49, "pa": 30, "lat": n, "ul": 200, "leds": "000"}
+        if pn:
+            d.update(mu5=245, pa5=35, iv=[830] * 6, prob=panel["prob"])
+        base.procesar_linea(estado, "VIVO:" + json.dumps(d))
+
+
+# ---------------------------------------------------------------- servidor web
+def crear_manejador(estado, almacen, args):
+    class Manejador(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        # ---- utilidades
+        def responder(self, codigo, tipo, cuerpo):
+            self.send_response(codigo)
+            self.send_header("Content-Type", tipo)
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(cuerpo)
+
+        def json(self, codigo, obj):
+            self.responder(codigo, "application/json; charset=utf-8", json.dumps(obj, ensure_ascii=False).encode("utf-8"))
+
+        def archivo(self, ruta, tipo):
+            try:
+                with open(ruta, "rb") as f:
+                    self.responder(200, tipo, f.read())
+            except OSError:
+                self.responder(404, "text/plain; charset=utf-8", b"No encontrado")
+
+        def estado_app(self):
+            with estado.lock_app:
+                s = estado.sesion
+                p = estado.prueba
+                ok, motivo = estado.lectura_actual_valida()
+                return {"puente": estado.resumen(), "ultimo": estado.ultimo_datos,
+                        "sesion": None if not s else {"id": s["id"], "participante_id": s["participante_id"],
+                                                      "t": round(time.time() - s["_t0"], 1), "perdida": s["_perdida"]},
+                        "prueba": None if not p else {"participante_id": p["pid"], "fase": p["fase"],
+                                                      "t": round(time.time() - p["t0"], 1) if p["t0"] else 0,
+                                                      "terminada": p["fin"] is not None},
+                        "listo_monitoreo": ok, "motivo_listo": motivo,
+                        "simulacion": estado.origen == "simulacion", "escenario": getattr(estado, "escenario", None),
+                        "duracion_prueba": estado.duracion_prueba, "conteo_s": CONTEO_S,
+                        "esp32_iniciado": estado.conectando, "senal": estado.senal()}
+
+        # ---- GET
+        def do_GET(self):
+            ruta = self.path.split("?")[0]
+            q = dict(x.split("=", 1) for x in self.path.split("?", 1)[1].split("&") if "=" in x) if "?" in self.path else {}
+            if ruta in ("/", "/app_monitoreo.html"):
+                return self.archivo(HTML, "text/html; charset=utf-8")
+            if ruta == "/app_monitoreo.css":
+                return self.archivo(CSS, "text/css; charset=utf-8")
+            if ruta == "/eventos":
+                return self.flujo_eventos()
+            if ruta == "/api/estado":
+                return self.json(200, self.estado_app())
+            if ruta == "/api/participantes":
+                lista = [dict(p, n_sesiones=len(almacen.sesiones(p["id"]))) for p in almacen.perfiles()]
+                return self.json(200, {"participantes": lista, "origen": almacen.origen})
+            if ruta == "/api/prueba":
+                with estado.lock_app:
+                    p = estado.prueba
+                    if not p:
+                        return self.json(200, {"prueba": None, "ultimo_aborto": estado.ultimo_aborto})
+                    res = resultado_prueba(p["lineas"], estado.duracion_prueba, p.get("eventos"), p.get("np0")) if p["fin"] else None
+                    return self.json(200, {"prueba": {"participante_id": p["pid"], "fase": p["fase"],
+                                                      "t": round(time.time() - p["t0"], 1) if p["t0"] else 0,
+                                                      "terminada": p["fin"] is not None, "resultado": res,
+                                                      "manual": p.get("manual")}})
+            if ruta == "/api/sesion":
+                with estado.lock_app:
+                    s = estado.sesion
+                    return self.json(200, {"sesion": publica(s, t=round(time.time() - s["_t0"], 1)) if s else None})
+            if ruta == "/api/sesiones":
+                try:
+                    if not almacen.perfil(q.get("pid", "")):
+                        return self.json(404, {"error": "Participante no encontrado"})
+                    return self.json(200, {"sesiones": almacen.sesiones(q["pid"])})
+                except ValueError as e:
+                    return self.json(400, {"error": str(e)})
+            m = re.match(r"^/api/sesiones/([^/]+)/([^/]+)$", ruta)
+            if m:
+                try:
+                    s = almacen.sesion(m.group(1), m.group(2))
+                except ValueError as e:
+                    return self.json(400, {"error": str(e)})
+                return self.json(200, {"sesion": s}) if s else self.json(404, {"error": "Sesión no encontrada"})
+            self.responder(404, "text/plain; charset=utf-8", b"No encontrado")
+
+        # ---- POST
+        def do_POST(self):
+            origen = self.headers.get("Origin")
+            if origen and origen != "http://" + self.headers.get("Host", ""):
+                return self.json(403, {"error": "Origen no permitido"})
+            if "application/json" not in (self.headers.get("Content-Type") or ""):
+                return self.json(415, {"error": "Se espera JSON"})
+            largo = int(self.headers.get("Content-Length") or 0)
+            if largo > 4096:
+                return self.json(413, {"error": "Demasiado grande"})
+            try:
+                cuerpo = json.loads(self.rfile.read(largo).decode("utf-8") or "{}")
+                if not isinstance(cuerpo, dict):
+                    raise ValueError
+            except ValueError:
+                return self.json(400, {"error": "JSON inválido"})
+            ruta = self.path.split("?")[0]
+            try:
+                return self.json(*self.accion(ruta, cuerpo))
+            except ValueError as e:
+                return self.json(400, {"error": str(e)})
+
+        def accion(self, ruta, c):
+            if ruta == "/api/participantes":
+                with estado.lock_app:
+                    if estado.sesion or (estado.prueba and estado.prueba["fin"] is None):
+                        return 409, {"error": "Termina primero la prueba o el monitoreo en curso."}
+                p = almacen.crear(c.get("nombre", ""))
+                estado.anotar(f"[APP] Participante creado {p['id']}")
+                return 200, {"participante": p}
+
+            if ruta == "/api/esp32/conectar":
+                if estado.origen != "esp32":
+                    return 409, {"error": "Modo simulación: no se usa COM3."}
+                with estado.lock_app:
+                    if estado.conectando and not estado.terminado:
+                        return 200, {"ok": True, "mensaje": "Ya conectado o conectando"}
+                    estado.conectando = True
+                    estado.terminado = False
+                    estado.detenido = False
+                    estado.t0 = None
+                estado.anotar("[APP] Conexión con el ESP32 solicitada desde el botón 'Conectar ESP32'")
+                threading.Thread(target=base.hilo_esp32, args=(estado, args.puerto, base.SCRIPT_ESP32), daemon=True).start()
+                return 200, {"ok": True}
+
+            if ruta == "/api/simulacion":
+                if estado.origen != "simulacion":
+                    return 409, {"error": "Solo en modo simulación."}
+                esc = c.get("escenario")
+                if esc not in ("dedo", "sin_dedo", "sin_latidos", "inestable", "sin_temp", "corte"):
+                    return 400, {"error": "Escenario inválido"}
+                estado.escenario = esc
+                estado.anotar("[SIMULACIÓN] escenario = " + esc)
+                return 200, {"ok": True}
+
+            pid = c.get("participante_id", "")
+            if ruta == "/api/prueba/iniciar":
+                if not almacen.perfil(pid):
+                    return 404, {"error": "Participante no encontrado"}
+                with estado.lock_app:
+                    if estado.sesion:
+                        return 409, {"error": "Hay un monitoreo en curso."}
+                    if estado.prueba and estado.prueba["fin"] is None:
+                        return 409, {"error": "Ya hay una prueba en curso."}
+                    if estado.resumen()["conexion"] != "conectado":
+                        return 409, {"error": "El ESP32 no está enviando datos."}
+                    sn = estado.senal()
+                    if not sn["listo_prueba"]:
+                        estado.anotar(f"[APP] Prueba inicial NO iniciada: {sn['estado']}, {sn['consecutivos']}/{sn['requeridos']} paneles válidos seguidos, variación {sn['var']}")
+                        return 409, {"error": "La señal no es suficiente para iniciar (" + sn["estado"] + "). " + sn["motivo"] + " " + sn["consejo"],
+                                     "senal": sn}
+                    ahora = time.time()
+                    estado.prueba = {"pid": pid, "fase": "sincronizando", "t_fase": ahora, "t0": None, "np0": None,
+                                     "lineas": [], "fin": None, "manual": None, "eventos": [],
+                                     "_ultima": ahora, "_perdida": False, "_pulso_ok": True}
+                    estado.ultimo_aborto = None
+                estado.anotar(f"[APP] Prueba inicial AUTORIZADA ({estado.duracion_prueba:.0f} s) participante {pid}: sincronizando con el "
+                              f"próximo panel | señal previa: {sn['consecutivos']} paneles válidos seguidos, último {sn['bpm']} BPM, "
+                              f"variación {sn['var']}")
+                return 200, {"ok": True, "fase": "sincronizando", "duracion": estado.duracion_prueba}
+
+            if ruta == "/api/prueba/cancelar":
+                with estado.lock_app:
+                    if estado.prueba and estado.prueba["fin"] is None:
+                        estado.prueba = None
+                        estado.anotar("[APP] Prueba inicial CANCELADA")
+                return 200, {"ok": True}
+
+            if ruta == "/api/prueba/manual":
+                with estado.lock_app:
+                    p = estado.prueba
+                    if not p or p["fin"] is None or p["pid"] != pid or p.get("np0") is None:
+                        return 409, {"error": "No hay una prueba terminada de este participante."}
+                    n = c.get("latidos")
+                    if not isinstance(n, int) or not 5 <= n <= 150:
+                        return 400, {"error": "Escribe los latidos contados en 30 s (número entero)."}
+                    res = resultado_prueba(p["lineas"], estado.duracion_prueba, p.get("eventos"), p.get("np0"))
+                    manual = n * 2
+                    prog = res["bpm_conteo"]
+                    p["manual"] = {"latidos": n, "bpm_manual": manual, "bpm_programa": prog,
+                                   "diferencia_pct": round((prog - manual) / manual * 100, 1) if prog else None}
+                    if res["apto"]:
+                        v = dict(almacen.perfil(pid)["verificacion"] or {})
+                        v.update(manual=p["manual"])
+                        almacen.verificar(pid, v)
+                estado.anotar(f"[APP] Conteo manual {pid}: {p['manual']}")
+                return 200, {"manual": p["manual"]}
+
+            if ruta == "/api/sesion/iniciar":
+                perfil = almacen.perfil(pid)
+                if not perfil:
+                    return 404, {"error": "Participante no encontrado"}
+                if not (perfil.get("verificacion") or {}).get("apto"):
+                    return 409, {"error": "Este participante aún no completó la prueba inicial."}
+                with estado.lock_app:
+                    if estado.sesion:
+                        return 409, {"error": "Ya hay un monitoreo en curso."}
+                    if estado.prueba and estado.prueba["fin"] is None:
+                        return 409, {"error": "Hay una prueba inicial en curso."}
+                    ok, motivo = estado.lectura_actual_valida()
+                    if not ok:
+                        return 409, {"error": motivo}
+                    ahora = time.time()
+                    estado.sesion = {"version": 1, "id": "s_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + secrets.token_hex(3),
+                                     "participante_id": pid, "origen": estado.origen, "inicio": ahora_iso(), "fin": None,
+                                     "bpm": [], "temp": [], "eventos": [[0, "Inicio del monitoreo"]],
+                                     "_t0": ahora, "_ultima": ahora, "_perdida": False, "_respaldo": ahora}
+                    estado.prueba = None     # la prueba inicial no pasa al historial
+                    sid = estado.sesion["id"]
+                estado.anotar(f"[APP] Monitoreo INICIADO {sid} participante {pid}")
+                return 200, {"ok": True, "sesion_id": sid}
+
+            if ruta == "/api/sesion/finalizar":
+                s = finalizar_sesion(estado, almacen, "Finalizado por el usuario")
+                return (200, {"ok": True, "sesion": s}) if s else (409, {"error": "No hay monitoreo en curso."})
+
+            if ruta == "/api/apagar":
+                # Cierre seguro (igual que Ctrl+C): guarda la sesión en curso y detiene el ESP32 sin reiniciarlo
+                estado.anotar("[APP] Cierre seguro solicitado por /api/apagar")
+                APAGAR.set()
+                return 200, {"ok": True}
+
+            if ruta == "/api/borrar_todo":
+                if c.get("confirmacion") != CONFIRMACION_BORRADO:
+                    return 400, {"error": f"Para confirmar escribe exactamente: {CONFIRMACION_BORRADO}"}
+                with estado.lock_app:
+                    if estado.sesion:
+                        return 409, {"error": "Hay un monitoreo en curso. Finalízalo antes de borrar."}
+                    if estado.prueba and estado.prueba["fin"] is None:
+                        return 409, {"error": "Hay una prueba inicial en curso."}
+                    estado.prueba = None
+                    almacen.borrar_todo()
+                estado.anotar("[APP] Borrar todos los registros: perfiles y sesiones eliminados (carpeta " + almacen.carpeta + ")")
+                return 200, {"ok": True}
+
+            return 404, {"error": "No encontrado"}
+
+        def flujo_eventos(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            cola = queue.Queue(maxsize=500)
+            with estado.lock:
+                estado.clientes.append(cola)
+            try:
+                self.wfile.write(("event: estado\ndata: " + json.dumps(estado.resumen(), ensure_ascii=False) + "\n\n").encode("utf-8"))
+                self.wfile.flush()
+                while True:
+                    try:
+                        texto = cola.get(timeout=1)
+                    except queue.Empty:
+                        texto = "event: estado\ndata: " + json.dumps(estado.resumen(), ensure_ascii=False) + "\n\n"
+                    self.wfile.write(texto.encode("utf-8"))
+                    self.wfile.flush()
+            except OSError:
+                pass
+            finally:
+                with estado.lock:
+                    if cola in estado.clientes:
+                        estado.clientes.remove(cola)
+    return Manejador
+
+
+def cerrar_datos(s, t, motivo):
+    """Duración, evento final y resumen de una sesión (fin normal o recuperada tras un cierre brusco)."""
+    s["duracion_s"] = t
+    s["eventos"].append([t, motivo])
+    b = [x[1] for x in s["bpm"] if isinstance(x[1], int)]
+    tc = [x[1] for x in s["temp"] if isinstance(x[1], (int, float))]
+    s["resumen"] = {"paneles": len(s["bpm"]), "bpm_validos": len(b),
+                    "bpm_prom": round(sum(b) / len(b), 1) if b else None, "bpm_min": min(b) if b else None,
+                    "bpm_max": max(b) if b else None, "temp_lecturas": len(s["temp"]), "temp_validas": len(tc),
+                    "temp_min": min(tc) if tc else None, "temp_max": max(tc) if tc else None,
+                    "perdidas_conexion": sum(1 for e in s["eventos"] if e[1].startswith("Pérdida"))}
+
+
+def finalizar_sesion(estado, almacen, motivo):
+    with estado.lock_app:
+        s = estado.sesion
+        if not s:
+            return None
+        estado.sesion = None
+        s["fin"] = ahora_iso()
+        cerrar_datos(s, round(time.time() - s["_t0"], 1), motivo)
+        final = publica(s)
+        almacen.guardar_sesion(final)
+    estado.anotar(f"[APP] Monitoreo FINALIZADO {final['id']} ({motivo}): {final['resumen']}")
+    base.Estado.emitir(estado, "sesion_fin", {"sesion_id": final["id"]})
+    return final
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    ap = argparse.ArgumentParser(description="Medidor de Estrés IoT: participantes y monitoreo continuo")
+    ap.add_argument("--puerto", default="COM3")
+    ap.add_argument("--http", type=int, default=8765)
+    ap.add_argument("--datos", help="carpeta de perfiles y sesiones (por defecto registros_participantes/)")
+    ap.add_argument("--simulacion", action="store_true", help="PRUEBAS EN EL PC: datos simulados, sin ESP32")
+    ap.add_argument("--duracion-prueba", type=float, default=PRUEBA_S, help="solo para pruebas en el PC")
+    ap.add_argument("--no-navegador", action="store_true")
+    args = ap.parse_args()
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:
+        pass
+
+    origen = "simulacion" if args.simulacion else "esp32"
+    carpeta = os.path.abspath(args.datos or DATOS_REALES)
+    if origen == "simulacion" and os.path.normcase(carpeta) == os.path.normcase(os.path.abspath(DATOS_REALES)):
+        raise SystemExit("En modo simulación usa otra carpeta (--datos): los datos simulados no van a los registros reales.")
+    if origen == "esp32" and args.duracion_prueba != PRUEBA_S:
+        raise SystemExit("Con el ESP32 real la prueba inicial dura 60 s.")
+    if args.duracion_prueba % PANEL_S:
+        raise SystemExit("La duración de la prueba debe ser múltiplo de 5 s (un panel cada 5 s).")
+    almacen = Almacen(carpeta, origen)
+
+    nombre = datetime.datetime.now().strftime("%Y-%m-%d_%H%M") + ("_app_monitoreo.txt" if origen == "esp32" else "_app_monitoreo_SIMULACION.txt")
+    ruta_log = os.path.join(base.EVIDENCIAS if origen == "esp32" else carpeta, nombre)
+    os.makedirs(os.path.dirname(ruta_log), exist_ok=True)
+    registro = open(ruta_log, "a", encoding="utf-8")
+    estado = EstadoApp(origen, args.puerto if origen == "esp32" else None, registro, almacen, args.duracion_prueba)
+    estado.escenario = "dedo"
+    estado.anotar(f"[APP] app_monitoreo.py | origen={origen} | datos={carpeta} | prueba inicial {args.duracion_prueba:.0f} s "
+                  f"| programa ESP32={os.path.relpath(base.SCRIPT_ESP32, PROYECTO)} (sin nombres de participantes en este registro)")
+    print("[app] Registro técnico:", ruta_log)
+    print("[app] Datos de participantes:", carpeta)
+
+    servidor = ThreadingHTTPServer(("127.0.0.1", args.http), crear_manejador(estado, almacen, args))
+    servidor.daemon_threads = True
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    threading.Thread(target=estado.vigilar, daemon=True).start()
+    if origen == "simulacion":
+        threading.Thread(target=hilo_simulacion, args=(estado,), daemon=True).start()
+    url = f"http://127.0.0.1:{args.http}/"
+    print("[app] Abrir", url, "· Ctrl+C para cerrar (detiene el ESP32 sin reiniciarlo y guarda la sesión en curso)")
+    if not args.no_navegador:
+        webbrowser.open(url)
+    try:
+        while not APAGAR.wait(0.5):
+            pass
+    except KeyboardInterrupt:
+        print("\n[app] Cerrando...")
+    finally:
+        finalizar_sesion(estado, almacen, "Aplicación cerrada (sesión guardada automáticamente)")
+        base.detener_programa(estado)
+        fin = time.time() + 4
+        while estado.ser is not None and not estado.terminado and time.time() < fin:
+            time.sleep(0.1)
+        servidor.shutdown()
+        registro.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

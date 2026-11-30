@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245edb">
+  <title>Medidor de Estrés | Monitoreo</title>
+  <link rel="stylesheet" href="/app_monitoreo.css">
+  <style>
+    /* Añadido FASE 2 (participantes, prueba inicial, monitoreo, historial) */
+    [hidden] { display: none !important; }   /* el estilo .button no debe mostrar botones ocultos */
+    .vista { display: none; }
+    .vista.activa { display: block; }
+    .fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .bloque { padding: 16px 18px; margin-bottom: 16px; }
+    .bloque h2 { margin: 0 0 10px; font-size: 14px; }
+    .campo { min-width: 0; flex: 1 1 220px; padding: 6px 8px; font: inherit; font-size: 13px; }
+    .lista-part { display: grid; gap: 6px; margin-top: 6px; }
+    .part { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #c9c9c9; background: #fff; }
+    .part-nombre { font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+    .part-info { font-size: 10px; color: #555; }
+    .vacio { color: #666; font-size: 12px; padding: 6px 0; }
+    .msg { min-height: 16px; margin-top: 6px; font-size: 11px; }
+    .msg.error { color: #b00020; }
+    .msg.ok { color: #1e6b34; }
+    .peligro { border-color: #b00020 !important; color: #b00020 !important; }
+    .confirmar { display: none; margin-top: 10px; padding: 10px; border: 2px solid #b00020; background: #fdecea; font-size: 12px; }
+    .confirmar.show { display: block; }
+    .instrucciones { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; }
+    .tabla { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+    .tabla th, .tabla td { padding: 3px 6px; border-bottom: 1px solid #ddd; text-align: left; }
+    .apto { padding: 8px 10px; margin-top: 10px; font-weight: 700; font-size: 13px; }
+    .apto.si { background: #e6f4ea; color: #1e6b34; border: 1px solid #2e7d32; }
+    .apto.no { background: #fdecea; color: #8a1c1c; border: 1px solid #c62828; }
+    .aviso-senal { display: none; margin: 0 0 14px; padding: 10px 12px; border: 2px solid #c62828; background: #fdecea; color: #8a1c1c; font-weight: 700; font-size: 13px; }
+    .aviso-senal.show { display: block; }
+    .graf-full { grid-column: 1 / -1; }
+    .vivo-linea { margin-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .sesiones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .sesiones .button.sel { outline: 3px solid #2754b5; }
+    .etiqueta-sim { display: inline-block; padding: 2px 6px; border: 1px dashed #6a3fa0; background: #f3ecfb; color: #4e2a7f; font-size: 10px; font-weight: 800; }
+    .listo { font-size: 12px; margin-top: 8px; }
+    .listo.si { color: #1e6b34; } .listo.no { color: #8a5d10; }
+    @media (max-width: 760px) { .part { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <section class="hero-window" aria-labelledby="titulo">
+      <header class="topbar">
+        <div class="crumb">Medidor de Estrés IoT <span aria-hidden="true">/</span> <strong id="crumb-part">Participantes</strong></div>
+        <div class="top-actions">
+          <div class="mqtt-pill conn-off" id="conn-pill"><span class="status-dot"></span> <span id="conn-text">ESP32: sin conexión</span></div>
+          <div class="demo-pill nodata" id="origen-pill">—</div>
+        </div>
+        <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+      </header>
+      <div class="hero-content">
+        <div class="page-heading">
+          <div>
+            <h1 id="titulo">Participantes</h1>
+            <p class="subtitle" id="subtitulo">Mediciones reales del ESP32 (Pulse Sensor GPIO 34 · DS18B20 GPIO 27). Prototipo académico, no es un dispositivo médico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page">
+      <div class="replay-banner" id="banner-sim" role="note"><strong>MODO SIMULACIÓN (pruebas en el PC).</strong> Los valores son ficticios, no vienen del ESP32 y se guardan en una carpeta separada, marcados como simulación.</div>
+      <div class="aviso-senal" id="aviso-conexion" role="alert"></div>
+
+      <!-- ===================== VISTA: PARTICIPANTES ===================== -->
+      <section class="vista activa" id="v-participantes" aria-label="Participantes">
+        <article class="card bloque">
+          <h2>Nuevo participante</h2>
+          <div class="fila">
+            <input class="campo" id="nuevo-nombre" maxlength="40" autocomplete="off" placeholder="Nombre o apodo" aria-label="Nombre o apodo del participante">
+            <button class="button primary" id="btn-crear" type="button">Crear y hacer la prueba inicial</button>
+          </div>
+          <div class="msg" id="msg-crear" aria-live="polite"></div>
+        </article>
+        <article class="card bloque">
+          <h2>Participantes registrados</h2>
+          <div class="lista-part" id="lista-part"><div class="vacio">Cargando…</div></div>
+        </article>
+        <article class="card bloque" id="bloque-esp32">
+          <h2>ESP32</h2>
+          <div class="fila">
+            <span id="esp32-estado">—</span>
+            <button class="button" id="btn-conectar" type="button">Conectar ESP32 (COM3)</button>
+          </div>
+          <div class="msg" id="msg-esp32"></div>
+        </article>
+        <article class="card bloque">
+          <h2>Administración</h2>
+          <button class="button peligro" id="btn-borrar" type="button">Borrar todos los registros</button>
+          <div class="confirmar" id="confirmar-borrado" role="dialog" aria-label="Confirmar borrado">
+            <p><strong>Se eliminarán TODOS los participantes y TODOS sus historiales.</strong> No se puede deshacer. No se borran las evidencias técnicas, el código ni la configuración.</p>
+            <p>Para confirmar escribe <strong>BORRAR TODO</strong>:</p>
+            <div class="fila">
+              <input class="campo" id="texto-borrado" autocomplete="off" aria-label="Escribe BORRAR TODO">
+              <button class="button peligro" id="btn-borrar-ok" type="button">Confirmar borrado</button>
+              <button class="button" id="btn-borrar-no" type="button">Cancelar</button>
+            </div>
+            <div class="msg" id="msg-borrar"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================== VISTA: PARTICIPANTE SELECCIONADO ===================== -->
+      <section class="vista" id="v-perfil" aria-label="Participante seleccionado">
+        <article class="card bloque">
+          <h2 id="perfil-nombre">—</h2>
+          <div class="part-info" id="perfil-info"></div>
+          <div class="fila" style="margin-top:12px">
+            <button class="button primary" id="btn-perfil-monitoreo" type="button">Iniciar monitoreo continuo</button>
+            <button class="button" id="btn-perfil-prueba" type="button">Prueba inicial (60 s)</button>
+            <button class="button" id="btn-perfil-historial" type="button">Ver historial</button>
+            <button class="button" id="btn-perfil-volver" type="button">Cambiar participante</button>
+          </div>
+          <div class="listo" id="perfil-listo"></div>
+          <div class="msg" id="msg-perfil"></div>
+        </article>
+      </section>
+
+      <!-- ===================== VISTA: PRUEBA INICIAL ===================== -->
+      <section class="vista" id="v-prueba" aria-label="Prueba inicial">
+        <article class="card bloque" id="prueba-instr">
+          <h2>Prueba inicial de <span id="prueba-nombre">—</span> (<span id="prueba-dur">60</span> s)</h2>
+          <ol class="instrucciones">
+            <li>Apoya la mano y el antebrazo sobre la mesa, sin apretar.</li>
+            <li>Coloca la yema del dedo índice sobre el Pulse Sensor, cubriéndolo por completo, con presión suave.</li>
+            <li>Mantén el DS18B20 en contacto con la piel como en las pruebas anteriores.</li>
+            <li>Ubica tu pulso con la otra mano (cuello o muñeca): contarás los latidos durante los primeros 30 s.</li>
+            <li>No hables ni muevas la mano durante la medición.</li>
+          </ol>
+          <p class="vivo-linea" id="prueba-previa">—</p>
+          <div class="fila">
+            <button class="button primary" id="btn-prueba-autorizar" type="button">Autorizo: comenzar la prueba</button>
+            <button class="button" id="btn-prueba-volver" type="button">Volver</button>
+          </div>
+          <div class="msg" id="msg-prueba"></div>
+        </article>
+        <div class="guia" id="guia" role="alert" aria-live="assertive">
+          <div class="guia-fase" id="guia-fase">Prueba inicial</div>
+          <div class="guia-titulo" id="guia-titulo">—</div>
+          <div class="guia-texto" id="guia-texto"></div>
+          <div class="guia-cuenta" id="guia-cuenta"></div>
+          <div class="guia-barra"><div id="guia-barra"></div></div>
+          <div class="vivo-linea" id="guia-vivo"></div>
+          <div class="guia-botones"><button class="button" id="btn-prueba-cancelar" type="button">Cancelar prueba</button></div>
+        </div>
+        <article class="card bloque" id="prueba-resultado" hidden>
+          <h2>Resultados de la prueba inicial</h2>
+          <div id="res-resumen" class="vivo-linea"></div>
+          <table class="tabla" aria-label="Paneles de la prueba"><thead><tr><th>t (s)</th><th>BPM</th><th>Calidad</th><th>Variación</th><th>Temp (°C)</th></tr></thead><tbody id="res-tabla"></tbody></table>
+          <div class="apto" id="res-apto"></div>
+          <div class="fila" style="margin-top:12px">
+            <label for="res-latidos">Latidos contados en 30 s:</label>
+            <input class="campo" id="res-latidos" inputmode="numeric" style="flex:0 0 90px">
+            <button class="button" id="btn-res-manual" type="button">Comparar</button>
+          </div>
+          <div class="msg" id="res-manual"></div>
+          <p style="font-size:11px;color:#555">La prueba inicial no se guarda en el historial. Solo se guarda que fue superada.</p>
+          <div class="fila">
+            <button class="button primary" id="btn-res-monitoreo" type="button">Iniciar monitoreo continuo</button>
+            <button class="button" id="btn-res-repetir" type="button">Repetir la prueba</button>
+            <button class="button" id="btn-res-volver" type="button">Volver al participante</button>
+          </div>
+          <div class="listo" id="res-listo"></div>
+          <div class="msg" id="msg-res"></div>
+        </article>
+      </section>
+
+      <!-- ===================== VISTA: MONITOREO CONTINUO ===================== -->
+      <section class="vista" id="v-monitoreo" aria-label="Monitoreo continuo">
+        <section class="grid" aria-label="Lecturas en vivo">
+          <article class="card metric-card">
+            <div class="metric-top"><div class="metric-name">Frecuencia cardíaca</div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="metric-value-row"><span class="metric-value na" id="m-bpm">—</span><span class="metric-unit">BPM</span></div>
+            <div class="metric-detail" id="m-bpm-det">Sin datos</div>
+            <div class="metric-foot"><span>Pulse Sensor · GPIO 34</span><span class="sim-tag pending" id="m-bpm-tag">SIN DATOS</span></div>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top"><div class="metric-name">Temperatura</div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="metric-value-row"><span class="metric-value na" id="m-temp">—</span><span class="metric-unit">°C</span></div>
+            <div class="metric-detail" id="m-temp-det">Sin datos</div>
+            <div class="metric-foot"><span>DS18B20 · GPIO 27</span><span class="sim-tag pending" id="m-temp-tag">SIN DATOS</span></div>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top"><div class="metric-name">Sesión</div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="metric-value-row"><span class="metric-value" id="m-duracion">00:00</span></div>
+            <div class="metric-detail" id="m-ses-det">—</div>
+            <div class="metric-foot"><span id="m-leds">LED físicos: —</span><span class="sim-tag pending" id="m-conn-tag">—</span></div>
+          </article>
+          <!-- Sudoración SIMULADA (conservada de index_esp32.html). No se guarda ni se mezcla con las mediciones reales. -->
+          <article class="card metric-card sim-card" aria-label="Sudoración simulada, valor ficticio de demostración">
+            <div class="metric-top"><div class="metric-name">SUDORACIÓN SIMULADA · DEMO</div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="metric-value-row"><span class="metric-value sim-valor" id="sim-sudor-valor">20</span><span class="metric-unit">% · FICTICIO</span></div>
+            <div class="metric-detail">Valor ficticio controlado a mano. No hay sensor de sudoración conectado. No se guarda en el historial.</div>
+            <div class="sim-demo" role="group" aria-label="Semáforo de demostración, simulado">
+              <div class="sim-demo-luces" aria-hidden="true"><div class="luz roja" id="sim-luz-roja"></div><div class="luz amarilla" id="sim-luz-amarilla"></div><div class="luz verde" id="sim-luz-verde"></div></div>
+              <div class="sim-demo-texto"><strong>DEMO: <span id="sim-demo-estado">VERDE</span></strong><br>Solo en pantalla. No controla los LEDs físicos.</div>
+            </div>
+            <div class="sim-botones"><button class="button" id="sim-subir" type="button">+10 % (simulado)</button><button class="button" id="sim-restablecer" type="button">Restablecer 20 %</button></div>
+            <div class="metric-foot"><span>Sin sensor conectado</span><span class="sim-tag simulado">SIMULADO · DEMO</span></div>
+          </article>
+          <article class="card trend-card graf-full">
+            <div class="card-heading"><div><h2 class="card-title">Frecuencia cardíaca (BPM)</h2><p class="card-subtitle">Desde el inicio del monitoreo · un punto cada 5 s · los huecos son paneles sin BPM válido o sin conexión</p></div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="chart-wrap"><svg id="g-bpm" class="grafico" viewBox="0 0 760 240" role="img" aria-label="Gráfico de BPM del monitoreo"></svg></div>
+            <div class="chart-footer"><span id="g-bpm-pie">—</span></div>
+          </article>
+          <article class="card trend-card graf-full">
+            <div class="card-heading"><div><h2 class="card-title">Temperatura (°C)</h2><p class="card-subtitle">Desde el inicio del monitoreo · un punto por segundo · los huecos son lecturas no válidas o sin conexión</p></div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="chart-wrap"><svg id="g-temp" class="grafico" viewBox="0 0 760 240" role="img" aria-label="Gráfico de temperatura del monitoreo"></svg></div>
+            <div class="chart-footer"><span id="g-temp-pie">—</span></div>
+          </article>
+        </section>
+        <article class="card bloque" style="margin-top:16px">
+          <div class="fila"><button class="button peligro" id="btn-finalizar" type="button">Finalizar monitoreo</button><span class="msg" id="msg-mon"></span></div>
+          <div class="event-list" id="m-eventos" aria-live="polite" style="margin-top:10px"></div>
+        </article>
+      </section>
+
+      <!-- ===================== VISTA: HISTORIAL ===================== -->
+      <section class="vista" id="v-historial" aria-label="Historial">
+        <article class="card bloque">
+          <h2>Historial de <span id="hist-nombre">—</span></h2>
+          <div class="sesiones" id="hist-lista"></div>
+          <div class="fila" style="margin-top:10px"><button class="button" id="btn-hist-volver" type="button">Volver al participante</button></div>
+        </article>
+        <section class="grid">
+          <article class="card trend-card graf-full">
+            <div class="card-heading"><div><h2 class="card-title">Frecuencia cardíaca (BPM)</h2><p class="card-subtitle" id="hist-sub-bpm">Selecciona una sesión</p></div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="chart-wrap"><svg id="h-bpm" class="grafico" viewBox="0 0 760 240" role="img" aria-label="Gráfico de BPM de la sesión seleccionada"></svg></div>
+            <div class="chart-footer"><span id="h-bpm-pie">—</span></div>
+          </article>
+          <article class="card trend-card graf-full">
+            <div class="card-heading"><div><h2 class="card-title">Temperatura (°C)</h2><p class="card-subtitle" id="hist-sub-temp">Selecciona una sesión</p></div><span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="chart-wrap"><svg id="h-temp" class="grafico" viewBox="0 0 760 240" role="img" aria-label="Gráfico de temperatura de la sesión seleccionada"></svg></div>
+            <div class="chart-footer"><span id="h-temp-pie">—</span></div>
+          </article>
+        </section>
+      </section>
+
+      <div class="notice"><strong>Nota:</strong> prototipo académico, no es un dispositivo médico; no diagnostica estrés. Los LEDs físicos permanecen apagados en esta fase. La sudoración es SIMULADA.</div>
+    </div>
+  </main>
+</div>
+<footer class="taskbar" aria-label="Barra de tareas">
+  <button class="start-btn" type="button">⊞ Inicio</button>
+  <div class="taskbar-app" aria-current="page">Medidor de estrés</div>
+  <span class="taskbar-spacer"></span>
+  <time class="taskbar-clock" id="reloj"></time>
+</footer>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const num = (x) => typeof x === "number" && isFinite(x);
+  const BPM_VIGENTE_MS = 6500, DATO_VIEJO_MS = 3000, HUECO_TEMP = 3, HUECO_BPM = 8;
+
+  const st = {
+    puente: { conexion: "desconectado" }, sseVivo: false, ultimo: null, ultimoPc: 0,
+    estadoApp: null, participantes: [], origen: null,
+    sel: null,                        // participante seleccionado
+    prueba: null,                     // {fase, t0Local, dur, conteo, pitidos:Set}
+    resultado: null,
+    sesion: null,                     // {id, bpm:[], temp:[], t0Local}
+    hist: null
+  };
+
+  // ---------------- utilidades ----------------
+  async function api(ruta, cuerpo) {
+    const op = cuerpo === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) };
+    const r = await fetch(ruta, op);
+    let j = {};
+    try { j = await r.json(); } catch (e) { /* vacío */ }
+    if (!r.ok) throw new Error(j.error || ("Error " + r.status));
+    return j;
+  }
+  const mmss = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); };
+  const fecha = (iso) => iso ? new Date(iso).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "medium" }) : "—";
+  const hora = (iso) => iso ? new Date(iso).toLocaleTimeString("es-CL") : "—";
+  function msg(id, texto, tipo) { const e = $(id); e.textContent = texto || ""; e.className = "msg" + (tipo ? " " + tipo : ""); }
+
+  let audio = null;
+  function pitido(freq, ms) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq; g.gain.value = 0.18; o.connect(g); g.connect(audio.destination);
+      o.start(); o.stop(audio.currentTime + ms / 1000);
+    } catch (e) { /* sin sonido */ }
+  }
+
+  function vista(id) {
+    document.querySelectorAll(".vista").forEach((v) => v.classList.toggle("activa", v.id === id));
+    const titulos = { "v-participantes": "Participantes", "v-perfil": "Participante", "v-prueba": "Prueba inicial", "v-monitoreo": "Monitoreo continuo", "v-historial": "Historial" };
+    $("titulo").textContent = titulos[id] + (st.sel && id !== "v-participantes" ? " · " + st.sel.nombre : "");
+    $("crumb-part").textContent = st.sel && id !== "v-participantes" ? st.sel.nombre : "Participantes";
+  }
+
+  // ---------------- estado de conexión y dato actual ----------------
+  function conexion() {
+    if (!st.sseVivo) return "puente";
+    if (st.puente.conexion !== "conectado") return st.puente.conexion;
+    if (!st.ultimo) return "esperando";
+    if (Date.now() - st.ultimoPc > DATO_VIEJO_MS) return "sin_datos";
+    return "conectado";
+  }
+  function datoActual() {                  // null si no es actual: nunca se muestra un dato viejo como actual
+    if (conexion() !== "conectado") return null;
+    const d = st.ultimo;
+    return {
+      bpm: num(d.bpm) && num(d.pe) && d.pe <= BPM_VIGENTE_MS ? d.bpm : null,
+      txt: d.txt, cal: d.cal, var: d.var, tc: num(d.tc) ? d.tc : null, te: d.te, mu: d.mu, pa: d.pa, leds: d.leds, pe: d.pe
+    };
+  }
+  function textoVivo(d) {
+    if (!d) return "Sin datos actuales del ESP32";
+    return "BPM " + (d.bpm !== null ? d.bpm : "— (" + d.txt + ")") + " · Temp " + (d.tc !== null ? d.tc.toFixed(1) + " °C" : "—") + " · Calidad " + d.cal;
+  }
+  function listoParaMonitoreo() {
+    const d = datoActual();
+    if (!d) return [false, "Esperando datos actuales del ESP32…"];
+    if (d.tc === null) return [false, "Esperando una temperatura válida…"];
+    if (d.bpm === null) return [false, "Esperando un BPM válido (coloca el dedo y espera unos segundos)…"];
+    return [true, "Lecturas actuales válidas: " + d.bpm + " BPM, " + d.tc.toFixed(1) + " °C"];
+  }
+
+  function pintarConexion() {
+    const c = conexion();
+    const t = { conectado: ["ESP32 conectado", "conn-ok"], esperando: ["ESP32: esperando datos", "conn-wait"],
+      sin_datos: ["ESP32: sin datos recientes", "conn-wait"], desconectado: ["ESP32 desconectado", "conn-off"],
+      puente: ["Sin conexión con la aplicación", "conn-off"] }[c] || ["ESP32 desconectado", "conn-off"];
+    $("conn-pill").className = "mqtt-pill " + t[1];
+    $("conn-text").textContent = t[0];
+    const sim = st.origen === "simulacion";
+    $("origen-pill").textContent = sim ? "SIMULACIÓN" : c === "conectado" ? "EN VIVO" : "SIN DATOS";
+    $("origen-pill").className = "demo-pill " + (sim ? "replay" : c === "conectado" ? "live" : "nodata");
+    $("banner-sim").classList.toggle("show", sim);
+    $("esp32-estado").textContent = sim ? "Modo simulación: no se usa COM3." : t[0] + (st.puente.mensaje ? " · " + st.puente.mensaje : "");
+    $("btn-conectar").hidden = sim;
+    $("btn-conectar").disabled = c === "conectado" || c === "esperando";
+    // Aviso visible si se pierde la conexión durante la prueba o el monitoreo
+    const enCurso = st.sesion || (st.prueba && st.prueba.fase === "midiendo");
+    const aviso = $("aviso-conexion");
+    if (enCurso && c !== "conectado") {
+      aviso.textContent = c === "puente" ? "SE PERDIÓ LA CONEXIÓN CON LA APLICACIÓN (puente). Los valores en pantalla no son actuales."
+        : "SIN DATOS DEL ESP32 desde hace más de 3 s. Los valores se ocultan hasta que vuelva la señal.";
+      aviso.classList.add("show");
+    } else aviso.classList.remove("show");
+  }
+
+  // ---------------- PARTICIPANTES ----------------
+  async function cargarParticipantes() {
+    const j = await api("/api/participantes");
+    st.participantes = j.participantes; st.origen = j.origen;
+    const cont = $("lista-part"); cont.textContent = "";
+    if (!j.participantes.length) {
+      const v = document.createElement("div"); v.className = "vacio"; v.textContent = "No hay participantes registrados."; cont.appendChild(v);
+    }
+    j.participantes.forEach((p) => {
+      const fila = document.createElement("div"); fila.className = "part";
+      const izq = document.createElement("div");
+      const n = document.createElement("div"); n.className = "part-nombre"; n.textContent = p.nombre;
+      const i = document.createElement("div"); i.className = "part-info";
+      i.textContent = (p.verificacion && p.verificacion.apto ? "Prueba inicial superada el " + fecha(p.verificacion.fecha) : "Sin prueba inicial") +
+        " · " + p.n_sesiones + " sesión(es)";
+      izq.append(n, i);
+      const b = document.createElement("button"); b.className = "button"; b.type = "button"; b.textContent = "Seleccionar";
+      b.addEventListener("click", () => seleccionar(p.id));
+      fila.append(izq, b); cont.appendChild(fila);
+    });
+    pintarConexion();
+  }
+
+  async function crear() {
+    const nombre = $("nuevo-nombre").value;
+    try {
+      const j = await api("/api/participantes", { nombre: nombre });
+      $("nuevo-nombre").value = ""; msg("msg-crear", "Participante creado.", "ok");
+      await cargarParticipantes();
+      st.sel = j.participante;
+      abrirPrueba();
+    } catch (e) { msg("msg-crear", e.message, "error"); }
+  }
+
+  async function seleccionar(pid) {
+    await cargarParticipantes();
+    st.sel = st.participantes.find((p) => p.id === pid) || null;
+    if (!st.sel) return;
+    abrirPerfil();
+  }
+
+  function abrirPerfil() {
+    const p = st.sel;
+    $("perfil-nombre").textContent = p.nombre;
+    const v = p.verificacion;
+    $("perfil-info").textContent = (v && v.apto ? "Prueba inicial superada el " + fecha(v.fecha) + " (" + v.bpm_validos + "/" + v.paneles + " BPM válidos)" : "Debe realizar la prueba inicial de 60 s antes del primer monitoreo.") +
+      " · " + (p.n_sesiones || 0) + " sesión(es) en el historial";
+    $("btn-perfil-monitoreo").hidden = !(v && v.apto);
+    $("btn-perfil-prueba").textContent = v && v.apto ? "Repetir prueba inicial (opcional)" : "Realizar prueba inicial (60 s)";
+    msg("msg-perfil", "");
+    vista("v-perfil");
+    pintarListo();
+  }
+
+  function pintarListo() {
+    const [ok, texto] = listoParaMonitoreo();
+    ["perfil-listo", "res-listo"].forEach((id) => { $(id).textContent = texto; $(id).className = "listo " + (ok ? "si" : "no"); });
+    $("btn-perfil-monitoreo").disabled = !ok;
+    $("btn-res-monitoreo").disabled = !ok || !(st.resultado && st.resultado.apto);
+  }
+
+  // ---------------- PRUEBA INICIAL ----------------
+  function abrirPrueba() {
+    st.prueba = null; st.resultado = null;
+    $("prueba-nombre").textContent = st.sel.nombre;
+    $("prueba-dur").textContent = Math.round((st.estadoApp && st.estadoApp.duracion_prueba) || 60);
+    $("prueba-instr").hidden = false; $("prueba-resultado").hidden = true; $("guia").className = "guia";
+    $("btn-prueba-cancelar").hidden = false; $("res-latidos").value = "";
+    msg("msg-prueba", "");
+    vista("v-prueba");
+  }
+
+  function autorizarPrueba() {
+    if (conexion() !== "conectado") { msg("msg-prueba", "El ESP32 no está enviando datos. Conéctalo antes de empezar.", "error"); return; }
+    pitido(600, 1);  // desbloquea el audio con el clic de autorización
+    const dur = (st.estadoApp && st.estadoApp.duracion_prueba) || 60;
+    st.prueba = { fase: "prep", t0Local: Date.now(), dur: dur, conteo: Math.min(30, dur / 2), pitidos: new Set() };
+    $("prueba-instr").hidden = true; $("prueba-resultado").hidden = true;
+    tickPrueba();
+  }
+
+  function guia(clase, fase, titulo, texto, cuenta, frac) {
+    $("guia").className = "guia show " + clase;
+    $("guia-fase").textContent = fase; $("guia-titulo").textContent = titulo; $("guia-texto").textContent = texto;
+    $("guia-cuenta").textContent = cuenta; $("guia-barra").style.width = (100 * Math.min(1, frac)) + "%";
+  }
+  function unaVez(clave, f, ms) { if (!st.prueba.pitidos.has(clave)) { st.prueba.pitidos.add(clave); pitido(f, ms); } }
+
+  async function tickPrueba() {
+    const p = st.prueba;
+    if (!p) return;
+    const ahora = Date.now();
+    if (p.fase === "prep") {
+      const resta = 5 - (ahora - p.t0Local) / 1000;
+      if (resta > 0) {
+        const n = Math.ceil(resta);
+        unaVez("p" + n, 600, 120);
+        guia("preparacion", "Preparación (no cuenta como medición)", "PREPÁRATE", "Coloca el dedo sobre el sensor y quédate quieto.", String(n), (5 - resta) / 5);
+      } else {
+        p.fase = "iniciando";
+        try {
+          await api("/api/prueba/iniciar", { participante_id: st.sel.id });
+          p.fase = "midiendo"; p.tMed = Date.now();
+          unaVez("inicio", 1200, 400);
+        } catch (e) {
+          st.prueba = null; $("guia").className = "guia"; $("prueba-instr").hidden = false;
+          msg("msg-prueba", e.message, "error"); return;
+        }
+      }
+    } else if (p.fase === "midiendo") {
+      const t = (ahora - p.tMed) / 1000, dur = p.dur, tt = Math.min(Math.floor(t), dur), resta = Math.max(0, dur - tt);
+      const crono = String(tt).padStart(2, "0") + "/" + dur + " s · restan " + resta + " s";
+      if (t < p.conteo) {
+        guia("con_dedo", "Conteo manual: " + String(Math.floor(t)).padStart(2, "0") + "/" + p.conteo + " s", "CUENTA TUS LATIDOS AHORA", "Cuenta en silencio con la otra mano. Mantén el dedo quieto.", crono, t / dur);
+      } else if (t < p.conteo + 3) {
+        unaVez("finconteo", 1500, 500);
+        guia("sin_dedo", "Fin del conteo manual", "DETÉN EL CONTEO", "Recuerda el número. Mantén el dedo en el sensor.", crono, t / dur);
+      } else {
+        unaVez("finconteo", 1500, 500);
+        guia("preparacion", "Midiendo", "MANTÉN EL DEDO QUIETO", "La medición continúa.", crono, t / dur);
+      }
+      $("guia-vivo").textContent = textoVivo(datoActual());
+      if (t >= dur) { unaVez("final", 1800, 1000); p.fase = "esperando_resultado"; guia("fin", "Prueba inicial", "PRUEBA FINALIZADA", "Calculando resultados…", dur + "/" + dur + " s", 1); }
+    }
+    if (st.prueba && st.prueba.fase !== "terminada") setTimeout(tickPrueba, 200);
+  }
+
+  function mostrarResultado(res) {
+    st.resultado = res;
+    if (st.prueba) st.prueba.fase = "terminada";
+    $("guia").className = "guia show fin";
+    $("guia-fase").textContent = "Prueba inicial"; $("guia-titulo").textContent = "PRUEBA FINALIZADA"; $("guia-texto").textContent = ""; $("guia-vivo").textContent = "";
+    $("btn-prueba-cancelar").hidden = true;
+    $("prueba-resultado").hidden = false;
+    const cal = Object.entries(res.calidades).map(([k, v]) => k + " ×" + v).join(", ");
+    $("res-resumen").textContent = "BPM válidos: " + res.bpm_validos + "/" + res.paneles_esperados + (res.bpm_prom ? " · promedio " + res.bpm_prom : "") +
+      " · Temperatura: " + (res.temp_min !== null ? res.temp_min.toFixed(1) + "–" + res.temp_max.toFixed(1) + " °C (" + res.temp_validas + " lecturas)" : "sin lecturas") +
+      " · Datos recibidos: " + res.lineas + " · Calidad: " + (cal || "—") + (res.pausa_max !== null ? " · Pausa máx. muestreo: " + res.pausa_max + " ms" : "");
+    const tb = $("res-tabla"); tb.textContent = "";
+    res.paneles.forEach((x) => {
+      const tr = document.createElement("tr");
+      [x.t.toFixed(0), x.bpm !== null ? x.bpm : "— (" + x.txt + ")", x.cal, x.var !== null ? x.var : "—", num(x.tc) ? x.tc.toFixed(1) : "—"]
+        .forEach((v) => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    $("res-apto").className = "apto " + (res.apto ? "si" : "no");
+    $("res-apto").textContent = res.apto ? "Señal suficiente: prueba inicial SUPERADA. Ya puede iniciar el monitoreo continuo."
+      : "Señal insuficiente: " + res.motivos.join("; ") + ". Revisa la colocación del dedo y repite la prueba.";
+    $("btn-res-monitoreo").hidden = !res.apto;
+    msg("res-manual", "");
+    pintarListo();
+    cargarParticipantes().then(() => { st.sel = st.participantes.find((p) => p.id === st.sel.id) || st.sel; });
+  }
+
+  async function compararManual() {
+    const n = parseInt($("res-latidos").value, 10);
+    try {
+      const j = await api("/api/prueba/manual", { participante_id: st.sel.id, latidos: n });
+      const m = j.manual;
+      msg("res-manual", "BPM manual = " + m.latidos + " × 2 = " + m.bpm_manual + " · Programa (primeros 30 s): " + (m.bpm_programa !== null ? m.bpm_programa : "sin BPM válidos") +
+        (m.diferencia_pct !== null ? " · Diferencia: " + (m.diferencia_pct > 0 ? "+" : "") + m.diferencia_pct + " %" : ""), "ok");
+    } catch (e) { msg("res-manual", e.message, "error"); }
+  }
+
+  async function cancelarPrueba() {
+    st.prueba = null; $("guia").className = "guia";
+    try { await api("/api/prueba/cancelar", {}); } catch (e) { /* nada */ }
+    $("prueba-instr").hidden = false; msg("msg-prueba", "Prueba cancelada.", "error");
+  }
+
+  // ---------------- MONITOREO ----------------
+  async function iniciarMonitoreo(idMsg) {
+    try {
+      const j = await api("/api/sesion/iniciar", { participante_id: st.sel.id });
+      st.sesion = { id: j.sesion_id, bpm: [], temp: [], t0Local: Date.now(), eventos: [] };
+      st.prueba = null;
+      $("m-eventos").textContent = ""; evento("Inicio del monitoreo", 0);
+      vista("v-monitoreo"); pintarMonitoreo();
+    } catch (e) { msg(idMsg, e.message, "error"); }
+  }
+
+  function evento(texto, t, alerta) {
+    const ev = document.createElement("div"); ev.className = "event";
+    const ic = document.createElement("div"); ic.className = "event-icon " + (alerta ? "alert" : ""); ic.textContent = alerta ? "!" : "✓";
+    const b = document.createElement("div"); const h = document.createElement("div"); h.className = "event-title"; h.textContent = texto; b.appendChild(h);
+    const tm = document.createElement("time"); tm.className = "event-time"; tm.textContent = mmss(t);
+    ev.append(ic, b, tm); $("m-eventos").prepend(ev);
+    while ($("m-eventos").children.length > 8) $("m-eventos").removeChild($("m-eventos").lastElementChild);
+  }
+
+  function pintarMonitoreo() {
+    if (!st.sesion) return;
+    const d = datoActual();
+    const bpmOk = d && d.bpm !== null, tOk = d && d.tc !== null;
+    $("m-bpm").textContent = bpmOk ? d.bpm : "—"; $("m-bpm").classList.toggle("na", !bpmOk);
+    $("m-bpm-det").textContent = d ? (bpmOk ? "Válido · Calidad " + d.cal + " (variación " + d.var + ")" : (d.txt || "Sin lectura") + " · Calidad " + d.cal) : "SIN DATOS ACTUALES";
+    $("m-bpm-tag").textContent = bpmOk ? (st.origen === "simulacion" ? "SIMULACIÓN" : "EN VIVO") : d ? "SIN BPM" : "SIN DATOS";
+    $("m-bpm-tag").className = "sim-tag " + (bpmOk ? "live" : d ? "warn" : "pending");
+    $("m-temp").textContent = tOk ? d.tc.toFixed(1) : "—"; $("m-temp").classList.toggle("na", !tOk);
+    $("m-temp-det").textContent = d ? (tOk ? "Lectura de hace " + (num(d.te) ? (d.te / 1000).toFixed(1) : "?") + " s" : "Sin lectura válida del DS18B20") : "SIN DATOS ACTUALES";
+    $("m-temp-tag").textContent = tOk ? (st.origen === "simulacion" ? "SIMULACIÓN" : "EN VIVO") : d ? "FALLO" : "SIN DATOS";
+    $("m-temp-tag").className = "sim-tag " + (tOk ? "live" : d ? "warn" : "pending");
+    $("m-duracion").textContent = mmss((Date.now() - st.sesion.t0Local) / 1000);
+    $("m-ses-det").textContent = "Inicio " + new Date(st.sesion.t0Local).toLocaleTimeString("es-CL") + " · " + st.sesion.temp.length + " datos recibidos";
+    $("m-leds").textContent = "LED físicos: " + (d ? (d.leds === "000" ? "apagados (000)" : "REVISAR " + d.leds) : "—");
+    $("m-conn-tag").textContent = d ? d.mu + " muestras/s · pausa " + d.pa + " ms" : "SIN DATOS";
+    $("m-conn-tag").className = "sim-tag " + (d ? (d.mu >= 45 ? "live" : "warn") : "pending");
+  }
+
+  function graficosMonitoreo() {
+    if (!st.sesion) return;
+    const T = Math.max(60, st.sesion.temp.length ? st.sesion.temp[st.sesion.temp.length - 1][0] : 0);
+    dibujar("g-bpm", st.sesion.bpm, { tMax: T, hueco: HUECO_BPM, minRango: 30, piso: 40, techo: 200, decimales: 0 });
+    dibujar("g-temp", st.sesion.temp, { tMax: T, hueco: HUECO_TEMP, minRango: 2, piso: 0, techo: 60, decimales: 1 });
+    $("g-bpm-pie").textContent = st.sesion.bpm.length + " paneles · " + st.sesion.bpm.filter((p) => num(p[1])).length + " con BPM válido";
+    $("g-temp-pie").textContent = st.sesion.temp.length + " lecturas · " + st.sesion.temp.filter((p) => num(p[1])).length + " válidas";
+  }
+
+  async function finalizarMonitoreo() {
+    if (!st.sesion) return;
+    $("btn-finalizar").disabled = true;
+    try {
+      const j = await api("/api/sesion/finalizar", {});
+      const id = j.sesion.id; st.sesion = null;
+      await seleccionar(st.sel.id);
+      await abrirHistorial(id);
+    } catch (e) { msg("msg-mon", e.message, "error"); }
+    $("btn-finalizar").disabled = false;
+  }
+
+  // ---------------- GRÁFICOS (SVG, sin bibliotecas externas) ----------------
+  function svg(n, a, p) { const e = document.createElementNS("http://www.w3.org/2000/svg", n); Object.keys(a).forEach((k) => e.setAttribute(k, a[k])); p.appendChild(e); return e; }
+  function dibujar(id, puntos, o) {
+    const g = $(id); while (g.firstChild) g.removeChild(g.firstChild);
+    const L = 48, R = 744, T = 14, B = 197;
+    const val = puntos.filter((p) => num(p[1])).map((p) => p[1]);
+    let lo, hi;
+    if (val.length) {
+      lo = Math.min.apply(null, val); hi = Math.max.apply(null, val);
+      if (hi - lo < o.minRango) { const m = (hi + lo) / 2; lo = m - o.minRango / 2; hi = m + o.minRango / 2; }
+      const pad = (hi - lo) * 0.1; lo = Math.max(o.piso, lo - pad); hi = Math.min(o.techo, hi + pad);
+    } else { lo = o.decimales ? 20 : 50; hi = o.decimales ? 35 : 110; }
+    const x = (t) => L + (t / o.tMax) * (R - L), y = (v) => B - ((v - lo) / (hi - lo)) * (B - T);
+    for (let k = 0; k <= 4; k++) {
+      const v = lo + (hi - lo) * k / 4;
+      svg("line", { x1: L, y1: y(v), x2: R, y2: y(v), class: "chart-grid" }, g);
+      svg("text", { x: L - 6, y: y(v) + 3, "text-anchor": "end", class: "chart-label" }, g).textContent = v.toFixed(o.decimales);
+    }
+    for (let k = 0; k <= 4; k++) {
+      const t = o.tMax * k / 4;
+      svg("text", { x: x(t), y: 220, "text-anchor": k === 0 ? "start" : k === 4 ? "end" : "middle", class: "chart-label" }, g).textContent = mmss(t);
+    }
+    // Para sesiones largas se dibuja como máximo ~1500 puntos (los datos guardados no se reducen)
+    const paso = Math.max(1, Math.ceil(puntos.length / 1500));
+    let d = "", abierto = false, prevT = null, ultimo = null;
+    for (let i = 0; i < puntos.length; i += paso) {
+      const p = puntos[i];
+      if (num(p[1])) {
+        const corte = prevT !== null && p[0] - prevT > o.hueco * paso;
+        d += (abierto && !corte ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1) + " ";
+        abierto = true; ultimo = p;
+      } else abierto = false;
+      prevT = p[0];
+    }
+    svg("path", { d: d.trim(), class: "chart-line" }, g);
+    if (ultimo) svg("circle", { cx: x(ultimo[0]), cy: y(ultimo[1]), r: 4, class: "chart-point" }, g);
+    if (!puntos.length) svg("text", { x: (L + R) / 2, y: (T + B) / 2, "text-anchor": "middle", class: "chart-label" }, g).textContent = "Sin datos todavía";
+    else if (!val.length) svg("text", { x: (L + R) / 2, y: (T + B) / 2, "text-anchor": "middle", class: "chart-label" }, g).textContent = "Sin lecturas válidas";
+  }
+
+  // ---------------- HISTORIAL ----------------
+  async function abrirHistorial(sidSel) {
+    $("hist-nombre").textContent = st.sel.nombre;
+    vista("v-historial");
+    const j = await api("/api/sesiones?pid=" + encodeURIComponent(st.sel.id));
+    const cont = $("hist-lista"); cont.textContent = "";
+    if (!j.sesiones.length) { const v = document.createElement("div"); v.className = "vacio"; v.textContent = "Este participante aún no tiene sesiones de monitoreo."; cont.appendChild(v); }
+    j.sesiones.slice().reverse().forEach((s) => {
+      const b = document.createElement("button"); b.className = "button"; b.type = "button"; b.dataset.id = s.id;
+      b.textContent = fecha(s.inicio) + " · " + mmss(s.duracion_s || 0) + (s.interrumpida ? " · interrumpida" : "") + (s.origen === "simulacion" ? " · SIMULACIÓN" : "");
+      b.addEventListener("click", () => verSesion(s.id));
+      cont.appendChild(b);
+    });
+    const elegir = sidSel || (j.sesiones.length ? j.sesiones[j.sesiones.length - 1].id : null);
+    if (elegir) verSesion(elegir); else { dibujar("h-bpm", [], { tMax: 60, hueco: 8, minRango: 30, piso: 40, techo: 200, decimales: 0 }); dibujar("h-temp", [], { tMax: 60, hueco: 3, minRango: 2, piso: 0, techo: 60, decimales: 1 }); }
+  }
+
+  async function verSesion(sid) {
+    document.querySelectorAll("#hist-lista .button").forEach((b) => b.classList.toggle("sel", b.dataset.id === sid));
+    const j = await api("/api/sesiones/" + encodeURIComponent(st.sel.id) + "/" + encodeURIComponent(sid));
+    const s = j.sesion, T = Math.max(60, s.duracion_s || 0);
+    dibujar("h-bpm", s.bpm, { tMax: T, hueco: HUECO_BPM, minRango: 30, piso: 40, techo: 200, decimales: 0 });
+    dibujar("h-temp", s.temp, { tMax: T, hueco: HUECO_TEMP, minRango: 2, piso: 0, techo: 60, decimales: 1 });
+    const sub = fecha(s.inicio) + " → " + hora(s.fin) + " · duración " + mmss(s.duracion_s || 0) + (s.origen === "simulacion" ? " · DATOS SIMULADOS" : "") + (s.interrumpida ? " · interrumpida" : "");
+    $("hist-sub-bpm").textContent = sub; $("hist-sub-temp").textContent = sub;
+    const r = s.resumen || {};
+    $("h-bpm-pie").textContent = (r.bpm_validos || 0) + "/" + (r.paneles || 0) + " paneles válidos" + (r.bpm_prom ? " · prom " + r.bpm_prom + " · mín " + r.bpm_min + " · máx " + r.bpm_max : "") + (r.perdidas_conexion ? " · pérdidas de conexión: " + r.perdidas_conexion : "");
+    $("h-temp-pie").textContent = (r.temp_validas || 0) + "/" + (r.temp_lecturas || 0) + " lecturas válidas" + (r.temp_min !== null && r.temp_min !== undefined ? " · " + r.temp_min.toFixed(1) + "–" + r.temp_max.toFixed(1) + " °C" : "");
+  }
+
+  // ---------------- BORRAR TODO ----------------
+  async function borrarTodo() {
+    try {
+      await api("/api/borrar_todo", { confirmacion: $("texto-borrado").value.trim() });
+      $("texto-borrado").value = ""; $("confirmar-borrado").classList.remove("show");
+      st.sel = null; msg("msg-crear", "Se borraron todos los participantes y sus historiales.", "ok");
+      await cargarParticipantes();
+    } catch (e) { msg("msg-borrar", e.message, "error"); }
+  }
+
+  // ---------------- SSE ----------------
+  function conectarSSE() {
+    const f = new EventSource("/eventos");
+    f.onopen = () => { st.sseVivo = true; pintarConexion(); };
+    f.onerror = () => { st.sseVivo = false; pintarConexion(); };
+    f.addEventListener("estado", (e) => { try { st.puente = JSON.parse(e.data); st.sseVivo = true; } catch (x) { return; } pintarConexion(); });
+    f.addEventListener("datos", (e) => {
+      try { st.ultimo = JSON.parse(e.data); st.ultimoPc = Date.now(); } catch (x) { return; }
+      pintarConexion(); pintarListo(); pintarMonitoreo();
+      if (st.prueba && st.prueba.fase !== "midiendo" && $("v-prueba").classList.contains("activa")) $("prueba-previa").textContent = "Ahora: " + textoVivo(datoActual());
+      else if ($("v-prueba").classList.contains("activa") && !st.prueba) $("prueba-previa").textContent = "Ahora: " + textoVivo(datoActual());
+    });
+    f.addEventListener("prueba_fin", (e) => { try { const j = JSON.parse(e.data); if (st.prueba) mostrarResultado(j.resultado); } catch (x) { /* nada */ } });
+    f.addEventListener("sesion_punto", (e) => {
+      if (!st.sesion) return;
+      const p = JSON.parse(e.data);
+      st.sesion.temp.push([p.t, p.tc]);
+      if (p.panel) st.sesion.bpm.push([p.t, p.bpm, p.cal]);
+      graficosMonitoreo();
+    });
+    f.addEventListener("sesion_evento", (e) => { const p = JSON.parse(e.data); evento(p.texto, p.t, /Pérdida/.test(p.texto)); });
+  }
+
+  // ---------------- arranque: retomar una prueba o sesión en curso (p. ej. al recargar) ----------------
+  async function arrancar() {
+    st.estadoApp = await api("/api/estado");
+    await cargarParticipantes();
+    const e = st.estadoApp;
+    if (e.sesion) {
+      st.sel = st.participantes.find((p) => p.id === e.sesion.participante_id) || null;
+      const j = await api("/api/sesion");
+      st.sesion = { id: j.sesion.id, bpm: j.sesion.bpm, temp: j.sesion.temp, t0Local: Date.now() - j.sesion.t * 1000, eventos: [] };
+      j.sesion.eventos.forEach((x) => evento(x[1], x[0], /Pérdida/.test(x[1])));
+      vista("v-monitoreo"); pintarMonitoreo(); graficosMonitoreo();
+    }
+  }
+
+  // ---------------- botones ----------------
+  $("btn-crear").addEventListener("click", crear);
+  $("nuevo-nombre").addEventListener("keydown", (e) => { if (e.key === "Enter") crear(); });
+  $("btn-conectar").addEventListener("click", async () => { try { await api("/api/esp32/conectar", {}); msg("msg-esp32", "Conectando con el ESP32…", "ok"); } catch (e) { msg("msg-esp32", e.message, "error"); } });
+  $("btn-borrar").addEventListener("click", () => { $("confirmar-borrado").classList.add("show"); msg("msg-borrar", ""); $("texto-borrado").focus(); });
+  $("btn-borrar-no").addEventListener("click", () => { $("confirmar-borrado").classList.remove("show"); $("texto-borrado").value = ""; });
+  $("btn-borrar-ok").addEventListener("click", borrarTodo);
+  $("btn-perfil-monitoreo").addEventListener("click", () => iniciarMonitoreo("msg-perfil"));
+  $("btn-perfil-prueba").addEventListener("click", abrirPrueba);
+  $("btn-perfil-historial").addEventListener("click", () => abrirHistorial());
+  $("btn-perfil-volver").addEventListener("click", () => { st.sel = null; cargarParticipantes(); vista("v-participantes"); });
+  $("btn-prueba-autorizar").addEventListener("click", autorizarPrueba);
+  $("btn-prueba-volver").addEventListener("click", abrirPerfil);
+  $("btn-prueba-cancelar").addEventListener("click", cancelarPrueba);
+  $("btn-res-manual").addEventListener("click", compararManual);
+  $("btn-res-monitoreo").addEventListener("click", () => iniciarMonitoreo("msg-res"));
+  $("btn-res-repetir").addEventListener("click", () => { $("btn-prueba-cancelar").hidden = false; abrirPrueba(); });
+  const volverPerfil = () => { if (st.sel) seleccionar(st.sel.id); else { cargarParticipantes(); vista("v-participantes"); } };
+  $("btn-res-volver").addEventListener("click", volverPerfil);
+  $("btn-finalizar").addEventListener("click", finalizarMonitoreo);
+  $("btn-hist-volver").addEventListener("click", volverPerfil);
+
+  // Sudoración SIMULADA (misma lógica que index_esp32.html; solo pantalla, no se guarda ni se envía)
+  const SIM = { valor: 20 };
+  function renderSim() {
+    const v = SIM.valor, c = v >= 70 ? "rojo" : v >= 40 ? "amarillo" : "verde";
+    $("sim-sudor-valor").textContent = v;
+    $("sim-luz-roja").classList.toggle("on", c === "rojo"); $("sim-luz-amarilla").classList.toggle("on", c === "amarillo"); $("sim-luz-verde").classList.toggle("on", c === "verde");
+    $("sim-demo-estado").textContent = c.toUpperCase(); $("sim-subir").disabled = v >= 100;
+  }
+  $("sim-subir").addEventListener("click", () => { SIM.valor = Math.min(100, SIM.valor + 10); renderSim(); });
+  $("sim-restablecer").addEventListener("click", () => { SIM.valor = 20; renderSim(); });
+  renderSim();
+
+  setInterval(() => {
+    $("reloj").textContent = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+    pintarConexion(); pintarListo(); pintarMonitoreo();
+  }, 1000);
+  conectarSSE();
+  arrancar().catch((e) => msg("msg-crear", "No se pudo contactar la aplicación: " + e.message, "error"));
+})();
+</script>
+</body>
+</html>
