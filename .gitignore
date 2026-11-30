@@ -1,0 +1,57 @@
+# Medidor de Estrés IoT — exclusiones para el repositorio público
+# Preparado el 2026-11-29. Revisar con el equipo antes de cambiarlo.
+
+# --- Credenciales y configuración local -------------------------------
+.env
+.env.*
+*.env
+secrets.py
+config_local.py
+credenciales*
+*.pem
+*.key
+*.p12
+*.pfx
+wifi_config.py
+
+# --- Datos personales de participantes y registros fisiológicos -------
+# La aplicación crea aquí los perfiles (nombre) y las series de BPM/temperatura.
+registros_participantes/*
+!registros_participantes/LEEME.md
+# Exportaciones de sesiones que alguien guarde fuera de esa carpeta
+*.parcial.json
+sesion_*.json
+s_2*.json
+
+# --- Archivos temporales y de sistema ---------------------------------
+*.tmp
+*.bak
+*.swp
+*~
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# --- Dependencias y cachés locales ------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+node_modules/
+.node-red/
+.pytest_cache/
+.mypy_cache/
+
+# --- Editores ---------------------------------------------------------
+.vscode/
+.idea/
+
+# --- Registros técnicos generados al ejecutar las aplicaciones --------
+# Pueden contener identificadores de participantes y rutas locales.
+# Los registros ya publicados se anonimizaron y se agregaron con "git add -f".
+documentacion/evidencias/*_app_monitoreo*.txt
+documentacion/evidencias/*_dashboard_vivo.txt
+documentacion/evidencias/*_dashboard_esp32.txt

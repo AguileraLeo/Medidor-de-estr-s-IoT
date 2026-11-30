@@ -1,0 +1,8 @@
+# Dependencias de Python para los programas del PC (Windows, Python 3.13).
+# Instalar con:  python -m pip install -r requirements.txt
+# tkinter y winsound vienen con Python para Windows.
+# Versiones usadas en el desarrollo: mpremote 1.29 y esptool 5.4 (pyserial: versión no registrada).
+
+pyserial>=3.5        # puente_serial_vivo.py, app_monitoreo.py, ventana_prueba.py (raw REPL)
+mpremote>=1.29       # ejecutar programas en el ESP32; puente_serial.py (versión del 25-11)
+esptool>=5.4         # grabar el firmware de MicroPython
