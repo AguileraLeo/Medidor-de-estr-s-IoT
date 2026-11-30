@@ -1,4 +1,4 @@
-# Guion de exposición — Leonardo, Matias, Roberto y Alfredo
+# Guion de exposición — Leonardo Aguilera, Matías Mcintire, Roberto Villouta y Alfredo San Juan
 
 **Preparado:** 30-11-2026.  
 **Presentación de referencia:** [plan de las 14 diapositivas](PLAN_PRESENTACION_FINAL.md).  
@@ -14,27 +14,27 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 
 | Persona | Diapositivas | Contenido | Tiempo del bloque |
 |---|---|---|---|
-| Matias | D01–D03 | Presentación, problema, compromisos y componentes | 1:50 |
-| Leonardo | D04–D06 | Arquitectura real, código y demostración | 4:20 |
-| Roberto | D07–D10 | Resultados, cumplimiento y cambios de objetivos | 3:25 |
-| Alfredo | D11–D14 | Valoración, aprendizajes, prioridades y cierre | 3:05 |
+| Matías Mcintire | D01–D03 | Presentación, problema, compromisos y componentes | 1:50 |
+| Leonardo Aguilera | D04–D06 | Arquitectura real, código y demostración | 4:20 |
+| Roberto Villouta | D07–D10 | Resultados, cumplimiento y cambios de objetivos | 3:25 |
+| Alfredo San Juan | D11–D14 | Valoración, aprendizajes, prioridades y cierre | 3:05 |
 | **Total** | **D01–D14** | **Demostración incluida** | **12:40** |
 
-**Durante la demostración:** Leonardo manipula el sensor y explica; Matias maneja el computador y cambia entre dashboard y diapositivas; Roberto tiene preparado el respaldo y los resultados; Alfredo controla el tiempo. Dejar la pantalla de respaldo lista antes de comenzar. No abrir dos programas que intenten ocupar el mismo puerto serie.
+**Durante la demostración:** Leonardo manipula el sensor y explica; Matías maneja el computador y cambia entre dashboard y diapositivas; Roberto tiene preparado el respaldo y los resultados; Alfredo controla el tiempo. Dejar la pantalla de respaldo lista antes de comenzar. No abrir dos programas que intenten ocupar el mismo puerto serie.
 
 ## D01. Del diseño simulado al prototipo físico
 
-**Habla Matias · 0:25 · acumulado 0:25.**
+**Habla Matías · 0:25 · acumulado 0:25.**
 
 [Mostrar la portada con los cuatro nombres actuales. Mirar al público antes de comenzar.]
 
-> Buenos días. Somos Leonardo, Matias, Roberto y Alfredo, y presentamos el Medidor de Estrés IoT.
+> Buenos días. Somos Alfredo San Juan, Leonardo Aguilera, Matías Mcintire y Roberto Villouta, y presentamos el Medidor de Estrés IoT.
 >
 > Partimos de una simulación y avanzamos hacia un prototipo con sensores reales. Vamos a mostrar qué construimos, qué resultados obtuvimos y cuánto de la propuesta inicial logramos cumplir.
 
 ## D02. ¿Qué prometimos resolver?
 
-**Habla Matias · 0:40 · acumulado 1:05.**
+**Habla Matías · 0:40 · acumulado 1:05.**
 
 [Señalar la captura del pitch anterior; identificarla como propuesta inicial.]
 
@@ -46,7 +46,7 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 
 ## D03. Qué construimos y qué mide
 
-**Habla Matias · 0:45 · acumulado 1:50.**
+**Habla Matías · 0:45 · acumulado 1:50.**
 
 [Señalar el ESP32, el Pulse Sensor y la sonda de temperatura en las imágenes o en el montaje.]
 
@@ -64,7 +64,7 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 
 > En la versión física, los sensores entregan sus señales al ESP32. Allí se calcula el pulso y se comprueba la temperatura. Después, los datos viajan por USB a un programa Python, que los muestra en el navegador. La aplicación de monitoreo también permite guardar sesiones en archivos locales.
 >
-> Esto cambió respecto del pitch: la simulación usaba Arduino, Wi-Fi y MQTT; el prototipo pasó a MicroPython y comunicación USB.
+> Esto cambió respecto del pitch: el profesor no contaba con una pieza de alimentación para el ESP32. Optamos por USB para alimentarlo desde el computador y transmitir los datos. El prototipo utiliza MicroPython.
 >
 > Hay una diferencia pendiente con la pauta final: exige reportar por MQTT al Node-RED de la sala. El dashboard local que tenemos no acredita esa integración. Este diagrama representa el recorrido que sí comprobamos.
 
@@ -84,13 +84,13 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 
 ## D06. Demostración: contacto, pérdida y recuperación
 
-**Explica Leonardo · opera el computador Matias · 2:20 · acumulado 6:10.**
+**Explica Leonardo · opera el computador Matías · 2:20 · acumulado 6:10.**
 
 [Preparar el contacto del dedo antes de llegar a esta diapositiva. Mantener el montaje sobre una mesa firme. La demostración base es USB/local; usar las sustituciones del final únicamente si se probó la integración de red.]
 
 ### 0:00–0:20 — Identificar la versión demostrada
 
-[Matias cambia al dashboard. Leonardo muestra el montaje sin mover sus conexiones.]
+[Matías cambia al dashboard. Leonardo muestra el montaje sin mover sus conexiones.]
 
 > Vamos a mostrar la versión con sensores reales y comunicación USB. Aquí está el prototipo y aquí está el dashboard local. Observaremos una lectura con contacto, qué ocurre al retirar el dedo y cómo se recupera la señal.
 
@@ -116,13 +116,13 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 
 ### 1:40–2:00 — Mostrar el reporte
 
-[Matias señala los campos de calidad, número de panel o recencia disponibles en el dashboard. Abrir el registro de esa ejecución solo si está preparado.]
+[Matías señala los campos de calidad, número de panel o recencia disponibles en el dashboard. Abrir el registro de esa ejecución solo si está preparado.]
 
 > Aquí distinguimos dos situaciones: perder el contacto del dedo y perder la comunicación. Si siguen llegando temperatura y mensajes, el enlace continúa funcionando aunque no haya un BPM válido.
 
 ### 2:00–2:20 — Cerrar la demostración
 
-[Matias vuelve a D07. Leonardo deja el sensor estable.]
+[Matías vuelve a D07. Leonardo deja el sensor estable.]
 
 > Esta prueba muestra cómo adquirimos, evaluamos y presentamos las lecturas. La integración de la salida física y del reporte MQTT sigue siendo un trabajo pendiente en esta versión. Roberto mostrará ahora los resultados de las pruebas registradas.
 
@@ -174,7 +174,7 @@ Leonardo concentra la arquitectura, el algoritmo y la demostración porque es qu
 >
 > Segundo, aparecieron dobles conteos, movimiento y señales débiles. Ajustamos el umbral, incorporamos filtros y exigimos latidos recientes. Eso mejoró las pruebas, pero también dejó ventanas sin BPM y problemas de transición por resolver.
 >
-> Tercero, priorizamos el enlace USB y una aplicación local para revisar y guardar mediciones. Ganamos trazabilidad, pero la integración MQTT exigida quedó pendiente.
+> Tercero, el profesor no contaba con una pieza de alimentación para el ESP32. Elegimos USB en lugar de Wi-Fi para alimentar y comunicar el equipo desde el computador. La aplicación local permitió guardar mediciones, pero MQTT quedó pendiente.
 >
 > Estas decisiones hicieron avanzar el prototipo y también redujeron su alcance inicial. Alfredo explicará qué valor tiene el resultado y qué deberíamos hacer después.
 
@@ -238,7 +238,7 @@ Estas frases reemplazan la parte de D06 que no pudo completarse. No deben leerse
 
 > En este intento la señal no está cumpliendo las condiciones de validez. El sistema la deja como ausente. Vamos a pasar al respaldo para mostrar el comportamiento registrado y mantener el tiempo de exposición.
 
-[Matias cambia al respaldo. Dedicar como máximo 20 s a una comprobación previamente ensayada; no cambiar umbrales en vivo.]
+[Matías cambia al respaldo. Dedicar como máximo 20 s a una comprobación previamente ensayada; no cambiar umbrales en vivo.]
 
 **Si se muestra un video real obtenido antes de exponer — Leonardo:**
 
@@ -308,7 +308,7 @@ Si se completó el reporte MQTT, reemplazar la oración sobre esa integración p
 
 En D10, sustituir el tercer caso por:
 
-> Tercero, priorizamos primero el enlace USB y el registro local. Eso nos dio trazabilidad, pero pospuso MQTT. Antes de esta entrega retomamos la integración de red y comprobamos el recorrido que acabamos de mostrar. La decisión de alcance tuvo un costo y debimos corregirlo contra la pauta.
+> Tercero, elegimos USB porque el profesor no contaba con una pieza de alimentación para el ESP32. El computador permitió alimentar el equipo y registrar los datos. Antes de esta entrega retomamos la integración de red y comprobamos el recorrido que acabamos de mostrar.
 
 En D12, sustituir las últimas dos oraciones por:
 
@@ -330,8 +330,8 @@ Las referencias de persona indican quién prepara inicialmente la respuesta con 
 |---|---|---|
 | ¿El proyecto mide estrés? | Hoy el físico mide pulso y temperatura de contacto. La clasificación personal de estrés sigue pendiente de implementación y validación; el índice anterior pertenece a la simulación | Todos |
 | ¿Qué hace el ESP32 y qué hace el PC? | El ESP32 adquiere y valida sensores. En la versión USB, el PC recibe y presenta; la app también administra sesiones. Si hubo una versión MQTT, explicar su recorrido real | Leonardo |
-| ¿Por qué eligieron Pulse Sensor? | La bitácora registra dificultades para conseguir el MAX30102 a tiempo. El reemplazo permitió medir pulso, pero dejó fuera SpO₂ | Matias |
-| ¿Por qué no funciona en la muñeca? | Tres ensayos no produjeron paneles válidos; el control con dedo sí. El montaje y la sujeción de muñeca siguen por resolver | Matias |
+| ¿Por qué eligieron Pulse Sensor? | La bitácora registra dificultades para conseguir el MAX30102 a tiempo. El reemplazo permitió medir pulso, pero dejó fuera SpO₂ | Matías |
+| ¿Por qué no funciona en la muñeca? | Tres ensayos no produjeron paneles válidos; el control con dedo sí. El montaje y la sujeción de muñeca siguen por resolver | Matías |
 | ¿Qué significa el error medio de −2,94 BPM? | En tres tomas, el promedio del prototipo quedó por debajo del conteo manual. Cumplió el criterio de diferencia de cinco BPM del proyecto; no equivale a precisión clínica ni a ‘95 % de exactitud’ | Roberto |
 | ¿Por qué descartan lecturas con el dedo puesto? | Una lectura puede no tener amplitud o regularidad suficiente. En las pruebas 29–31 fueron válidas once de quince ventanas; no se rellenan las cuatro restantes | Roberto |
 | ¿Por qué no bajan el umbral de amplitud? | Los rangos de señal débil con dedo y ruido sin dedo se solapan. Bajarlo puede aumentar falsos positivos; hay que probar cualquier cambio | Leonardo |
@@ -345,7 +345,7 @@ Las referencias de persona indican quién prepara inicialmente la respuesta con 
 
 ## Ensayo final
 
-Hacer una primera vuelta con el texto completo y una segunda usando solo palabras clave. Matias practica problema y componentes; Leonardo, el recorrido del dato y la demo; Roberto, diferencia media, ventanas válidas y objetivos; Alfredo, valoración y prioridades.
+Hacer una primera vuelta con el texto completo y una segunda usando solo palabras clave. Matías practica problema y componentes; Leonardo, el recorrido del dato y la demo; Roberto, diferencia media, ventanas válidas y objetivos; Alfredo, valoración y prioridades.
 
 Comprobar los cambios de persona en **1:50, 6:10 y 9:35**, y el cierre en torno a **12:40**. Si hace falta recortar, reducir ejemplos y transiciones; conservar el contraste de objetivos y las conclusiones. Practicar una vuelta con falla de demo y otra ronda en que cada integrante responda una pregunta de un bloque ajeno.
 

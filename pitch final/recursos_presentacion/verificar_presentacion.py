@@ -88,12 +88,15 @@ with tempfile.TemporaryDirectory(prefix='medidor_presentacion_cdp_') as profile:
         c.evaluate('Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})))')
         c.call('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'reduce'}]})
         check('19 slides and 14 populated scripts',c.evaluate('slides.length===19 && DATA.slides.slice(0,14).every(s=>s.notes.speech.length>1)'))
+        check('Full team names on cover',c.evaluate('["Alfredo San Juan","Leonardo Aguilera","Matías Mcintire","Roberto Villouta"].every(n=>document.querySelector(".team").textContent.includes(n))'))
+        check('Slide footers and criterion badges removed',c.evaluate('document.querySelectorAll(".slide-footer,.rubric,#speaker").length===0'))
+        check('USB decision explains missing power component',c.evaluate('["d04","d10"].every(id=>document.getElementById(id).textContent.includes("profesor no contaba con una pieza de alimentación para el ESP32"))'))
         check('Images embedded and decoded',c.evaluate('Array.from(document.querySelectorAll("img[data-asset]")).every(i=>i.src.startsWith("data:")&&i.naturalWidth>0)'))
         check('Chart has accessible table',c.evaluate('document.querySelector("#measureDialog table").rows.length===4'));check('Script duration 760 seconds',c.evaluate('DATA.slides.reduce((n,s)=>n+s.secs,0)===760'))
         issues=[]
         for i in range(19):
             c.evaluate(f'go({i},{{focus:false}})')
-            r=c.evaluate('''(()=>{const s=slides[current],c=s.querySelector('.slide-content'),f=s.querySelector('.slide-footer').getBoundingClientRect();return {id:s.id,overflow:s.scrollHeight>s.clientHeight+2,contentOverflow:c.scrollHeight>c.clientHeight+3,overlap:[...c.children].some(e=>e.getBoundingClientRect().bottom>f.top+2),wide:s.scrollWidth>s.clientWidth+2}})()''')
+            r=c.evaluate('''(()=>{const s=slides[current],c=s.querySelector('.slide-content'),r=s.getBoundingClientRect(),limit=r.bottom-parseFloat(getComputedStyle(s).paddingBottom)*r.height/s.offsetHeight;return {id:s.id,overflow:s.scrollHeight>s.clientHeight+2,contentOverflow:c.scrollHeight>c.clientHeight+3,overlap:[...c.children].some(e=>e.getBoundingClientRect().bottom>limit+2),wide:s.scrollWidth>s.clientWidth+2}})()''')
             if any(r[k] for k in ['overflow','contentOverflow','overlap','wide']):issues.append(r)
             c.screenshot(c.evaluate('slides[current].id')+'.png')
         check('Desktop no clipped content',not issues,issues)

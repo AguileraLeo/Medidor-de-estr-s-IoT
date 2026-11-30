@@ -72,7 +72,27 @@ def table(headers, rows, cls=''):
     return '<div class="table-wrap"><table class="'+cls+'"><thead><tr>'+''.join('<th scope="col">'+x+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(('<th scope="row">'+x+'</th>') if i==0 else '<td>'+x+'</td>' for i,x in enumerate(row))+'</tr>' for row in rows)+'</tbody></table></div>'
 
 slides = []
+PEOPLE = {'Alfredo': 'Alfredo San Juan', 'Leonardo': 'Leonardo Aguilera',
+          'Matias': 'Matías Mcintire', 'Roberto': 'Roberto Villouta'}
+
 def add(id, title, person, secs, chapter, body, source, cls='', lead='', criteria='', evidence=''):
+    person = PEOPLE.get(person, person)
+    body = body.replace('Leonardo <span>·</span> Matias <span>·</span> Roberto <span>·</span> Alfredo',
+                        '<span>Alfredo San Juan</span><span>Leonardo Aguilera</span><span>Matías Mcintire</span><span>Roberto Villouta</span>')
+    body = body.replace('Leonardo · Matias · Roberto · Alfredo',
+                        'Alfredo San Juan · Leonardo Aguilera<br>Matías Mcintire · Roberto Villouta')
+    body = body.replace('Matias opera el computador.', 'Matías Mcintire opera el computador.')
+    body = body.replace('Leonardo explica y manipula el sensor.', 'Leonardo Aguilera explica y manipula el sensor.')
+    if id == 'd04':
+        body = body.replace('<p>MicroPython · USB · archivos JSON locales</p>',
+                            '<p>El profesor no contaba con una pieza de alimentación para el ESP32. Se usó USB para alimentación y datos.</p>')
+        evidence += ' El equipo aclaró el 30-11 que se eligió USB en lugar de Wi-Fi porque el profesor no contaba con una pieza de alimentación para el ESP32. No se especificó el tipo de pieza.'
+    if id == 'd10':
+        body = body.replace('Prioridad<br>de integración', 'Alimentación<br>y comunicación')
+        body = body.replace('Verificar y guardar datos reales.', 'El profesor no contaba con una pieza de alimentación para el ESP32.')
+        body = body.replace('Priorizar USB y aplicación local.', 'Usar USB para alimentar y comunicar el ESP32.')
+        evidence = evidence.replace('No está documentado que una falla de Wi-Fi haya obligado a usar USB.',
+                                    'Según aclaración del equipo del 30-11, se optó por USB porque el profesor no contaba con una pieza de alimentación para el ESP32; no se especificó el tipo de pieza.')
     slides.append(dict(id=id,title=title,person=person,secs=secs,chapter=chapter,body=body,source=source,cls=cls,lead=lead,criteria=criteria,evidence=evidence))
 
 add('d01','Medidor de<br><em>Estrés IoT.</em>','Matias',25,'Presentación final',
@@ -179,13 +199,10 @@ for slide in slides:
 
 sections=[]
 for i,s in enumerate(slides):
-    clean_title=re.sub('<[^>]+>',' ',s['title']).strip()
-    label=f'{i+1:02} / 14' if i<14 else f'A{i-13:02} / ANEXO'
-    source=esc(s['source'])
     sections.append(f'''<section id="{s['id']}" class="slide {s['cls']}" aria-labelledby="heading-{s['id']}" {'hidden' if i else ''}>
-<header class="slide-header"><span class="overline">{s['chapter']}</span><span class="rubric">{s['criteria'] or 'Evidencia / preguntas'}</span></header>
+<header class="slide-header"><span class="overline">{s['chapter']}</span></header>
 <h{'1' if i==0 else '2'} id="heading-{s['id']}" tabindex="-1">{s['title']}</h{'1' if i==0 else '2'}>
-<div class="slide-content">{s['body']}</div><footer class="slide-footer"><span>{source}</span><b>{s['person']} <i>·</i> {label}</b></footer></section>''')
+<div class="slide-content">{s['body']}</div></section>''')
 
 template=(HERE/'plantilla.html').read_text(encoding='utf-8')
 data=json.dumps({'slides':[{k:v for k,v in s.items() if k!='body'} for s in slides],'assets':assets,'panels':panels},ensure_ascii=False).replace('</','<\\/')

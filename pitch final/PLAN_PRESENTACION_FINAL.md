@@ -91,7 +91,7 @@ Las referencias “diapositiva de la rúbrica” corresponden al PPTX oficial; l
 - **En pantalla:** “Medidor de Estrés IoT”; subtítulo “Prototipo académico de adquisición de pulso y temperatura”; curso TINF1121 Programación Robótica, equipo y fecha real de exposición. Usar la foto A03 como evidencia de montaje inicial o sustituirla por una foto general nueva del montaje final.
 - **Guion base:** “Partimos de una simulación de un dispositivo de muñeca. Hoy presentamos lo que construimos con sensores reales, las pruebas que lo respaldan y las partes de la promesa inicial que aún no están completas”.
 - **Composición:** título y mensaje breve a la izquierda; foto grande a la derecha. Un pie discreto: “Prototipo experimental; no diagnostica estrés”. No usar un reloj o producto comercial como si fuera el resultado construido.
-- **Equipo para esta exposición, actualizado por el usuario:** Leonardo, Matias, Roberto y Alfredo. Usar estos cuatro nombres en la portada final; la portada del pitch anterior es un antecedente histórico y no determina los integrantes actuales. Profesor indicado en la pauta: Félix Rodrigo Vilches Acuña.
+- **Equipo para esta exposición, actualizado por el usuario:** Alfredo San Juan, Leonardo Aguilera, Matías Mcintire y Roberto Villouta. Usar estos cuatro nombres completos en la portada final; la portada del pitch anterior es un antecedente histórico y no determina los integrantes actuales. Profesor indicado en la pauta: Félix Rodrigo Vilches Acuña.
 
 ### D02. ¿Qué prometimos resolver?
 
@@ -162,7 +162,7 @@ El gráfico se generará después con estos valores y etiquetas directas; el pro
 - **En pantalla:** tres columnas con la misma estructura: problema → decisión → consecuencia. Una línea de tiempo inferior puede situar octubre / 12–17 de noviembre / 25–29 de noviembre.
 - **Caso 1, componentes:** según la bitácora de conversación, no se consiguió el MAX30102 a tiempo → se usó Pulse Sensor → pulso analógico real, sin SpO₂ y con nuevas necesidades de filtrado.
 - **Caso 2, contacto y ruido:** doble conteo, movimiento y señal próxima al mínimo → umbral 400, amplitud mínima 1500, filtro de regularidad y P7 → menos artefactos, pero lecturas ausentes y un caso residual de transición. La muñeca quedó sin validar.
-- **Caso 3, prioridad e integración:** el equipo desarrolló comunicación USB y una aplicación local para verificar y registrar → mejor trazabilidad local → se dejó pendiente el camino MQTT/Node-RED que exige la entrega. Reconocer esa decisión de alcance; no atribuirla a una falla de Wi-Fi que no está documentada.
+- **Caso 3, alimentación y comunicación:** según la aclaración del equipo del 30-11, el profesor no contaba con una pieza de alimentación para el ESP32 → se eligió USB en lugar de Wi-Fi para alimentar y comunicar el equipo desde el computador → se obtuvo registro local y quedó pendiente MQTT/Node-RED. No se especificó el tipo de pieza de alimentación.
 - **Guion:** explicar una consecuencia medible de cada decisión. Apoyar el segundo caso con A08 y los registros; A08 es simulación de la corrección, no una foto del fallo físico. Fuentes: bitácora de conversación, [pulso](../documentacion/04-sensor-pulso/README.md), [comunicación](../documentacion/08-dashboard-y-comunicacion/README.md).
 
 ### D11. Qué resuelve y qué alternativa conviene
@@ -333,14 +333,14 @@ Los archivos futuros del esquema no existen por efecto de este plan. Las imágen
 
 ## 9. Reparto sugerido y preparación de preguntas
 
-El equipo de esta exposición está formado por Leonardo, Matias, Roberto y Alfredo. Leonardo lleva la arquitectura, el código y la demostración por ser quien más conoce el tema. El siguiente reparto se desarrolla en el [guion para cuatro personas](GUION_PRESENTACION_CUATRO_PERSONAS.md); no atribuye autoría técnica y todos deben conocer el proyecto completo.
+El equipo de esta exposición está formado por Leonardo, Matías, Roberto y Alfredo. Leonardo lleva la arquitectura, el código y la demostración por ser quien más conoce el tema. El siguiente reparto se desarrolla en el [guion para cuatro personas](GUION_PRESENTACION_CUATRO_PERSONAS.md); no atribuye autoría técnica y todos deben conocer el proyecto completo.
 
 | Rol de exposición | Diapositivas | Tiempo aproximado | Preparación adicional |
 |---|---|---|---|
-| Matias | D01–D03 | 1:50 | Problema, promesa original, componentes y límites; opera el computador durante la demo |
-| Leonardo | D04–D06 | 4:20 | Arquitectura, MicroPython, regla y demostración; Matias apoya la operación del computador |
-| Roberto | D07–D10 | 3:25 | Mediciones, disponibilidad, objetivos y decisiones; prepara el respaldo de la demo |
-| Alfredo | D11–D14 | 3:05 | Comparación de alternativas, aprendizajes y prioridades; controla el tiempo |
+| Matías Mcintire | D01–D03 | 1:50 | Problema, promesa original, componentes y límites; opera el computador durante la demo |
+| Leonardo Aguilera | D04–D06 | 4:20 | Arquitectura, MicroPython, regla y demostración; Matías apoya la operación del computador |
+| Roberto Villouta | D07–D10 | 3:25 | Mediciones, disponibilidad, objetivos y decisiones; prepara el respaldo de la demo |
+| Alfredo San Juan | D11–D14 | 3:05 | Comparación de alternativas, aprendizajes y prioridades; controla el tiempo |
 
 Todos deben practicar estas respuestas con sus propias palabras:
 

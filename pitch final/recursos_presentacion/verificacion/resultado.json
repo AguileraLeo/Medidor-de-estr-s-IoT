@@ -5,6 +5,21 @@
     "detail": null
   },
   {
+    "name": "Full team names on cover",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "Slide footers and criterion badges removed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "USB decision explains missing power component",
+    "ok": true,
+    "detail": null
+  },
+  {
     "name": "Images embedded and decoded",
     "ok": true,
     "detail": null
@@ -78,7 +93,7 @@
     "name": "Clock starts and pauses",
     "ok": true,
     "detail": {
-      "elapsed": 1.2045,
+      "elapsed": 1.221,
       "clockRunning": false,
       "active": "H1"
     }
