@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245edb">
+  <title>Medidor de Estrés | ESP32 en vivo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #78859a;
+      --line: #e7ebf2;
+      --canvas: #f4f7fb;
+      --card: #fff;
+      --navy: #111d33;
+      --teal: #157f79;
+      --teal-soft: #e8f5f2;
+      --green: #278768;
+      --amber: #c58a27;
+      --red: #d65b60;
+      --shadow: 0 8px 26px rgb(22 39 67 / 4%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
+    button { font: inherit; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 2;
+      display: flex;
+      width: 246px;
+      flex-direction: column;
+      padding: 27px 18px 20px;
+      background: var(--navy);
+      color: #eef4fa;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 38px; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: #1b817b;
+      color: white;
+    }
+    .brand-name { font-size: 14px; font-weight: 720; letter-spacing: -.2px; }
+    .brand-caption { margin-top: 3px; color: #92a0b5; font-size: 11px; }
+    .nav-label { padding: 0 12px 10px; color: #77869d; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav a {
+      display: flex;
+      min-height: 43px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      border-radius: 9px;
+      color: #aeb9ca;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .nav a:hover, .nav a.active { background: #1e2d46; color: #fff; }
+    .nav a.active { box-shadow: inset 3px 0 #50c3b0; }
+    .nav svg { width: 17px; height: 17px; }
+    .sidebar-bottom { margin-top: auto; }
+    .device-mini { padding: 14px; border: 1px solid #293852; border-radius: 12px; background: #17253d; }
+    .device-mini-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650; }
+    .device-dot, .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #46bd91; box-shadow: 0 0 0 3px rgb(70 189 145 / 13%); }
+    .device-mini p { margin: 8px 0 0 16px; color: #90a0b6; font-size: 11px; line-height: 1.5; }
+    .sidebar-foot { margin: 15px 4px 0; color: #718099; font-size: 10px; line-height: 1.55; }
+
+    main { width: calc(100% - 246px); margin-left: 246px; }
+    .topbar {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 38px;
+      border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 88%);
+    }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .mqtt-pill, .demo-pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .mqtt-pill { padding: 8px 11px; background: #edf7f2; color: #28785d; }
+    .mqtt-pill .status-dot { width: 7px; height: 7px; box-shadow: none; }
+    .demo-pill { padding: 8px 10px; background: #fff5e3; color: #956515; letter-spacing: .3px; }
+    .page { width: min(1380px, 100%); margin: 0 auto; padding: 30px 38px 38px; }
+    .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
+    h1 { margin: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 730; letter-spacing: -1px; }
+    .subtitle { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .heading-actions { display: flex; gap: 9px; }
+    .button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid #dfe5ec;
+      border-radius: 8px;
+      background: #fff;
+      color: #48566c;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .button:hover { border-color: #b8c5d3; background: #fbfcfe; }
+    .button:active { transform: translateY(1px); }
+    .button.primary { border-color: var(--teal); background: var(--teal); color: white; }
+    .button.primary:hover { border-color: #116d68; background: #116d68; }
+    .button svg { width: 15px; height: 15px; }
+    .demo-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 19px;
+      padding: 12px 15px;
+      border: 1px solid #f1dfb8;
+      border-radius: 10px;
+      background: #fffaf0;
+      color: #775c2d;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .demo-banner strong { color: #62491f; }
+    .demo-banner svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
+    .status-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(3, minmax(115px, .34fr));
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding: 17px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .state-main { display: flex; align-items: center; gap: 13px; }
+    .state-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--teal-soft); color: var(--teal); }
+    .state-icon svg { width: 21px; height: 21px; }
+    .eyebrow { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .65px; text-transform: uppercase; }
+    .state-value { margin-top: 4px; font-size: 17px; font-weight: 730; }
+    .state-description { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .status-stat { padding-left: 18px; border-left: 1px solid var(--line); }
+    .status-stat-value { margin-top: 5px; color: var(--ink); font-size: 12px; font-weight: 650; }
+    .status-stat-value.warning { color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); }
+    .metric-card { grid-column: span 3; min-height: 141px; padding: 17px 18px; }
+    .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .metric-name { color: #5e6b80; font-size: 12px; font-weight: 600; }
+    .metric-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: #f1f5f8; color: #6b8190; }
+    .metric-icon svg { width: 16px; height: 16px; }
+    .metric-value-row { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; }
+    .metric-value { font-size: 27px; font-weight: 730; letter-spacing: -.8px; line-height: 1; }
+    .metric-unit { color: var(--muted); font-size: 11px; }
+    .metric-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 12px; color: var(--muted); font-size: 10px; }
+    .sim-tag { padding: 4px 6px; border-radius: 5px; background: #f4f6f9; color: #7a8799; font-size: 9px; font-weight: 650; letter-spacing: .25px; }
+    .trend-card { grid-column: span 8; padding: 18px 19px 13px; }
+    .side-column { display: grid; grid-column: span 4; gap: 16px; }
+    .panel-card { padding: 17px 18px; }
+    .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-title { margin: 0; font-size: 13px; font-weight: 700; }
+    .card-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 13px; padding-top: 1px; color: #718096; font-size: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-line { width: 15px; height: 2px; border-radius: 2px; background: var(--teal); }
+    .legend-line.dashed { height: 0; border-top: 2px dashed #d49a3b; background: transparent; }
+    .legend-line.lower { border-color: #97a6b8; }
+    .chart-wrap { margin-top: 12px; }
+    #stress-chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-label { fill: #96a1b1; font-family: inherit; font-size: 10px; }
+    .chart-grid { stroke: #edf0f4; stroke-width: 1; }
+    .chart-threshold { stroke: #d49a3b; stroke-dasharray: 5 5; stroke-width: 1.5; }
+    .chart-threshold.lower { stroke: #a9b5c3; }
+    .chart-area { fill: url(#area-fill); }
+    .chart-line { fill: none; stroke: #16857c; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+    .chart-point { fill: #fff; stroke: #16857c; stroke-width: 2.5; }
+    .chart-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 2px 0 31px; color: #9aa4b2; font-size: 9px; }
+    .period-select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #657187; font: inherit; font-size: 10px; }
+    .hrv-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #edf0f4; }
+    .hrv-value { margin-top: 4px; font-size: 20px; font-weight: 720; letter-spacing: -.4px; }
+    .hrv-unit { color: var(--muted); font-size: 10px; }
+    .mini-sparkline { width: 91px; height: 31px; }
+    .event-list { display: grid; gap: 13px; margin-top: 16px; }
+    .event { display: grid; grid-template-columns: 27px minmax(0, 1fr) auto; align-items: start; gap: 9px; }
+    .event-icon { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: #eef7f4; color: var(--green); }
+    .event-icon.alert { background: #fff1ef; color: var(--red); }
+    .event-icon.neutral { background: #f1f4f8; color: #708098; }
+    .event-icon svg { width: 14px; height: 14px; }
+    .event-title { color: #354359; font-size: 10px; font-weight: 650; line-height: 1.4; }
+    .event-detail { margin-top: 2px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .event-time { padding-top: 2px; color: #9ba5b3; font-size: 9px; white-space: nowrap; }
+    .event-empty { padding: 8px 0; color: var(--muted); font-size: 11px; }
+    .notice { margin-top: 13px; padding: 10px 11px; border-radius: 8px; background: #f5f8fb; color: #6d7a8e; font-size: 9px; line-height: 1.5; }
+    .notice strong { color: #56657a; }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 5;
+      max-width: min(370px, calc(100vw - 32px));
+      padding: 13px 16px;
+      transform: translateY(15px);
+      border: 1px solid #dce8e4;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 12px 35px rgb(16 32 52 / 14%);
+      color: #3a4b5e;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 1100px) {
+      .sidebar { width: 218px; }
+      main { width: calc(100% - 218px); margin-left: 218px; }
+      .page { padding-right: 25px; padding-left: 25px; }
+      .topbar { padding-right: 25px; padding-left: 25px; }
+      .metric-card { grid-column: span 6; }
+      .trend-card { grid-column: span 7; }
+      .side-column { grid-column: span 5; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { position: static; width: auto; min-height: auto; flex-direction: row; align-items: center; padding: 10px 15px; }
+      .brand { padding: 0; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-caption, .nav-label, .sidebar-bottom { display: none; }
+      .nav { display: flex; margin-left: auto; }
+      .nav a { min-height: 36px; gap: 7px; padding: 0 9px; font-size: 11px; }
+      .nav svg { width: 15px; height: 15px; }
+      .app { display: block; }
+      main { width: 100%; margin: 0; }
+      .topbar { min-height: 55px; padding: 0 16px; }
+      .page { padding: 23px 16px 30px; }
+      .status-card { grid-template-columns: 1fr 1fr; gap: 15px 12px; }
+      .state-main { grid-column: 1 / -1; }
+      .status-stat:nth-child(2) { border-left: 0; padding-left: 0; }
+      .metric-card { min-height: 132px; padding: 14px; }
+      .metric-value { font-size: 24px; }
+      .trend-card, .side-column { grid-column: 1 / -1; }
+      .side-column { grid-template-columns: 1fr; }
+      .top-actions { gap: 7px; }
+      .mqtt-pill { padding: 7px 8px; }
+    }
+    @media (max-width: 460px) {
+      .brand-name { font-size: 12px; }
+      .brand { gap: 8px; }
+      .nav a { width: 35px; justify-content: center; padding: 0; font-size: 0; }
+      .nav svg { width: 17px; height: 17px; }
+      .crumb { font-size: 10px; }
+      .demo-pill { padding: 7px 8px; font-size: 9px; }
+      .page-heading { flex-direction: column; }
+      .heading-actions { width: 100%; }
+      .heading-actions .button { flex: 1; }
+      .card-heading { flex-direction: column; }
+      .legend { padding-top: 2px; }
+      .metric-foot { align-items: flex-start; flex-direction: column; }
+      .metric-card { min-height: 142px; }
+      .demo-banner { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #000;
+      --muted: #202020;
+      --line: #808080;
+      --canvas: #008080;
+      --card: #c0c0c0;
+      --navy: #c0c0c0;
+      --teal: #000080;
+      --teal-soft: #c0c0c0;
+      --green: #008000;
+      --amber: #808000;
+      --red: #ff0000;
+      --shadow: none;
+      --chrome: #c0c0c0;
+      --chrome-light: #dfdfdf;
+      --chrome-lighter: #fff;
+      --chrome-dark: #808080;
+      --chrome-darker: #000;
+      --title: #000080;
+      --title-text: #fff;
+      --font: "MS Sans Serif", "Pixelated MS Sans Serif", Tahoma, sans-serif;
+      font-family: var(--font);
+      font-size: 11px;
+      font-synthesis: none;
+      text-rendering: auto;
+    }
+
+    * { border-radius: 0 !important; }
+    body { background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 11px; }
+    .sidebar {
+      border-top: 2px solid var(--chrome-lighter);
+      border-left: 2px solid var(--chrome-lighter);
+      border-right: 2px solid var(--chrome-darker);
+      border-bottom: 2px solid var(--chrome-darker);
+      box-shadow: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome);
+      background: var(--chrome);
+      color: var(--ink);
+    }
+    .brand {
+      background: linear-gradient(to right, var(--title), #1084d0);
+      color: var(--title-text);
+      font-weight: bold;
+    }
+    .brand-mark { background: transparent; color: var(--title-text); }
+    .brand-name { font-size: 11px; font-weight: bold; letter-spacing: 0; }
+    .brand-caption, .nav-label, .sidebar-foot { color: var(--ink); }
+    .brand-caption { color: var(--title-text); }
+    .nav-label { font-size: 11px; font-weight: bold; letter-spacing: 0; text-transform: none; }
+    .nav a {
+      border-top: 1px solid var(--chrome-lighter);
+      border-left: 1px solid var(--chrome-lighter);
+      border-right: 1px solid var(--chrome-darker);
+      border-bottom: 1px solid var(--chrome-darker);
+      background: var(--chrome);
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .nav a:hover, .nav a.active {
+      background: var(--title);
+      color: var(--title-text);
+    }
+    .nav a.active { box-shadow: none; }
+    .device-mini {
+      border-top: 1px solid var(--chrome-lighter);
+      border-left: 1px solid var(--chrome-lighter);
+      border-right: 1px solid var(--chrome-darker);
+      border-bottom: 1px solid var(--chrome-darker);
+      background: var(--chrome);
+    }
+    .device-mini-title { font-size: 11px; }
+    .device-mini p { color: var(--ink); }
+    .device-dot, .status-dot {
+      background: #008000;
+      box-shadow: none;
+    }
+    .topbar {
+      border: 0;
+      background: linear-gradient(to right, var(--title), #1084d0);
+      color: var(--title-text);
+    }
+    .crumb, .crumb strong { color: var(--title-text); }
+    main { background: transparent; }
+    .page { padding: 0 0 56px; background: transparent; }
+    .mqtt-pill, .demo-pill {
+      border-top: 1px solid var(--chrome-lighter);
+      border-left: 1px solid var(--chrome-lighter);
+      border-right: 1px solid var(--chrome-darker);
+      border-bottom: 1px solid var(--chrome-darker);
+      background: var(--chrome);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: normal;
+    }
+    .demo-pill { letter-spacing: 0; }
+    h1 { font-size: 18px; font-weight: bold; letter-spacing: 0; }
+    .subtitle { color: var(--ink); }
+    .button {
+      border-top: 1px solid var(--chrome-lighter);
+      border-left: 1px solid var(--chrome-lighter);
+      border-right: 1px solid var(--chrome-darker);
+      border-bottom: 1px solid var(--chrome-darker);
+      box-shadow: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome);
+      background: var(--chrome);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: normal;
+      transition: none;
+    }
+    .button:hover { border-color: var(--chrome-lighter) var(--chrome-darker) var(--chrome-darker) var(--chrome-lighter); background: var(--chrome); }
+    .button:active {
+      transform: none;
+      border-color: var(--chrome-darker) var(--chrome-lighter) var(--chrome-lighter) var(--chrome-darker);
+      box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    }
+    .button.primary, .button.primary:hover { border-color: var(--chrome-lighter) var(--chrome-darker) var(--chrome-darker) var(--chrome-lighter); background: var(--chrome); color: var(--ink); }
+    .demo-banner {
+      border: 1px solid #808000;
+      background: #ffffcc;
+      color: var(--ink);
+    }
+    .demo-banner strong { color: var(--ink); }
+    .status-card, .card {
+      border-top: 2px solid var(--chrome-lighter);
+      border-left: 2px solid var(--chrome-lighter);
+      border-right: 2px solid var(--chrome-darker);
+      border-bottom: 2px solid var(--chrome-darker);
+      box-shadow: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome);
+      background: var(--chrome);
+    }
+    .state-icon, .metric-icon {
+      border-top: 1px solid var(--chrome-dark);
+      border-left: 1px solid var(--chrome-dark);
+      border-right: 1px solid var(--chrome-lighter);
+      border-bottom: 1px solid var(--chrome-lighter);
+      background: var(--chrome);
+      color: var(--title);
+    }
+    .eyebrow, .metric-name, .metric-unit, .metric-foot, .card-subtitle,
+    .chart-footer, .event-detail, .event-time, .notice { color: var(--ink); }
+    .eyebrow { font-size: 11px; font-weight: bold; letter-spacing: 0; text-transform: none; }
+    .state-value, .status-stat-value, .metric-value, .hrv-value { color: var(--ink); }
+    .status-stat-value.warning { color: #ff0000; }
+    .status-stat { border-color: var(--chrome-dark); }
+    .sim-tag {
+      border-top: 1px solid var(--chrome-dark);
+      border-left: 1px solid var(--chrome-dark);
+      border-right: 1px solid var(--chrome-lighter);
+      border-bottom: 1px solid var(--chrome-lighter);
+      background: var(--chrome);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+    .metric-top {
+      margin: -15px -16px 10px;
+      padding: 5px 7px;
+      background: linear-gradient(to right, var(--title), #1084d0);
+      color: var(--title-text);
+    }
+    .metric-name { color: var(--title-text); font-weight: bold; }
+    .metric-icon { border: 0; background: transparent; color: var(--title-text); }
+    .trend-card > .card-heading, .panel-card > .card-heading {
+      margin: -18px -19px 12px;
+      padding: 5px 8px;
+      background: linear-gradient(to right, var(--title), #1084d0);
+      color: var(--title-text);
+    }
+    .panel-card > .card-heading { margin: -17px -18px 12px; }
+    .card-title, .card-heading .card-subtitle { color: var(--title-text); }
+    .card-title { font-size: 11px; font-weight: bold; }
+    .legend { color: var(--title-text); }
+    .legend-line { background: #fff; }
+    .legend-line.dashed { border-color: #ffff00; }
+    .legend-line.lower { border-color: #c0c0c0; }
+    .chart-label { fill: #000; font-family: var(--font); }
+    .chart-grid { stroke: #808080; }
+    .chart-threshold { stroke: #ff0000; }
+    .chart-threshold.lower { stroke: #000080; }
+    .chart-area { fill: #000080; opacity: .12; }
+    .chart-line { stroke: #000080; }
+    .chart-point { fill: #fff; stroke: #000080; }
+    .chart-footer { color: var(--ink); }
+    .period-select, .input {
+      border-top: 1px solid var(--chrome-dark);
+      border-left: 1px solid var(--chrome-dark);
+      border-right: 1px solid var(--chrome-lighter);
+      border-bottom: 1px solid var(--chrome-lighter);
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 11px;
+    }
+    .hrv-row { border-color: var(--chrome-dark); }
+    .event-icon, .event-icon.alert, .event-icon.neutral {
+      border-top: 1px solid var(--chrome-lighter);
+      border-left: 1px solid var(--chrome-lighter);
+      border-right: 1px solid var(--chrome-dark);
+      border-bottom: 1px solid var(--chrome-dark);
+      background: var(--chrome);
+      color: var(--title);
+    }
+    .notice {
+      border-top: 1px solid var(--chrome-dark);
+      border-left: 1px solid var(--chrome-dark);
+      border-right: 1px solid var(--chrome-lighter);
+      border-bottom: 1px solid var(--chrome-lighter);
+      background: var(--chrome);
+    }
+    .notice strong { color: var(--ink); }
+    .toast {
+      border-top: 2px solid var(--chrome-lighter);
+      border-left: 2px solid var(--chrome-lighter);
+      border-right: 2px solid var(--chrome-darker);
+      border-bottom: 2px solid var(--chrome-darker);
+      box-shadow: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome);
+      background: var(--chrome);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 11px;
+    }
+    .sidebar, .device-mini, .nav a, .mqtt-pill, .demo-pill, .button,
+    .status-card, .card, .event-icon, .toast { border-style: outset; }
+    .state-icon, .metric-icon, .sim-tag, .period-select, .notice { border-style: inset; }
+    .button:active { border-style: inset; }
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline: 1px dotted var(--ink);
+      outline-offset: -4px;
+    }
+    body {
+      min-height: 100vh;
+      padding-bottom: 28px;
+      background: #008080 url("images.jpg") center center / cover fixed no-repeat;
+    }
+    .app { display: block; min-height: 100vh; padding: 14px 14px 40px; }
+    main { width: 100%; margin-left: 0; }
+    .hero-window, .status-card, .card {
+      border-top: 2px solid var(--chrome-lighter);
+      border-left: 2px solid var(--chrome-lighter);
+      border-right: 2px solid var(--chrome-darker);
+      border-bottom: 2px solid var(--chrome-darker);
+      box-shadow: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome);
+      background: var(--chrome);
+    }
+    .hero-window { margin-bottom: 18px; padding: 2px; }
+    .hero-window .topbar {
+      min-height: 0;
+      margin: 0;
+      padding: 4px 5px;
+      border: 0;
+    }
+    .hero-content { padding: 11px 12px; }
+    .hero-content .page-heading { align-items: center; margin: 0; }
+    .window-controls { display: inline-flex; flex: 0 0 auto; gap: 2px; }
+    .window-controls span {
+      display: inline-flex;
+      width: 16px;
+      height: 14px;
+      align-items: center;
+      justify-content: center;
+      border: 1px outset var(--chrome-lighter);
+      background: var(--chrome);
+      color: var(--ink);
+      font: bold 10px/10px var(--font);
+    }
+    .status-card { display: grid; }
+    .status-titlebar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: -17px -20px 0;
+      padding: 5px 8px;
+      background: linear-gradient(to right, var(--title), #1084d0);
+      color: var(--title-text);
+      font-weight: bold;
+    }
+    .status-card .state-main { padding-top: 0; }
+    .status-card .status-titlebar + .state-main { grid-column: 1 / 2; }
+    .status-titlebar .window-controls { margin-left: auto; }
+    .hero-window .topbar .window-controls { margin-left: 2px; }
+    .metric-top .window-controls { margin-left: auto; }
+    .trend-card > .card-heading .window-controls,
+    .panel-card > .card-heading .window-controls {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+    }
+    .trend-card > .card-heading, .panel-card > .card-heading {
+      position: relative;
+      padding-right: 62px;
+    }
+    .taskbar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 10;
+      display: flex;
+      height: 28px;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-top: 2px solid var(--chrome-lighter);
+      background: var(--chrome);
+      color: var(--ink);
+    }
+    .start-btn {
+      min-height: 22px;
+      padding: 2px 8px;
+      border: 1px outset var(--chrome-lighter);
+      background: var(--chrome);
+      color: var(--ink);
+      font: bold 11px var(--font);
+    }
+    .taskbar-app {
+      display: inline-flex;
+      min-width: 150px;
+      height: 21px;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+      padding: 2px 8px;
+      border: 1px inset var(--chrome-dark);
+      background: var(--chrome);
+    }
+    .taskbar-app::before { content: "▣"; color: var(--title); }
+    .taskbar-spacer { flex: 1; }
+    .taskbar-clock {
+      padding: 3px 8px;
+      border: 1px inset var(--chrome-dark);
+      white-space: nowrap;
+    }
+    @media (max-width: 460px) {
+      .metric-top { margin: -12px -12px 10px; }
+      .trend-card > .card-heading, .panel-card > .card-heading { margin: -15px -13px 12px; }
+      .taskbar-app { min-width: 0; }
+    }
+    @media (max-width: 760px) {
+      .hero-window .topbar { flex-wrap: wrap; }
+      .hero-window .top-actions { order: 2; }
+      .hero-window .window-controls { margin-left: auto; }
+      .status-titlebar { margin-right: -14px; margin-left: -14px; }
+      .status-card { padding: 14px; }
+      .status-card .status-titlebar + .state-main { grid-column: 1 / -1; }
+    }
+
+    :root {
+      --chrome: #ece9d8;
+      --chrome-2: #d6d3c2;
+      --luna-blue: #2a5fd7;
+      --luna-blue-2: #5893df;
+      --luna-blue-3: #0c3aa2;
+      --title-gradient: linear-gradient(to bottom, #0a246a 0%, #3a6ea5 10%, #2754b5 60%, #0a246a 100%);
+      --taskbar-gradient: linear-gradient(to bottom, #3c92f0 0%, #1747a4 10%, #245edb 40%, #2561d2 100%);
+      --start-green: linear-gradient(to bottom, #389238, #3cb83c 30%, #2b9033 60%, #276f2f 100%);
+      --font: "Trebuchet MS", "Tahoma", "Franklin Gothic Medium", sans-serif;
+      --title: #2754b5;
+      --teal: #2a5fd7;
+      --green: #27863b;
+      --red: #a80000;
+    }
+
+    body { font-family: var(--font); }
+    .hero-window, .status-card, .card {
+      border: 1px solid var(--luna-blue-3);
+      border-radius: 8px 8px 0 0 !important;
+      box-shadow: 0 4px 16px rgb(0 0 0 / 40%);
+      background: var(--chrome);
+      overflow: hidden;
+    }
+    .hero-window .topbar, .status-titlebar, .metric-top,
+    .trend-card > .card-heading, .panel-card > .card-heading {
+      background: var(--title-gradient);
+      color: #fff;
+      text-shadow: 1px 1px 0 rgb(0 0 0 / 70%);
+    }
+    .hero-window .topbar {
+      height: auto;
+      min-height: 28px;
+      padding: 3px 6px 4px;
+      border-radius: 7px 7px 0 0 !important;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .crumb, .crumb strong { color: #fff; font-size: 13px; font-weight: bold; }
+    .top-actions { gap: 6px; }
+    .mqtt-pill, .demo-pill {
+      border: 1px solid #707070;
+      border-radius: 3px !important;
+      background: linear-gradient(to bottom, #fefefe, #e2e2d5 45%, #d3d0c1 100%);
+      color: #000;
+      padding: 4px 7px;
+      text-shadow: none;
+    }
+    .hero-content { padding: 14px 16px; }
+    .hero-content .page-heading { align-items: center; }
+    h1 { color: #00267f; font: bold 22px var(--font); }
+    .subtitle { color: #000; font-size: 11px; }
+    .button {
+      border: 1px solid #707070;
+      border-radius: 3px !important;
+      background: linear-gradient(to bottom, #fefefe, #e2e2d5 45%, #d3d0c1 100%);
+      box-shadow: inset 0 1px 0 #fff;
+      color: #000;
+      font-family: var(--font);
+    }
+    .button:hover {
+      border-color: var(--luna-blue);
+      background: linear-gradient(to bottom, #fcfcfc, #e9f3ff 45%, #aac7ef 100%);
+    }
+    .button:active { transform: none; box-shadow: inset 0 1px 2px rgb(0 0 0 / 25%); }
+    .button.primary, .button.primary:hover {
+      border-color: #10398b;
+      background: linear-gradient(to bottom, #c4d9f5, #5d8fdc 50%, #6e9fec 100%);
+      color: #fff;
+      font-weight: bold;
+    }
+    .status-card { padding-top: 17px; }
+    .status-titlebar {
+      min-height: 28px;
+      margin-top: -17px;
+      border-radius: 7px 7px 0 0 !important;
+      font-size: 13px;
+    }
+    .status-card .state-main { padding-top: 0; }
+    .state-icon { border-radius: 4px !important; }
+    .metric-top {
+      min-height: 28px;
+      margin: -17px -18px 10px;
+      padding: 3px 6px;
+      border-radius: 7px 7px 0 0 !important;
+      font-size: 12px;
+    }
+    .metric-name { color: #fff; font-size: 12px; }
+    .trend-card > .card-heading, .panel-card > .card-heading {
+      min-height: 28px;
+      border-radius: 7px 7px 0 0 !important;
+      font-size: 12px;
+      padding-right: 78px;
+    }
+    .card-title { font-size: 12px; }
+    .card-subtitle, .legend { color: #fff; }
+    .hrv-row .card-subtitle { color: #000; text-shadow: none; }
+    .window-controls span {
+      width: 22px;
+      height: 20px;
+      border: 1px solid #0a246a;
+      border-radius: 3px !important;
+      color: #fff;
+      font: bold 11px/16px var(--font);
+      text-shadow: none;
+    }
+    .window-controls span:nth-child(1),
+    .window-controls span:nth-child(2) {
+      background: linear-gradient(to bottom, #529ee0, #276bbb);
+    }
+    .window-controls span:nth-child(3) {
+      background: linear-gradient(to bottom, #e66464, #a80000);
+    }
+    .chart-line, .chart-point { stroke: var(--luna-blue); }
+    .chart-area { fill: var(--luna-blue); }
+    .chart-threshold { stroke: #a80000; }
+    .chart-threshold.lower { stroke: #0a246a; }
+    .chart-label { font-family: var(--font); }
+    .period-select {
+      border: 1px solid #7f9db9;
+      border-radius: 2px !important;
+      font-family: var(--font);
+    }
+    .taskbar {
+      height: 30px;
+      border: 0;
+      background: var(--taskbar-gradient);
+      box-shadow: inset 0 -1px 0 #0755c5;
+    }
+    .start-btn {
+      height: 100%;
+      min-height: 0;
+      padding: 4px 20px 4px 28px;
+      border: 0;
+      border-radius: 0 10px 10px 0 !important;
+      background: var(--start-green);
+      color: #fff;
+      font-size: 14px;
+      font-style: italic;
+      text-shadow: 1px 1px 0 rgb(0 0 0 / 50%);
+      cursor: pointer;
+    }
+    .taskbar-app {
+      min-width: 150px;
+      height: 24px;
+      border: 1px solid #123b89;
+      border-radius: 3px !important;
+      background: linear-gradient(to bottom, #78b9f1, #2761be 55%, #1747a4);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+      color: #fff;
+    }
+    .taskbar-app::before { color: #fff; }
+    .taskbar-clock {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      padding: 0 12px;
+      border: 0;
+      border-left: 1px solid #0755c5;
+      background: linear-gradient(to bottom, #1387e4, #0d55b0);
+      color: #fff;
+    }
+    @media (max-width: 760px) {
+      .hero-content { padding: 12px; }
+      .status-card { padding: 14px; }
+      .status-card .status-titlebar + .state-main { grid-column: 1 / -1; }
+      .metric-card .metric-top { margin: -14px -14px 10px; }
+    }
+    @media (max-width: 460px) {
+      .metric-card .metric-top { margin: -14px -14px 10px; }
+      .window-controls { gap: 1px; }
+      .window-controls span { width: 18px; height: 18px; font-size: 10px; }
+      .taskbar-app { min-width: 0; }
+    }
+    /* ===== Añadido 25-11-2026: datos reales del ESP32 y semáforo digital ===== */
+    .mqtt-pill.conn-ok { background: #e6f4ea; color: #1e6b34; }
+    .mqtt-pill.conn-wait { background: #fff5e3; color: #8a5d10; }
+    .mqtt-pill.conn-off { background: #f2f2f2; color: #555; }
+    .mqtt-pill.conn-ok .status-dot { background: #2e9e4f; }
+    .mqtt-pill.conn-wait .status-dot { background: #d49a3b; }
+    .mqtt-pill.conn-off .status-dot { background: #8a8a8a; }
+    .demo-pill.live { background: #e6f4ea; color: #1e6b34; }
+    .demo-pill.replay { background: #fff5e3; color: #8a5d10; }
+    .demo-pill.nodata { background: #f2f2f2; color: #555; }
+    .replay-banner { display: none; margin: 0 0 14px; padding: 9px 12px; border: 1px solid #d49a3b; background: #fffaf0; color: #6b4a12; font-size: 11px; }
+    .replay-banner.show { display: block; }
+    .metric-value.na { color: var(--muted); font-size: 20px; }
+    .sim-tag.live { background: #e6f4ea; color: #1e6b34; }
+    .sim-tag.pending { background: #f2f2f2; color: #666; }
+    .sim-tag.warn { background: #fff5e3; color: #8a5d10; }
+    .metric-detail { margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.4; min-height: 14px; }
+    .semaforo-body { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+    .semaforo { display: grid; gap: 8px; padding: 10px 9px; border: 2px solid #2b2b2b; border-radius: 14px; background: #1d1d1d; }
+    .luz { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #000; opacity: .3; transition: opacity .25s, box-shadow .25s; }
+    .luz.roja { background: #e53935; }
+    .luz.amarilla { background: #fdd835; }
+    .luz.verde { background: #43a047; }
+    .luz.on { opacity: 1; }
+    .luz.roja.on { box-shadow: 0 0 14px 3px rgb(229 57 53 / 70%); }
+    .luz.amarilla.on { box-shadow: 0 0 14px 3px rgb(253 216 53 / 70%); }
+    .luz.verde.on { box-shadow: 0 0 14px 3px rgb(67 160 71 / 70%); }
+    .semaforo.gris .luz { background: #8a8a8a; opacity: .6; box-shadow: none; }
+    .semaforo-texto { min-width: 0; }
+    .semaforo-estado { font-size: 18px; font-weight: 730; }
+    .semaforo-estado.verde { color: #2e7d32; }
+    .semaforo-estado.amarillo { color: #9a7400; }
+    .semaforo-estado.rojo { color: #c62828; }
+    .semaforo-estado.gris { color: #666; }
+    .semaforo-motivo { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .state-icon.verde { background: #e6f4ea !important; color: #2e7d32 !important; }
+    .state-icon.amarillo { background: #fff8db !important; color: #9a7400 !important; }
+    .state-icon.rojo { background: #fdecea !important; color: #c62828 !important; }
+    .state-icon.gris { background: #eeeeee !important; color: #6b6b6b !important; }
+    /* ===== Añadido 25-11-2026: prueba guiada (letrero de poner / retirar el dedo) ===== */
+    .guia { display: none; margin: 0 0 16px; padding: 18px 20px; border: 3px solid #555; background: #f4f4f4; color: #111; text-align: center; }
+    .guia.show { display: block; }
+    .guia.preparacion { border-color: #2754b5; background: #eaf1ff; }
+    .guia.con_dedo { border-color: #2e7d32; background: #e6f4ea; }
+    .guia.sin_dedo { border-color: #c62828; background: #fdecea; }
+    .guia.fin { border-color: #555; background: #f4f4f4; }
+    .guia-fase { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #444; }
+    .guia-titulo { margin-top: 6px; font-size: 34px; font-weight: 800; line-height: 1.1; }
+    .guia.con_dedo .guia-titulo { color: #1e6b34; }
+    .guia.sin_dedo .guia-titulo { color: #b71c1c; }
+    .guia-texto { margin-top: 8px; font-size: 14px; }
+    .guia-cuenta { margin-top: 10px; font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .guia-barra { height: 10px; margin-top: 10px; border: 1px solid #777; background: #fff; }
+    .guia-barra > div { height: 100%; width: 0; background: #555; transition: width .9s linear; }
+    .guia.con_dedo .guia-barra > div { background: #2e7d32; }
+    .guia.sin_dedo .guia-barra > div { background: #c62828; }
+    .guia-resumen { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .guia-botones { margin-top: 12px; }
+    .heading-actions .button[disabled] { opacity: .5; cursor: not-allowed; }
+    /* ===== Añadido 28-11-2026: Sudoración SIMULADA (no es una medición) ===== */
+    .sim-card { background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgb(106 63 160 / 5%) 10px 20px); }
+    .sim-card .metric-value.sim-valor { color: #6a3fa0; font-style: italic; }
+    .sim-card .metric-unit { color: #6a3fa0; font-weight: 700; }
+    .sim-tag.simulado { border: 1px dashed #6a3fa0; background: #f3ecfb; color: #4e2a7f; font-weight: 800; }
+    .sim-aviso { display: inline-block; margin-top: 4px; padding: 1px 5px; border: 1px dashed #6a3fa0; color: #4e2a7f; font-size: 9px; font-weight: 800; letter-spacing: .4px; }
+    .sim-demo { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 5px 7px; border: 1px dashed #6a3fa0; background: repeating-linear-gradient(135deg, #faf7fe 0 6px, #f1eaf9 6px 12px); }
+    .sim-demo-luces { display: flex; gap: 4px; }
+    .sim-demo .luz { width: 14px; height: 14px; border-width: 1px; }
+    .sim-demo .luz.on { box-shadow: none; outline: 2px dashed #4e2a7f; outline-offset: 1px; }
+    .sim-demo-texto { min-width: 0; color: #4e2a7f; font-size: 9px; line-height: 1.35; }
+    .sim-demo-texto strong { font-size: 10px; }
+    .sim-botones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sim-botones .button { padding: 3px 8px; font-size: 10px; }
+    .event-icon.sim { background: #f3ecfb; color: #4e2a7f; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main>
+      <section class="hero-window" aria-labelledby="page-title">
+        <header class="topbar">
+          <div class="crumb">Medidor de Estrés IoT <span aria-hidden="true">/</span> <strong>esp32-01</strong></div>
+          <div class="top-actions">
+            <div class="mqtt-pill conn-off" id="conn-pill"><span class="status-dot"></span> <span id="conn-text">ESP32: sin conexión</span></div>
+            <div class="demo-pill nodata" id="origen-pill">SIN DATOS</div>
+          </div>
+          <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+        </header>
+        <div class="hero-content">
+          <div class="page-heading">
+            <div>
+              <h1 id="page-title">Resumen del dispositivo</h1>
+              <p class="subtitle">Mediciones reales del ESP32 por USB (<span id="puerto-texto">COM3</span>) · Pulse Sensor en GPIO 34 · DS18B20 en GPIO 27 · un panel cada 5 s.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button" id="guia-iniciar" type="button" disabled title="Disponible cuando el ESP32 esté conectado">Iniciar prueba guiada</button>
+              <button class="button primary" id="guia-conteo" type="button" disabled title="15 s estabilización + 30 s conteo manual + 10 s observación">Prueba de conteo (29)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page" id="resumen">
+        <div class="guia" id="guia" role="alert" aria-live="assertive">
+          <div class="guia-fase" id="guia-fase">Prueba guiada</div>
+          <div class="guia-titulo" id="guia-titulo">—</div>
+          <div class="guia-texto" id="guia-texto"></div>
+          <div class="guia-cuenta" id="guia-cuenta"></div>
+          <div class="guia-barra"><div id="guia-barra"></div></div>
+          <div class="guia-resumen" id="guia-resumen"></div>
+          <div class="guia-botones"><button class="button" id="guia-cancelar" type="button">Cancelar prueba</button></div>
+        </div>
+        <div class="replay-banner" id="replay-banner" role="note"><strong>Reproducción de una salida guardada.</strong> Estos datos no vienen del ESP32 en este momento.</div>
+        <section class="status-card" aria-label="Estado del sistema">
+          <div class="status-titlebar">
+            <span>Estado del dispositivo</span>
+            <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+          </div>
+          <div class="state-main">
+            <div class="state-icon gris" id="state-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.2-6 4.1 12 2.1-6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="eyebrow">Semáforo (experimental)</div>
+              <div class="state-value" id="device-state">GRIS</div>
+              <div class="state-description" id="state-description">Esperando datos del ESP32</div>
+            </div>
+          </div>
+          <div class="status-stat">
+            <div class="eyebrow">Sensores</div>
+            <div class="status-stat-value" id="sensores-value">—</div>
+          </div>
+          <div class="status-stat">
+            <div class="eyebrow">Línea base</div>
+            <div class="status-stat-value" id="calibration-value">Pendiente</div>
+          </div>
+          <div class="status-stat">
+            <div class="eyebrow">Último dato</div>
+            <div class="status-stat-value" id="updated-at">—</div>
+          </div>
+        </section>
+
+        <section class="grid" aria-label="Lecturas del dispositivo">
+          <article class="card metric-card">
+            <div class="metric-top">
+              <div class="metric-name">Frecuencia cardíaca</div>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="metric-value-row"><span class="metric-value na" id="hr-value">—</span><span class="metric-unit">BPM</span></div>
+            <div class="metric-detail" id="hr-detail">Sin datos</div>
+            <div class="metric-foot"><span>Pulse Sensor · GPIO 34</span><span class="sim-tag pending" id="hr-tag">SIN DATOS</span></div>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top">
+              <div class="metric-name">Temperatura</div>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="metric-value-row"><span class="metric-value na" id="temp-value">—</span><span class="metric-unit">°C</span></div>
+            <div class="metric-detail" id="temp-detail">Sin datos</div>
+            <div class="metric-foot"><span>DS18B20 · GPIO 27</span><span class="sim-tag pending" id="temp-tag">SIN DATOS</span></div>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top">
+              <div class="metric-name">Conexión del ESP32</div>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="metric-value-row"><span class="metric-value na" id="conn-value">Sin conexión</span></div>
+            <div class="metric-detail" id="conn-detail">Abre el dashboard con puente_serial.py</div>
+            <div class="metric-foot"><span id="conn-foot">USB · COM3</span><span class="sim-tag pending" id="conn-tag">—</span></div>
+          </article>
+          <!-- Añadido 28-11-2026: tarjeta "Tercer sensor" usada para la sudoración SIMULADA.
+               Es un valor ficticio que se controla a mano. No viene del ESP32 ni del HW-103. -->
+          <article class="card metric-card sim-card" id="sim-sudor-card" aria-label="Sudoración simulada, valor ficticio de demostración">
+            <div class="metric-top">
+              <div class="metric-name">SUDORACIÓN SIMULADA · DEMO</div>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="metric-value-row"><span class="metric-value sim-valor" id="sim-sudor-valor">20</span><span class="metric-unit">% · FICTICIO</span></div>
+            <div class="metric-detail">Valor ficticio controlado a mano. El HW-103 no está midiendo y los electrodos no están conectados.</div>
+            <div class="sim-demo" role="group" aria-label="Semáforo de demostración, simulado">
+              <div class="sim-demo-luces" aria-hidden="true">
+                <div class="luz roja" id="sim-luz-roja"></div>
+                <div class="luz amarilla" id="sim-luz-amarilla"></div>
+                <div class="luz verde" id="sim-luz-verde"></div>
+              </div>
+              <div class="sim-demo-texto">
+                <strong>DEMO: <span id="sim-demo-estado">VERDE</span></strong><br>
+                Solo en pantalla. No controla los LEDs físicos.
+              </div>
+            </div>
+            <div class="sim-botones">
+              <button class="button" id="sim-subir" type="button">+10 % (simulado)</button>
+              <button class="button" id="sim-restablecer" type="button">Restablecer 20 %</button>
+            </div>
+            <div class="metric-foot"><span>Sin sensor conectado</span><span class="sim-tag simulado">SIMULADO · DEMO</span></div>
+          </article>
+
+          <article class="card trend-card" id="tendencias">
+            <div class="card-heading">
+              <div>
+                <h2 class="card-title">Tendencia de la frecuencia cardíaca</h2>
+                <p class="card-subtitle">Últimos 36 paneles del ESP32 (≈ 3 min) · los huecos son paneles sin BPM válido</p>
+              </div>
+              <div class="legend" aria-label="Leyenda del gráfico">
+                <span class="legend-item"><span class="legend-line"></span>BPM medido</span>
+              </div>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="stress-chart" viewBox="0 0 760 240" role="img" aria-label="Gráfico de la frecuencia cardíaca medida">
+                <defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#16857c" stop-opacity=".18"/><stop offset="100%" stop-color="#16857c" stop-opacity="0"/></linearGradient></defs>
+                <g id="chart-grid"></g>
+                <g id="chart-thresholds"></g>
+                <path id="chart-area" class="chart-area"></path>
+                <path id="chart-line" class="chart-line"></path>
+                <circle id="chart-point" class="chart-point" r="4.5"></circle>
+                <g id="chart-labels"></g>
+              </svg>
+            </div>
+            <div class="chart-footer">
+              <span>Sin umbrales dibujados: los criterios del semáforo aún no están definidos.</span>
+              <span id="chart-count">0 paneles</span>
+            </div>
+          </article>
+
+          <div class="side-column">
+            <article class="card panel-card" id="semaforo-card">
+              <div class="card-heading">
+                <div><h2 class="card-title">Semáforo digital</h2><p class="card-subtitle">Verde · amarillo · rojo · gris</p></div>
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+              </div>
+              <div class="semaforo-body">
+                <div class="semaforo gris" id="semaforo" role="img" aria-label="Semáforo en gris">
+                  <div class="luz roja" id="luz-roja"></div>
+                  <div class="luz amarilla" id="luz-amarilla"></div>
+                  <div class="luz verde" id="luz-verde"></div>
+                </div>
+                <div class="semaforo-texto">
+                  <div class="semaforo-estado gris" id="semaforo-estado">GRIS</div>
+                  <div class="semaforo-motivo" id="semaforo-motivo">Esperando datos del ESP32.</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card panel-card" id="eventos">
+              <div class="card-heading">
+                <div><h2 class="card-title">Actividad reciente</h2><p class="card-subtitle">Eventos del dispositivo</p></div>
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+              </div>
+              <div class="event-list" id="event-list" aria-live="polite">
+                <div class="event-empty" id="event-empty">Aún no hay eventos.</div>
+              </div>
+              <div class="notice"><strong>Nota:</strong> prototipo académico, no es un dispositivo médico. El semáforo es experimental y no diagnostica estrés. La sudoración y su semáforo DEMO son simulados (valor ficticio, no medido). SpO₂ y HRV no se miden en este prototipo.</div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="taskbar" aria-label="Barra de tareas">
+    <button class="start-btn" type="button">⊞ Inicio</button>
+    <div class="taskbar-app" aria-current="page">Medidor de estrés</div>
+    <span class="taskbar-spacer"></span>
+    <time class="taskbar-clock" id="taskbar-clock"></time>
+  </footer>
+  <script>
+    (function () {
+      "use strict";
+
+      // =====================================================================
+      // CRITERIOS DEL SEMÁFORO. Los define el equipo.
+      // Mientras haya un null, el semáforo queda en GRIS ("criterios pendientes").
+      // Propuesta de estructura según el plan del proyecto: comparar el BPM con la
+      // línea base en reposo de la persona. Los números NO están decididos.
+      // =====================================================================
+      const CRITERIOS_SEMAFORO = {
+        linea_base_bpm: null,           // BPM en reposo de la persona (medido en calibración)
+        amarillo_desde_bpm_sobre_base: null, // Diferencia (BPM) desde la que se pasa a amarillo
+        rojo_desde_bpm_sobre_base: null      // Diferencia (BPM) desde la que se pasa a rojo
+      };
+      const DATO_VIEJO_MS = 12000;      // Sin panel nuevo en 12 s (más de 2 paneles) = sin datos
+      const MAX_PUNTOS = 36;            // 36 paneles x 5 s = 3 minutos de gráfico
+
+      const $ = (id) => document.getElementById(id);
+      let ultimoDato = null;            // Último JSON del ESP32
+      let ultimoDatoPc = 0;             // Date.now() al recibirlo en el navegador
+      let puente = { conexion: "desconectado", origen: null, puerto: null, mensaje: "" };
+      let puenteVivo = false;           // El navegador está conectado al puente
+      const historial = [];             // BPM por panel (null = panel sin BPM válido)
+      let colorAnterior = null;
+      let conexionAnterior = null;
+      let sensoresAnterior = null;
+      let registrarPanelGuia = () => {};   // Se reemplaza en la sección PRUEBA GUIADA
+
+      const hora = (d) => d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const numeroValido = (x) => typeof x === "number" && isFinite(x);
+
+      // ---------------- Semáforo: decide el color SOLO con datos reales ----------------
+      function evaluarSemaforo() {
+        const c = CRITERIOS_SEMAFORO;
+        if (!puenteVivo) return { color: "gris", motivo: "Sin conexión con el puente (puente_serial.py no responde)." };
+        if (conexionActual() !== "conectado") return { color: "gris", motivo: "El ESP32 no está enviando datos." };
+        if (ultimoDato.estado_sensores === "FALLO") return { color: "gris", motivo: "Fallo de un sensor: " + (ultimoDato.problemas || []).join("; ") };
+        if (!numeroValido(ultimoDato.bpm)) return { color: "gris", motivo: "Sin BPM válido: " + (ultimoDato.bpm_texto || "sin lectura") + "." };
+        const valores = [c.linea_base_bpm, c.amarillo_desde_bpm_sobre_base, c.rojo_desde_bpm_sobre_base];
+        if (!valores.every(numeroValido)) return { color: "gris", motivo: "Criterios pendientes: el equipo aún no define la línea base ni los umbrales." };
+        if (!(c.amarillo_desde_bpm_sobre_base < c.rojo_desde_bpm_sobre_base)) return { color: "gris", motivo: "Criterios inválidos: amarillo debe ser menor que rojo." };
+        const diferencia = ultimoDato.bpm - c.linea_base_bpm;
+        const texto = ultimoDato.bpm + " BPM (" + (diferencia >= 0 ? "+" : "") + diferencia + " sobre la base de " + c.linea_base_bpm + ").";
+        if (diferencia >= c.rojo_desde_bpm_sobre_base) return { color: "rojo", motivo: texto };
+        if (diferencia >= c.amarillo_desde_bpm_sobre_base) return { color: "amarillo", motivo: texto };
+        return { color: "verde", motivo: texto };
+      }
+
+      function conexionActual() {
+        if (!puenteVivo) return "puente";
+        if (puente.conexion !== "conectado") return puente.conexion;
+        if (!ultimoDato || Date.now() - ultimoDatoPc > DATO_VIEJO_MS) return "sin_datos";
+        return "conectado";
+      }
+
+      // ---------------- Dibujo ----------------
+      function render() {
+        const conexion = conexionActual();
+        const enVivo = conexion === "conectado";
+        const reproduccion = puente.origen === "reproduccion";
+
+        // Barra superior y tarjeta de conexión
+        const textos = {
+          conectado: ["ESP32 conectado", "conn-ok", "Recibiendo datos"],
+          esperando: ["ESP32: esperando datos", "conn-wait", "Programa iniciado; el primer panel llega a los 5 s"],
+          sin_datos: ["ESP32: sin datos recientes", "conn-wait", "No llega un panel desde hace más de 12 s"],
+          desconectado: ["ESP32 desconectado", "conn-off", puente.mensaje || "El puente no tiene conexión con el ESP32"],
+          puente: ["Sin conexión con el puente", "conn-off", "Ejecuta: python puente_serial.py y abre http://127.0.0.1:8765/"]
+        };
+        const t = textos[conexion] || textos.puente;
+        $("conn-pill").className = "mqtt-pill " + t[1];
+        $("conn-text").textContent = t[0];
+        $("conn-value").textContent = enVivo ? "Conectado" : conexion === "esperando" ? "Esperando" : conexion === "sin_datos" ? "Sin datos" : "Sin conexión";
+        $("conn-value").classList.toggle("na", !enVivo);
+        $("conn-detail").textContent = (puenteVivo && puente.mensaje && conexion !== "puente") ? puente.mensaje : t[2];
+        if (puente.puerto) { $("puerto-texto").textContent = puente.puerto; $("conn-foot").textContent = "USB · " + puente.puerto; }
+        if (reproduccion) $("conn-foot").textContent = "Reproducción (sin ESP32)";
+        if (enVivo && ultimoDato) {
+          $("conn-tag").textContent = ultimoDato.muestras + " muestras / 5 s · pausa " + ultimoDato.pausa_max_ms + " ms";
+          $("conn-tag").className = "sim-tag " + (ultimoDato.muestras >= 240 ? "live" : "warn");
+        } else {
+          $("conn-tag").textContent = "—";
+          $("conn-tag").className = "sim-tag pending";
+        }
+
+        $("origen-pill").textContent = !ultimoDato ? "SIN DATOS" : reproduccion ? "REPRODUCCIÓN" : enVivo ? "EN VIVO" : "SIN DATOS";
+        $("origen-pill").className = "demo-pill " + (!ultimoDato ? "nodata" : reproduccion ? "replay" : enVivo ? "live" : "nodata");
+        $("replay-banner").classList.toggle("show", reproduccion);
+
+        // Frecuencia cardíaca: si el dato no es reciente o no es válido, se muestra "—"
+        const d = enVivo ? ultimoDato : null;
+        const bpmOk = d && numeroValido(d.bpm);
+        $("hr-value").textContent = bpmOk ? d.bpm : "—";
+        $("hr-value").classList.toggle("na", !bpmOk);
+        $("hr-detail").textContent = d ? (bpmOk ? "Válido" : d.bpm_texto) : "Sin datos";
+        $("hr-tag").textContent = bpmOk ? (reproduccion ? "REPRODUCCIÓN" : "EN VIVO") : d ? "SIN BPM" : "SIN DATOS";
+        $("hr-tag").className = "sim-tag " + (bpmOk ? "live" : d ? "warn" : "pending");
+
+        // Temperatura
+        const tempOk = d && numeroValido(d.temp_c);
+        $("temp-value").textContent = tempOk ? d.temp_c.toFixed(1) : "—";
+        $("temp-value").classList.toggle("na", !tempOk);
+        $("temp-detail").textContent = d ? (tempOk ? "Lectura reciente" : "Sin lectura válida") : "Sin datos";
+        $("temp-tag").textContent = tempOk ? (reproduccion ? "REPRODUCCIÓN" : "EN VIVO") : d ? "FALLO" : "SIN DATOS";
+        $("temp-tag").className = "sim-tag " + (tempOk ? "live" : d ? "warn" : "pending");
+
+        // Estado de sensores y último dato
+        $("sensores-value").textContent = d ? d.estado_sensores : "—";
+        $("sensores-value").classList.toggle("warning", !!d && d.estado_sensores !== "OK");
+        $("updated-at").textContent = ultimoDato ? hora(new Date(ultimoDatoPc)) : "—";
+        const c = CRITERIOS_SEMAFORO;
+        $("calibration-value").textContent = numeroValido(c.linea_base_bpm) ? c.linea_base_bpm + " BPM" : "Pendiente";
+
+        // Semáforo
+        const s = evaluarSemaforo();
+        const nombres = { verde: "VERDE", amarillo: "AMARILLO", rojo: "ROJO", gris: "GRIS" };
+        $("semaforo").className = "semaforo" + (s.color === "gris" ? " gris" : "");
+        $("semaforo").setAttribute("aria-label", "Semáforo en " + s.color);
+        $("luz-roja").classList.toggle("on", s.color === "rojo");
+        $("luz-amarilla").classList.toggle("on", s.color === "amarillo");
+        $("luz-verde").classList.toggle("on", s.color === "verde");
+        $("semaforo-estado").textContent = nombres[s.color];
+        $("semaforo-estado").className = "semaforo-estado " + s.color;
+        $("semaforo-motivo").textContent = s.motivo;
+        $("device-state").textContent = nombres[s.color];
+        $("state-description").textContent = s.motivo;
+        $("state-icon").className = "state-icon " + s.color;
+
+        $("taskbar-clock").textContent = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+        const ocupado = typeof guia !== "undefined" && guia !== null;
+        const boton = $("guia-iniciar"), botonConteo = $("guia-conteo");
+        if (boton) {
+          boton.disabled = !enVivo || ocupado;
+          boton.textContent = enVivo ? "Iniciar prueba guiada" : "Prueba guiada (esperando ESP32)";
+        }
+        if (botonConteo) {
+          botonConteo.disabled = !enVivo || ocupado;
+          botonConteo.textContent = enVivo ? "Prueba de conteo (29)" : "Conteo (esperando ESP32)";
+        }
+
+        // Eventos cuando algo cambia
+        if (conexion !== conexionAnterior) {
+          if (conexionAnterior !== null || conexion !== "puente") addEvent(t[0], t[2], conexion !== "conectado");
+          conexionAnterior = conexion;
+        }
+        const sensores = d ? d.estado_sensores : null;
+        if (sensores && sensores !== sensoresAnterior) {
+          addEvent("Sensores: " + sensores, (d.problemas || []).join("; ") || "Pulso y temperatura respondiendo", sensores !== "OK");
+        }
+        sensoresAnterior = sensores;
+        if (s.color !== colorAnterior) {
+          if (colorAnterior !== null) addEvent("Semáforo: " + nombres[s.color], s.motivo, s.color === "rojo");
+          colorAnterior = s.color;
+        }
+        dibujarGrafico();
+      }
+
+      function makeSvg(name, attrs, parent) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attrs).forEach((key) => node.setAttribute(key, attrs[key]));
+        parent.appendChild(node);
+        return node;
+      }
+
+      function dibujarGrafico() {
+        const grid = $("chart-grid"), labels = $("chart-labels"), thresholds = $("chart-thresholds");
+        [grid, labels, thresholds].forEach((g) => { while (g.firstChild) g.removeChild(g.firstChild); });
+        const left = 43, right = 744, top = 14, bottom = 197;
+        const validos = historial.filter((p) => numeroValido(p.bpm)).map((p) => p.bpm);
+        let minY = 50, maxY = 110;
+        if (validos.length) {
+          minY = Math.max(40, Math.floor((Math.min.apply(null, validos) - 10) / 10) * 10);
+          maxY = Math.min(200, Math.ceil((Math.max.apply(null, validos) + 10) / 10) * 10);
+          if (maxY - minY < 30) maxY = minY + 30;
+        }
+        const yFor = (v) => bottom - ((v - minY) / (maxY - minY)) * (bottom - top);
+        const xFor = (i) => left + (i / Math.max(1, MAX_PUNTOS - 1)) * (right - left);
+        for (let k = 0; k <= 4; k++) {
+          const v = minY + (maxY - minY) * k / 4;
+          const y = yFor(v);
+          makeSvg("line", { x1: left, y1: y, x2: right, y2: y, class: "chart-grid" }, grid);
+          makeSvg("text", { x: 31, y: y + 3, "text-anchor": "end", class: "chart-label" }, labels).textContent = Math.round(v);
+        }
+        // Línea cortada donde no hubo BPM válido: nunca se rellena un hueco
+        const desplazamiento = MAX_PUNTOS - historial.length;
+        let d = "", abierto = false, ultimo = null;
+        historial.forEach((p, i) => {
+          if (numeroValido(p.bpm)) {
+            const x = xFor(i + desplazamiento), y = yFor(p.bpm);
+            d += (abierto ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+            abierto = true; ultimo = [x, y];
+          } else { abierto = false; }
+        });
+        $("chart-line").setAttribute("d", d.trim());
+        $("chart-area").setAttribute("d", "");
+        const punto = $("chart-point");
+        if (ultimo) { punto.setAttribute("cx", ultimo[0]); punto.setAttribute("cy", ultimo[1]); punto.style.display = ""; }
+        else { punto.style.display = "none"; }
+        if (!historial.length) {
+          makeSvg("text", { x: (left + right) / 2, y: (top + bottom) / 2, "text-anchor": "middle", class: "chart-label" }, labels).textContent = "Sin datos del ESP32";
+        } else {
+          const primero = historial[0].hora, fin = historial[historial.length - 1].hora;
+          makeSvg("text", { x: xFor(desplazamiento), y: 220, "text-anchor": "start", class: "chart-label" }, labels).textContent = hora(primero);
+          makeSvg("text", { x: right, y: 220, "text-anchor": "end", class: "chart-label" }, labels).textContent = hora(fin);
+        }
+        const nValidos = validos.length;
+        $("chart-count").textContent = historial.length + " paneles · " + nValidos + " con BPM válido";
+      }
+
+      function addEvent(titulo, detalle, alerta) {
+        const list = $("event-list");
+        const vacio = $("event-empty");
+        if (vacio) vacio.remove();
+        const ev = document.createElement("div");
+        ev.className = "event";
+        const icon = document.createElement("div");
+        icon.className = "event-icon " + (alerta ? "alert" : "");
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = alerta ? "!" : "✓";
+        const body = document.createElement("div");
+        const h = document.createElement("div"); h.className = "event-title"; h.textContent = titulo;
+        const p = document.createElement("div"); p.className = "event-detail"; p.textContent = detalle;
+        body.append(h, p);
+        const time = document.createElement("time"); time.className = "event-time"; time.textContent = hora(new Date());
+        ev.append(icon, body, time);
+        list.prepend(ev);
+        while (list.children.length > 5) list.removeChild(list.lastElementChild);
+      }
+
+      // ---------------- Conexión con el puente (Server-Sent Events) ----------------
+      function conectar() {
+        if (location.protocol === "file:") {
+          puenteVivo = false;
+          render();
+          addEvent("Abierto como archivo", "Para ver datos reales, ejecuta puente_serial.py y abre http://127.0.0.1:8765/", true);
+          return;
+        }
+        const fuente = new EventSource("/eventos");
+        fuente.onopen = () => { puenteVivo = true; render(); };
+        fuente.onerror = () => { puenteVivo = false; render(); };   // EventSource reintenta solo
+        fuente.addEventListener("estado", (e) => {
+          try { puente = JSON.parse(e.data); puenteVivo = true; } catch (err) { return; }
+          render();
+        });
+        fuente.addEventListener("datos", (e) => {
+          let dato;
+          try { dato = JSON.parse(e.data); } catch (err) { return; }
+          const repetido = ultimoDato && dato.t_ms === ultimoDato.t_ms && dato.recibido_pc === ultimoDato.recibido_pc;
+          ultimoDato = dato;
+          ultimoDatoPc = Date.now();
+          if (!repetido) {
+            historial.push({ bpm: numeroValido(dato.bpm) ? dato.bpm : null, hora: new Date() });
+            if (historial.length > MAX_PUNTOS) historial.shift();
+            registrarPanelGuia(dato);
+          }
+          render();
+        });
+        fuente.addEventListener("linea", (e) => {
+          try { const l = JSON.parse(e.data); addEvent("ESP32", l.texto, /Error|Traceback|could not/.test(l.texto)); } catch (err) { /* ignorar */ }
+        });
+      }
+
+      // =====================================================================
+      // PRUEBA GUIADA: letrero con las instrucciones y cuenta regresiva.
+      // Cada cambio de fase se envía al puente (/marca) y queda en la evidencia.
+      // =====================================================================
+      const PROTOCOLOS = {
+        guiada: {
+          nombre: "Prueba guiada", finTitulo: "PRUEBA TERMINADA",
+          finTexto: "Puedes dejar el sensor. Avisa por el chat para revisar los resultados.",
+          fases: [
+            { id: "preparacion", seg: 10, fase: "Paso 1 de 3 · Preparación", titulo: "PREPÁRATE", largo: false,
+              texto: "Apoya la protoboard, el sensor y el antebrazo sobre la mesa firme. Todavía sin dedo." },
+            { id: "con_dedo", seg: 60, fase: "Paso 2 de 3 · Con dedo", titulo: "PON EL DEDO", largo: true, resumen: "Con dedo",
+              texto: "Apoya el dedo suavemente sobre el sensor y mantenlo quieto. No hables ni muevas la mano." },
+            { id: "sin_dedo", seg: 30, fase: "Paso 3 de 3 · Sin dedo", titulo: "RETIRA EL DEDO", largo: true, resumen: "Sin dedo",
+              texto: "Saca el dedo por completo y deja el sensor quieto sobre la mesa." }
+          ]
+        },
+        conteo: {
+          nombre: "Prueba de conteo (29)", finTitulo: "PRUEBA FINALIZADA",
+          finTexto: "Escribe en el chat cuántos latidos contaste en los 30 s.",
+          fases: [
+            { id: "estabilizacion", seg: 15, fase: "Fase 1 de 3 · Estabilización", titulo: "PREPÁRATE", largo: false, resumen: "Estabilización",
+              texto: "Pon el dedo en el sensor y mantenlo quieto. Ubica tu pulso con la otra mano. Todavía NO cuentes." },
+            { id: "conteo", seg: 30, fase: "Fase 2 de 3 · Conteo manual", titulo: "EMPIEZA A CONTAR", largo: true, resumen: "Conteo (30 s)",
+              texto: "Cuenta tus latidos en silencio. Mantén el dedo quieto en el sensor." },
+            { id: "observacion", seg: 10, fase: "Fase 3 de 3 · Observación final", titulo: "DETÉN EL CONTEO", largo: true, resumen: "Observación",
+              texto: "Deja de contar y recuerda el número. Mantén el dedo en el sensor." }
+          ]
+        }
+      };
+      let FASES = PROTOCOLOS.guiada.fases;
+      let protocoloActual = PROTOCOLOS.guiada;
+      let guia = null;                  // { indice, fin, temporizador, paneles: {fase: [bpm...]} }
+
+      function pitido(largo) {
+        try {
+          const ctx = pitido.ctx || (pitido.ctx = new (window.AudioContext || window.webkitAudioContext)());
+          const osc = ctx.createOscillator(), vol = ctx.createGain();
+          osc.frequency.value = 880; vol.gain.value = 0.15;
+          osc.connect(vol); vol.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + (largo ? 0.6 : 0.15));
+        } catch (e) { /* sin sonido */ }
+      }
+
+      function marcar(fase, texto) {
+        try {
+          fetch("/marca", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fase: fase, texto: texto + " | navegador " + new Date().toISOString() }) }).catch(() => {});
+        } catch (e) { /* sin puente */ }
+      }
+
+      function mostrarGuia(clase, faseTxt, titulo, texto) {
+        $("guia").className = "guia show " + clase;
+        $("guia-fase").textContent = faseTxt;
+        $("guia-titulo").textContent = titulo;
+        $("guia-texto").textContent = texto;
+      }
+
+      function entrarFase(indice) {
+        if (indice >= FASES.length) { terminarGuia(false); return; }
+        const f = FASES[indice];
+        guia.indice = indice;
+        guia.fin = Date.now() + f.seg * 1000;
+        guia.paneles[f.id] = [];
+        mostrarGuia(f.id, f.fase, f.titulo, f.texto);
+        $("guia-resumen").textContent = "";
+        pitido(f.largo);
+        marcar(f.id, f.titulo);
+        addEvent("Prueba guiada: " + f.titulo, f.seg + " s", false);
+        tickGuia();
+      }
+
+      function tickGuia() {
+        if (!guia) return;
+        const f = FASES[guia.indice];
+        const resta = Math.max(0, Math.ceil((guia.fin - Date.now()) / 1000));
+        $("guia-cuenta").textContent = resta + " s";
+        $("guia-barra").style.width = (100 * (1 - resta / f.seg)) + "%";
+        if (resta <= 3 && resta > 0 && resta !== guia.ultimoPitido) { guia.ultimoPitido = resta; pitido(false); }
+        if (resta === 0) { entrarFase(guia.indice + 1); return; }
+        guia.temporizador = setTimeout(tickGuia, 250);
+      }
+
+      function resumenFase(id, nombre) {
+        const lista = (guia.paneles[id] || []).map((p) => p.bpm);
+        const validos = lista.filter(numeroValido);
+        let txt = nombre + ": " + lista.length + " paneles, " + validos.length + " con BPM";
+        if (validos.length) {
+          const prom = validos.reduce((a, b) => a + b, 0) / validos.length;
+          txt += " · promedio " + prom.toFixed(1) + " · mín " + Math.min.apply(null, validos) + " · máx " + Math.max.apply(null, validos);
+        }
+        return txt;
+      }
+
+      function terminarGuia(cancelada) {
+        clearTimeout(guia.temporizador);
+        marcar(cancelada ? "cancelada" : "fin", cancelada ? "Prueba cancelada" : "Prueba terminada");
+        mostrarGuia("fin", protocoloActual.nombre, cancelada ? "PRUEBA CANCELADA" : protocoloActual.finTitulo,
+          cancelada ? "Puedes iniciarla de nuevo cuando quieras." : protocoloActual.finTexto);
+        $("guia-cuenta").textContent = "";
+        $("guia-barra").style.width = "100%";
+        $("guia-resumen").innerHTML = "";
+        FASES.filter((f) => f.resumen).map((f) => resumenFase(f.id, f.resumen)).forEach((t) => {
+          const linea = document.createElement("div"); linea.textContent = t; $("guia-resumen").appendChild(linea);
+        });
+        $("guia-cancelar").textContent = "Cerrar";
+        pitido(true);
+        const ultimaResumida = FASES.filter((f) => f.resumen).slice(-2)[0];
+        addEvent(protocoloActual.nombre + (cancelada ? ": cancelada" : ": terminada"), ultimaResumida ? resumenFase(ultimaResumida.id, ultimaResumida.resumen) : "", false);
+        guia = null;
+        render();
+      }
+
+      // Cada panel nuevo se anota en la fase en que llegó
+      registrarPanelGuia = (dato) => {
+        if (!guia) return;
+        const f = FASES[guia.indice];
+        guia.paneles[f.id].push({ bpm: numeroValido(dato.bpm) ? dato.bpm : null, t: Date.now() });
+      };
+
+      function iniciarProtocolo(nombre) {
+        if (guia) return;
+        protocoloActual = PROTOCOLOS[nombre];
+        FASES = protocoloActual.fases;
+        guia = { indice: 0, fin: 0, temporizador: null, paneles: {}, ultimoPitido: null };
+        $("guia-cancelar").textContent = "Cancelar prueba";
+        marcar("inicio_" + nombre, protocoloActual.nombre);
+        entrarFase(0);
+        render();
+      }
+      $("guia-iniciar").addEventListener("click", () => iniciarProtocolo("guiada"));
+      $("guia-conteo").addEventListener("click", () => iniciarProtocolo("conteo"));
+      $("guia-cancelar").addEventListener("click", () => {
+        if (guia) terminarGuia(true);
+        else $("guia").className = "guia";
+      });
+
+      // =====================================================================
+      // Añadido 28-11-2026: SUDORACIÓN SIMULADA.
+      // Valor FICTICIO que se controla a mano con dos botones. Reglas:
+      //  - No lee ni escribe ultimoDato, historial, CRITERIOS_SEMAFORO ni evaluarSemaforo().
+      //  - No se envía al puente (no usa /marca ni fetch): no queda en la evidencia.
+      //  - No se guarda en el navegador: al recargar vuelve a 20 %.
+      //  - Su semáforo DEMO es solo de pantalla; no controla los LEDs físicos.
+      // =====================================================================
+      const SIM_SUDOR_INICIAL = 20;     // % ficticio de partida
+      const SIM_SUDOR_PASO = 10;        // % que suma cada clic
+      const SIM_UMBRAL_AMARILLO = 40;   // Umbrales DEMOSTRATIVOS (28-11)
+      const SIM_UMBRAL_ROJO = 70;
+      const SIM_SUDOR = { valor: SIM_SUDOR_INICIAL };
+      let simColorAnterior = null;
+
+      const limitarSim = (v) => Math.min(100, Math.max(0, v));
+      function colorSim(v) {
+        if (v >= SIM_UMBRAL_ROJO) return "rojo";
+        if (v >= SIM_UMBRAL_AMARILLO) return "amarillo";
+        return "verde";
+      }
+
+      // Evento con ícono "S" para que nunca se confunda con una alerta real ("!")
+      function addEventSim(titulo, detalle) {
+        addEvent("[SIMULADO] " + titulo, detalle, false);
+        const icono = $("event-list").firstElementChild.querySelector(".event-icon");
+        icono.className = "event-icon sim";
+        icono.textContent = "S";
+      }
+
+      function renderSimSudor() {
+        const v = SIM_SUDOR.valor;
+        const color = colorSim(v);
+        const nombres = { verde: "VERDE", amarillo: "AMARILLO", rojo: "ROJO" };
+        $("sim-sudor-valor").textContent = v;
+        $("sim-luz-roja").classList.toggle("on", color === "rojo");
+        $("sim-luz-amarilla").classList.toggle("on", color === "amarillo");
+        $("sim-luz-verde").classList.toggle("on", color === "verde");
+        $("sim-demo-estado").textContent = nombres[color];
+        $("sim-subir").disabled = v >= 100;
+        if (simColorAnterior !== null && color !== simColorAnterior) {
+          addEventSim("Demo sudoración: " + nombres[color], v + " % ficticio. No es una medición.");
+        }
+        simColorAnterior = color;
+      }
+
+      $("sim-subir").addEventListener("click", () => {
+        SIM_SUDOR.valor = limitarSim(SIM_SUDOR.valor + SIM_SUDOR_PASO);
+        renderSimSudor();
+      });
+      $("sim-restablecer").addEventListener("click", () => {
+        SIM_SUDOR.valor = limitarSim(SIM_SUDOR_INICIAL);
+        renderSimSudor();
+      });
+      renderSimSudor();
+
+      setInterval(render, 1000);       // Revisa cada segundo si el dato quedó viejo
+      render();
+      conectar();
+    })();
+  </script>
+</body>
+</html>
