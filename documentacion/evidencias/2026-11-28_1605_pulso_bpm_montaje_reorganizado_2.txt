@@ -1,0 +1,32 @@
+Prueba: Pulse Sensor tras MONTAJE REORGANIZADO (ESP32 reubicado entre dos protoboards) - REPETICION 2
+Programa: esp32-micropython/pruebas/prueba_bpm.py sin modificar (GPIO34, UMBRAL=400, RANGO_MINIMO=1500), mpremote run
+Conexiones: S->GPIO34, VCC->3V3, GND->GND; DS18B20 sigue en GPIO27
+Conteo manual: t=5 a t=35 s con ventana auxiliar de cuenta regresiva + pitidos; fin t=60 s
+Inicio: 2026-11-28 16:05:44
+
+16:05:45  t=  0.0s  Prueba de BPM iniciada. Coloca el dedo en el sensor. Ctrl+C para detener.
+16:05:50  t=  5.0s  BPM: 84  (intervalos usados: 6 )
+16:05:55  t= 10.0s  BPM: 67  (intervalos usados: 6 )
+16:06:00  t= 15.0s  BPM: 70  (intervalos usados: 6 )
+16:06:05  t= 20.0s  BPM: 68  (intervalos usados: 6 )
+16:06:10  t= 25.0s  BPM: 75  (intervalos usados: 6 )
+16:06:15  t= 30.0s  BPM: 73  (intervalos usados: 6 )
+16:06:20  t= 35.0s  BPM: 73  (intervalos usados: 6 )
+16:06:25  t= 40.0s  BPM: 77  (intervalos usados: 6 )
+16:06:30  t= 45.0s  BPM: 79  (intervalos usados: 6 )
+16:06:35  t= 50.0s  BPM: 75  (intervalos usados: 6 )
+16:06:40  t= 55.0s  BPM: 77  (intervalos usados: 6 )
+16:06:45  t= 60.0s  BPM: 79  (intervalos usados: 6 )
+Fin: 2026-11-28 16:06:46
+
+--- Resumen ---
+Nota de conexion: la conexion de calentamiento (mpremote exec print('ok')) fallo con el error conocido "could not enter raw repl"; la placa se reinicio y ejecuto solo el main.py de la Etapa 1. La prueba en si se ejecuto con normalidad.
+Conteo manual (el participante, t=5 a 35 s): 36 latidos x 2 = 72 BPM
+Informes: 12 | validos 12 | NO validos 0
+Todos los BPM: 84, 67, 70, 68, 75, 73, 73, 77, 79, 75, 77, 79 -> min 67, max 84, promedio 74,75
+Ventana del conteo (informes t=10-35): 67, 70, 68, 75, 73, 73 -> promedio 71,0
+Diferencia con el conteo: -1,0 BPM (-1,4 %) -> dentro del criterio de +-5 BPM
+Variacion de senal: no se imprimio (prueba_bpm.py solo la muestra en lecturas NO validas); ninguna ventana quedo bajo RANGO_MINIMO=1500
+Perdidas de lectura: 0
+Observacion: 84 a t=5 s (dedo recien colocado, 6 intervalos en 5 s); tendencia ascendente leve despues del conteo (73 -> 77-79).
+Comparacion con la repeticion 1 (16:03): 10/12 validos, +2,0 BPM (+3,0 %).

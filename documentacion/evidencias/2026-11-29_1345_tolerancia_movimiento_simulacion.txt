@@ -1,0 +1,94 @@
+EVIDENCIA TÉCNICA - Tolerancia a movimientos leves en la prueba inicial (app_monitoreo.py)
+Fecha: 2026-11-29 13:45. Autorizado por el equipo. Pruebas SIMULADAS en el PC (sin ESP32, sin COM3, carpetas temporales).
+Causa diagnosticada: intentos reales 13:27 y 13:28 detenidos por UN panel inválido en sincronización/preparación (variación 1404 y 1460 < 1500).
+Archivos modificados: dashboard/app_monitoreo.py, dashboard/app_monitoreo.html (respaldo: dashboard/respaldo/2026-11-29_pre_tolerancia_movimiento/)
+Sin cambios: main.py, prueba_dashboard_vivo.py (UMBRAL=400, RANGO_MINIMO=1500, P7), puente_serial_vivo.py, perfiles e historiales.
+
+=== SEIS PRUEBAS PEDIDAS (código final) ===
+OK    [12] la medición comienza  | abortada: None
+OK    [12] no se canceló
+OK    [12] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.05
+OK    [12] ningún BPM inventado (inválidos = null)
+OK    [12] 12/12 válidos  | {'validos': 12, 'invalidos_senal': 0, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9}
+OK    [12] sincronización y secuencia correctas  | []
+OK    [12] 60 datos recibidos  | 60
+OK    [12] apto  | []
+   [12] conteo={'validos': 12, 'invalidos_senal': 0, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9} lineas=60 apto=True motivos=[]
+   [12] eventos=[]
+[12] FALLOS: ninguno
+
+OK    [11] la medición comienza  | abortada: None
+OK    [11] no se canceló
+OK    [11] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.05
+OK    [11] ningún BPM inventado (inválidos = null)
+OK    [11] 11/12 válidos  | {'validos': 11, 'invalidos_senal': 1, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9}
+OK    [11] sincronización y secuencia correctas  | []
+OK    [11] 60 datos recibidos  | 60
+OK    [11] apto  | []
+OK    [11] inválidos registrados como señal fisiológica débil  | ['Señal fisiológica débil: panel 8 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 9: 84 BPM)']
+OK    [11] panel inválido en la preparación: aviso ESTABILIZA EL DEDO, sin cancelar  | ['Preparación: panel 4 inválido (SEÑAL DÉBIL, variación 1404). ESTABILIZA EL DEDO. No se cuenta y la medición comienza igual.']
+   [11] conteo={'validos': 11, 'invalidos_senal': 1, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9} lineas=60 apto=True motivos=[]
+   [11] eventos=[[20.0, 'Señal fisiológica débil: panel 8 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa'], [25.0, 'Señal de pulso recuperada (panel 9: 84 BPM)']]
+[11] FALLOS: ninguno
+
+OK    [10] la medición comienza  | abortada: None
+OK    [10] no se canceló
+OK    [10] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.05
+OK    [10] ningún BPM inventado (inválidos = null)
+OK    [10] 10/12 válidos  | {'validos': 10, 'invalidos_senal': 2, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9}
+OK    [10] sincronización y secuencia correctas  | []
+OK    [10] 60 datos recibidos  | 60
+OK    [10] apto  | []
+OK    [10] inválidos registrados como señal fisiológica débil  | ['Señal fisiológica débil: panel 7 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 8: 83 BPM)', 'Señal fisiológica débil: panel 12 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 13: 82 BPM)']
+   [10] conteo={'validos': 10, 'invalidos_senal': 2, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9} lineas=60 apto=True motivos=[]
+   [10] eventos=[[15.0, 'Señal fisiológica débil: panel 7 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa'], [20.0, 'Señal de pulso recuperada (panel 8: 83 BPM)'], [40.0, 'Señal fisiológica débil: panel 12 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa'], [45.0, 'Señal de pulso recuperada (panel 13: 82 BPM)']]
+[10] FALLOS: ninguno
+
+OK    [8] la medición comienza  | abortada: None
+OK    [8] no se canceló
+OK    [8] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.05
+OK    [8] ningún BPM inventado (inválidos = null)
+OK    [8] 8/12 válidos  | {'validos': 8, 'invalidos_senal': 4, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9}
+OK    [8] sincronización y secuencia correctas  | []
+OK    [8] 60 datos recibidos  | 60
+OK    [8] NO apto por BPM 8/12 (se necesitan 9)  | ['BPM válidos 8/12 (se necesitan 9; 4 inválidos por señal, 0 perdidos por corte de comunicación)']
+OK    [8] inválidos registrados como señal fisiológica débil  | ['Señal fisiológica débil: panel 6 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 8: 75 BPM)', 'Señal fisiológica débil: panel 10 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 11: 76 BPM)', 'Señal fisiológica débil: panel 14 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa', 'Señal de pulso recuperada (panel 15: 75 BPM)']
+   [8] conteo={'validos': 8, 'invalidos_senal': 4, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9} lineas=60 apto=False motivos=['BPM válidos 8/12 (se necesitan 9; 4 inválidos por señal, 0 perdidos por corte de comunicación)']
+   [8] eventos=[[10.0, 'Señal fisiológica débil: panel 6 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa'], [20.0, 'Señal de pulso recuperada (panel 8: 75 BPM)'], [30.0, 'Señal fisiológica débil: panel 10 inválido (INESTABLE, variación 60000). Dato ausente; la prueba continúa'], [35.0, 'Señal de pulso recuperada (panel 11: 76 BPM)'], [50.0, 'Señal fisiológica débil: panel 14 inválido (SEÑAL DÉBIL, variación 1404). Dato ausente; la prueba continúa'], [55.0, 'Señal de pulso recuperada (panel 15: 75 BPM)']]
+[8] FALLOS: ninguno
+
+OK    [corte] la medición comienza  | abortada: None
+OK    [corte] no se canceló
+OK    [corte] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.04
+OK    [corte] ningún BPM inventado (inválidos = null)
+OK    [corte] corte identificado como COMUNICACIÓN (no secuencia ni tiempo)  | ([[20.0, 31.0, 10]], [9, 10], [])
+OK    [corte] evento de pérdida y recuperación de comunicación serial  | ['Pérdida de comunicación serial con el ESP32 (sin datos > 3 s). La prueba continúa; los datos perdidos no se inventan', 'Comunicación serial recuperada']
+OK    [corte] 10 válidos + 2 perdidos por corte, sin inventar  | {'validos': 10, 'invalidos_senal': 0, 'perdidos_corte': 2, 'esperados': 12, 'necesarios': 9}
+OK    [corte] NO apto por recepción (50/60 < 90 %), no por sincronización  | ['temperatura válida en 50 de 60 s', 'llegaron 50 de 60 datos (corte de comunicación serial: 10 línea(s) perdidas)']
+   [corte] conteo={'validos': 10, 'invalidos_senal': 0, 'perdidos_corte': 2, 'esperados': 12, 'necesarios': 9} lineas=50 apto=False motivos=['temperatura válida en 50 de 60 s', 'llegaron 50 de 60 datos (corte de comunicación serial: 10 línea(s) perdidas)']
+   [corte] eventos=[[24.0, 'Pérdida de comunicación serial con el ESP32 (sin datos > 3 s). La prueba continúa; los datos perdidos no se inventan'], [31.0, 'Comunicación serial recuperada']]
+[corte] FALLOS: ninguno
+
+OK    [secuencia] la medición comienza  | abortada: None
+OK    [secuencia] no se canceló
+OK    [secuencia] medición hasta el último panel (≈60 s, cronómetro sin reinicio)  | 60.04
+OK    [secuencia] ningún BPM inventado (inválidos = null)
+OK    [secuencia] identificado como ERROR DE SECUENCIA  | ['panel 9 repetido o fuera de orden (t=30.0 s)', 'salto del panel 9 al 11 sin corte de comunicación (t=35.0 s)', 'no llegaron a tiempo los paneles 10 (sin corte de comunicación)']
+OK    [secuencia] resultados marcados NO VÁLIDOS  | ['Error de secuencia de paneles: panel 9 repetido o fuera de orden (t=30.0 s); salto del panel 9 al 11 sin corte de comunicación (t=35.0 s); no llegaron a tiempo los paneles 10 (sin corte de comunicación). Estos resultados NO son válidos; repite la prueba']
+OK    [secuencia] evento de secuencia durante la prueba  | ['Error de secuencia de paneles: panel 9 repetido o fuera de orden', 'Error de secuencia de paneles: salto del panel 9 al 11 sin corte de comunicación']
+OK    [secuencia] el panel repetido no se cuenta como correcto  | [5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16]
+   [secuencia] conteo={'validos': 11, 'invalidos_senal': 0, 'perdidos_corte': 0, 'esperados': 12, 'necesarios': 9} lineas=60 apto=False motivos=['Error de secuencia de paneles: panel 9 repetido o fuera de orden (t=30.0 s); salto del panel 9 al 11 sin corte de comunicación (t=35.0 s); no llegaron a tiempo los paneles 10 (sin corte de comunicación). Estos resultados NO son válidos; repite la prueba']
+   [secuencia] eventos=[[30.0, 'Error de secuencia de paneles: panel 9 repetido o fuera de orden'], [35.0, 'Error de secuencia de paneles: salto del panel 9 al 11 sin corte de comunicación']]
+[secuencia] FALLOS: ninguno
+
+=== CANCELACIONES ANTES DE MEDIR (solo errores reales) ===
+corte de 5 líneas en la preparación -> 'Pérdida de comunicación serial antes de medir: se perdieron 5 línea(s) del ESP32'
+panel con número inesperado en la preparación -> 'Error de secuencia de paneles durante la preparación: llegó el panel 5, se esperaba el 4'
+
+=== REINICIO CONTROLADO ===
+13:41:50.251  [APP] Cierre seguro solicitado por /api/apagar
+13:41:50.258  t=1071.2s  Dashboard en vivo detenido por el usuario
+13:41:50.266  t=1071.2s  FIN:{"lat": 287, "lineas": 1071, "paneles": 214, "leds": "000", "terr": 0, "tok": 536}
+13:41:50.267  t=1071.2s  LED apagados. GPIO 18/19/21 = 000
+13:41:50.267  [PC] El programa del ESP32 terminó
+Nueva app: registro documentacion/evidencias/2026-11-29_1342_app_monitoreo.txt (ESP32 no conectado)

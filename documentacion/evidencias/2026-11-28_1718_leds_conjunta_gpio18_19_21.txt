@@ -1,0 +1,26 @@
+Prueba: primera prueba CONJUNTA de los tres LED, montaje reorganizado
+Programa: esp32-micropython/pruebas/prueba_leds_gpio18_19_21.py (existente, sin modificar; sha256 ce95253ad0bbaa123e1503120c7dbc408a6c0828ee08d28275553854c3709aac), mpremote run, una sola ejecucion
+Montaje: verde GPIO18, amarillo GPIO19, rojo GPIO21, cada uno con resistencia FISICA de 330 ohm (el comentario del programa dice 220 ohm: es antiguo, no corresponde al montaje); catodos a GND
+Revision previa: solo usa GPIO18/19/21 (GPIO27/34/33 no usados); finally apaga los tres
+Secuencia: verde 2 s, amarillo 2 s, rojo 2 s (1 s apagado entre cada uno), luego los tres juntos 2 s, luego todo apagado
+Aviso: 3 pitidos del PC antes de iniciar
+Inicio: 2026-11-28 17:18:15
+
+17:18:15  Prueba de LED iniciada (GPIO 18, 19 y 21)
+17:18:16  Encendido: VERDE
+17:18:18  Apagado: VERDE
+17:18:19  Encendido: AMARILLO
+17:18:21  Apagado: AMARILLO
+17:18:22  Encendido: ROJO
+17:18:24  Apagado: ROJO
+17:18:25  Encendidos: LOS TRES
+17:18:27  Apagados: LOS TRES
+17:18:27  Prueba de LED terminada. Todos los LED apagados.
+codigo de salida mpremote: 0
+Fin: 2026-11-28 17:18:27
+
+Confirmacion visual del participante: "si todo ok" -> secuencia verde, amarillo, rojo correcta; los tres encendidos a la vez; todos apagados al final.
+
+--- Resultado ---
+Programa: 1 ejecucion sin errores. Prueba conjunta de LED (GPIO18/19/21, 330 ohm): COMPROBADA.
+Integracion con sensores: NO iniciada (pendiente de autorizacion del equipo).

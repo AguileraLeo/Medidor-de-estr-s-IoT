@@ -1,0 +1,169 @@
+Prueba: Pulse Sensor (GPIO34) + DS18B20 (GPIO27) SIMULTANEOS, 60 s, LED 18/19/21 APAGADOS toda la prueba (autorizada por el equipo)
+Programa: esp32-micropython/pruebas/prueba_sensores_simultaneos_sin_leds.py (sha256 2adb1d08e46c20d424644da5753e56bbeca144bf23b2db26630750b01241c344)
+  Copia de prueba_integracion_sensores_leds.py sin semaforo; umbrales sin cambios: UMBRAL=400, RANGO_MINIMO=1500, MIN_INTERVALOS=4, TOLERANCIA=0.25, MAX_IRREGULARES=1, MIN_NUEVOS=3
+Interfaz: herramientas_pc/ventana_prueba.py --conteo --temperatura (prep 5 s fuera de la medicion, 00/60, conteo manual t=0-30 s, pitidos)
+Ejecucion por raw REPL, parada con Ctrl+C SIN reiniciar el ESP32. No se usa HW-103, GPIO33 ni TENS.
+Inicio tras el 'listo' del participante: 2026-11-28 19:37:09
+
+19:37:19  t=  0.0s  Prueba de sensores simultaneos (pulso + temperatura) iniciada. LED apagados. Ctrl+C para detener.
+19:37:19  t=  0.0s  DS18B20 encontrado. Direccion ROM: 2897756f0000009f
+19:37:24  t=  5.0s  =================================
+19:37:24  t=  5.0s         MEDIDOR DE ESTRÉS IoT
+19:37:24  t=  5.0s  =================================
+19:37:24  t=  5.0s  Frecuencia cardíaca: 74 BPM
+19:37:24  t=  5.0s  Temperatura:         30.6 °C
+19:37:24  t=  5.0s  Calidad de señal:    VÁLIDA (variación 1924 )
+19:37:24  t=  5.0s  Estado de sensores:  OK
+19:37:24  t=  5.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:24  t=  5.0s  DS18B20 lecturas:    correctas 3 | errores 0
+19:37:24  t=  5.0s  Muestras de pulso: 247 en 5 s | pausa máxima: 25 ms
+19:37:24  t=  5.0s  Control: intervalos (ms): [826, 847, 768, 766, 806] nuevos: 5
+19:37:24  t=  5.0s  =================================
+19:37:29  t= 10.0s  =================================
+19:37:29  t= 10.0s         MEDIDOR DE ESTRÉS IoT
+19:37:29  t= 10.0s  =================================
+19:37:29  t= 10.0s  Frecuencia cardíaca: 75 BPM
+19:37:29  t= 10.0s  Temperatura:         30.8 °C
+19:37:29  t= 10.0s  Calidad de señal:    VÁLIDA (variación 2108 )
+19:37:29  t= 10.0s  Estado de sensores:  OK
+19:37:29  t= 10.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:29  t= 10.0s  DS18B20 lecturas:    correctas 5 | errores 0
+19:37:29  t= 10.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 55 ms
+19:37:29  t= 10.0s  Control: intervalos (ms): [806, 745, 676, 725, 791, 806] nuevos: 7
+19:37:29  t= 10.0s  =================================
+19:37:34  t= 15.0s  =================================
+19:37:34  t= 15.0s         MEDIDOR DE ESTRÉS IoT
+19:37:34  t= 15.0s  =================================
+19:37:34  t= 15.0s  Frecuencia cardíaca: 76 BPM
+19:37:34  t= 15.0s  Temperatura:         31.1 °C
+19:37:34  t= 15.0s  Calidad de señal:    VÁLIDA (variación 2176 )
+19:37:34  t= 15.0s  Estado de sensores:  OK
+19:37:34  t= 15.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:34  t= 15.0s  DS18B20 lecturas:    correctas 8 | errores 0
+19:37:34  t= 15.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 48 ms
+19:37:34  t= 15.0s  Control: intervalos (ms): [753, 787, 786, 787, 726, 725] nuevos: 6
+19:37:34  t= 15.0s  =================================
+19:37:39  t= 20.0s  =================================
+19:37:39  t= 20.0s         MEDIDOR DE ESTRÉS IoT
+19:37:39  t= 20.0s  =================================
+19:37:39  t= 20.0s  Frecuencia cardíaca: 79 BPM
+19:37:39  t= 20.0s  Temperatura:         31.3 °C
+19:37:39  t= 20.0s  Calidad de señal:    VÁLIDA (variación 2260 )
+19:37:39  t= 20.0s  Estado de sensores:  OK
+19:37:39  t= 20.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:39  t= 20.0s  DS18B20 lecturas:    correctas 10 | errores 0
+19:37:39  t= 20.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 57 ms
+19:37:39  t= 20.0s  Control: intervalos (ms): [766, 746, 756, 766, 750, 725] nuevos: 7
+19:37:39  t= 20.0s  =================================
+19:37:44  t= 25.0s  =================================
+19:37:44  t= 25.0s         MEDIDOR DE ESTRÉS IoT
+19:37:44  t= 25.0s  =================================
+19:37:44  t= 25.0s  Frecuencia cardíaca: 79 BPM
+19:37:44  t= 25.0s  Temperatura:         31.6 °C
+19:37:44  t= 25.0s  Calidad de señal:    VÁLIDA (variación 2424 )
+19:37:44  t= 25.0s  Estado de sensores:  OK
+19:37:44  t= 25.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:44  t= 25.0s  DS18B20 lecturas:    correctas 13 | errores 0
+19:37:44  t= 25.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 49 ms
+19:37:44  t= 25.0s  Control: intervalos (ms): [745, 785, 746, 709, 765, 752] nuevos: 7
+19:37:44  t= 25.0s  =================================
+19:37:49  t= 30.0s  =================================
+19:37:49  t= 30.0s         MEDIDOR DE ESTRÉS IoT
+19:37:49  t= 30.0s  =================================
+19:37:49  t= 30.0s  Frecuencia cardíaca: 80 BPM
+19:37:49  t= 30.0s  Temperatura:         31.7 °C
+19:37:49  t= 30.0s  Calidad de señal:    VÁLIDA (variación 2436 )
+19:37:49  t= 30.0s  Estado de sensores:  OK
+19:37:49  t= 30.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:49  t= 30.0s  DS18B20 lecturas:    correctas 15 | errores 0
+19:37:49  t= 30.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 54 ms
+19:37:49  t= 30.0s  Control: intervalos (ms): [726, 756, 746, 705, 731, 766] nuevos: 7
+19:37:49  t= 30.0s  =================================
+19:37:54  t= 35.0s  =================================
+19:37:54  t= 35.0s         MEDIDOR DE ESTRÉS IoT
+19:37:54  t= 35.0s  =================================
+19:37:54  t= 35.0s  Frecuencia cardíaca: 80 BPM
+19:37:54  t= 35.0s  Temperatura:         31.9 °C
+19:37:54  t= 35.0s  Calidad de señal:    VÁLIDA (variación 2444 )
+19:37:54  t= 35.0s  Estado de sensores:  OK
+19:37:54  t= 35.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:54  t= 35.0s  DS18B20 lecturas:    correctas 18 | errores 0
+19:37:54  t= 35.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 47 ms
+19:37:54  t= 35.0s  Control: intervalos (ms): [732, 705, 746, 788, 705, 747] nuevos: 6
+19:37:54  t= 35.0s  =================================
+19:37:59  t= 40.0s  =================================
+19:37:59  t= 40.0s         MEDIDOR DE ESTRÉS IoT
+19:37:59  t= 40.0s  =================================
+19:37:59  t= 40.0s  Frecuencia cardíaca: 78 BPM
+19:37:59  t= 40.0s  Temperatura:         32.1 °C
+19:37:59  t= 40.0s  Calidad de señal:    VÁLIDA (variación 2508 )
+19:37:59  t= 40.0s  Estado de sensores:  OK
+19:37:59  t= 40.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:37:59  t= 40.0s  DS18B20 lecturas:    correctas 20 | errores 0
+19:37:59  t= 40.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 57 ms
+19:37:59  t= 40.0s  Control: intervalos (ms): [826, 778, 765, 766, 689, 665] nuevos: 7
+19:37:59  t= 40.0s  =================================
+19:38:04  t= 45.0s  =================================
+19:38:04  t= 45.0s         MEDIDOR DE ESTRÉS IoT
+19:38:04  t= 45.0s  =================================
+19:38:04  t= 45.0s  Frecuencia cardíaca: 80 BPM
+19:38:04  t= 45.0s  Temperatura:         32.2 °C
+19:38:04  t= 45.0s  Calidad de señal:    VÁLIDA (variación 2520 )
+19:38:04  t= 45.0s  Estado de sensores:  OK
+19:38:04  t= 45.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:38:04  t= 45.0s  DS18B20 lecturas:    correctas 23 | errores 0
+19:38:04  t= 45.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 48 ms
+19:38:04  t= 45.0s  Control: intervalos (ms): [706, 685, 746, 808, 765, 730] nuevos: 7
+19:38:04  t= 45.0s  =================================
+19:38:09  t= 50.0s  =================================
+19:38:09  t= 50.0s         MEDIDOR DE ESTRÉS IoT
+19:38:09  t= 50.0s  =================================
+19:38:09  t= 50.0s  Frecuencia cardíaca: 70 BPM
+19:38:09  t= 50.0s  Temperatura:         32.4 °C
+19:38:09  t= 50.0s  Calidad de señal:    VÁLIDA (variación 2700 )
+19:38:09  t= 50.0s  Estado de sensores:  OK
+19:38:09  t= 50.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:38:09  t= 50.0s  DS18B20 lecturas:    correctas 25 | errores 0
+19:38:09  t= 50.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 56 ms
+19:38:09  t= 50.0s  Control: intervalos (ms): [760, 846, 799, 806, 890, 866] nuevos: 6
+19:38:09  t= 50.0s  =================================
+19:38:14  t= 55.0s  =================================
+19:38:14  t= 55.0s         MEDIDOR DE ESTRÉS IoT
+19:38:14  t= 55.0s  =================================
+19:38:14  t= 55.0s  Frecuencia cardíaca: 69 BPM
+19:38:14  t= 55.0s  Temperatura:         32.5 °C
+19:38:14  t= 55.0s  Calidad de señal:    VÁLIDA (variación 2596 )
+19:38:14  t= 55.0s  Estado de sensores:  OK
+19:38:14  t= 55.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:38:14  t= 55.0s  DS18B20 lecturas:    correctas 28 | errores 0
+19:38:14  t= 55.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 49 ms
+19:38:14  t= 55.0s  Control: intervalos (ms): [834, 846, 867, 829, 866, 893] nuevos: 6
+19:38:14  t= 55.0s  =================================
+19:38:19  t= 60.0s  =================================
+19:38:19  t= 60.0s         MEDIDOR DE ESTRÉS IoT
+19:38:19  t= 60.0s  =================================
+19:38:19  t= 60.0s  Frecuencia cardíaca: 74 BPM
+19:38:19  t= 60.0s  Temperatura:         32.6 °C
+19:38:19  t= 60.0s  Calidad de señal:    VÁLIDA (variación 2572 )
+19:38:19  t= 60.0s  Estado de sensores:  OK
+19:38:19  t= 60.0s  LED GPIO 18/19/21:   0 0 0 (deben ser 0 0 0: LED apagados)
+19:38:19  t= 60.0s  DS18B20 lecturas:    correctas 30 | errores 0
+19:38:19  t= 60.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 55 ms
+19:38:19  t= 60.0s  Control: intervalos (ms): [820, 806, 818, 784, 731, 765] nuevos: 6
+19:38:19  t= 60.0s  =================================
+19:38:20  t= 61.8s  Prueba de sensores simultaneos detenida por el usuario
+19:38:20  t= 61.8s  DS18B20 total: correctas 31 | errores 0
+19:38:20  t= 61.8s  LED apagados. GPIO 18/19/21 = 0 0 0
+
+--- Resumen automático (ventana_prueba.py) ---
+Ejecución: VÁLIDA (ejecución completa)
+Paneles: 12 | BPM válidos: 12 (74, 75, 76, 79, 79, 80, 80, 78, 80, 70, 69, 74)
+Promedio BPM: 76.2
+Cierre del programa en el ESP32 (finally/except): SÍ, registrado
+Paneles de pulso NO válidos: 0
+Temperatura: 12 paneles con lectura, 30.6–32.6 °C, prom 31.73 °C | paneles sin temperatura: 0
+DS18B20 total: correctas 31 | errores 0
+Variación de señal: 1924–2700 | Pausa máx. de muestreo: 57 ms
+LED 18/19/21 en 0 en todos los registros: SÍ
+Conteo manual (ingresado en la ventana): BPM manual = 40 × 2 = 80 | Programa (t≤30 s): 77.2 | Diferencia: -2.8 BPM (-3.5 %)
+Ventana cerrada: 2026-11-28 19:38:39

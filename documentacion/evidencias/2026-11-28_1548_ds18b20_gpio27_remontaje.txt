@@ -1,0 +1,31 @@
+Inicio: 2026-11-28 15:48:46
+Sensores DS18B20 encontrados: 1
+Direccion ROM: 2897756f0000009f
+Lectura cada 2 segundos. Ctrl+C para detener.
+Temperatura: 24.8 °C
+Temperatura: 24.8 °C
+Temperatura: 24.9 °C
+Temperatura: 24.8 °C
+Temperatura: 24.8 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Temperatura: 24.9 °C
+Fin: 2026-11-28 15:49:23
+
+--- Resumen (calculado sobre las lineas de arriba) ---
+Programa: esp32-micropython/pruebas/prueba_temperatura_gpio27.py (sin modificar), ejecutado con mpremote run (no se copio nada a la placa)
+Montaje: DS18B20 DATA->GPIO27, VCC->3V3, GND->GND, pull-up 2,2 kOhm DATA-3V3, tras reubicar ESP32 entre dos protoboards
+Puerto: COM3 (Silicon Labs CP210x)
+Bus OneWire: 1 dispositivo, ROM 2897756f0000009f (misma ROM que el 17-11)
+Lecturas: 18 (cada 2 s, ~36 s), 0 errores de lectura
+Minima 24.8 C | Maxima 24.9 C | Promedio 24.88 C (4 lecturas de 24.8 y 14 de 24.9)

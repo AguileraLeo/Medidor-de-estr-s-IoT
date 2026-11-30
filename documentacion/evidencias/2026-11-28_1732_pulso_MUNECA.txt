@@ -1,0 +1,153 @@
+Prueba: PULSE SENSOR EN MUNECA (pulsera casera) - montaje reorganizado
+Programa: esp32-micropython/pruebas/prueba_pulso_muneca.py (algoritmo de prueba_integracion_dashboard.py sin cambios: UMBRAL=400, RANGO_MINIMO=1500, MIN_INTERVALOS=4, TOLERANCIA=0.25, MAX_IRREGULARES=1, MIN_NUEVOS=3 / P7). LED GPIO18/19/21 siempre apagados. Sin linea DATOS (sin dashboard).
+Autorizacion de inicio: El participante escribio 'listo, inicia la prueba' (no la frase exacta pedida por el equipo, pero confirma que estaba listo)
+Conteo manual: ventana de cuenta regresiva + pitidos, t=5 a 35 s, pulso contado en otra zona (no en la muneca del sensor); fin t=60 s
+Inicio: 2026-11-28 17:32:17
+
+17:32:19  t=  0.0s  Prueba de pulso en MUNECA iniciada. LED apagados. Ctrl+C para detener.
+17:32:19  t=  0.0s  Umbrales del semaforo SOLO demostrativos: no es una evaluacion medica.
+17:32:19  t=  0.0s  DS18B20 encontrado. Direccion ROM: 2897756f0000009f
+17:32:24  t=  5.0s  =================================
+17:32:24  t=  5.0s         MEDIDOR DE ESTRÉS IoT
+17:32:24  t=  5.0s  =================================
+17:32:24  t=  5.0s  Frecuencia cardíaca: Sin latidos recientes
+17:32:24  t=  5.0s  Temperatura:         24.8 °C
+17:32:24  t=  5.0s  Calidad de señal:    SIN DATOS (variación 1856 )
+17:32:24  t=  5.0s  Estado de sensores:  AVISO
+17:32:24  t=  5.0s    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+17:32:24  t=  5.0s  Semáforo (solo informativo): SIN DATOS | LED: todos apagados (prueba muñeca)
+17:32:24  t=  5.0s  Muestras de pulso: 247 en 5 s | pausa máxima: 27 ms
+17:32:24  t=  5.0s  Control: intervalos (ms): [] nuevos: 0
+17:32:24  t=  5.0s  =================================
+17:32:29  t= 10.0s  =================================
+17:32:29  t= 10.0s         MEDIDOR DE ESTRÉS IoT
+17:32:29  t= 10.0s  =================================
+17:32:29  t= 10.0s  Frecuencia cardíaca: Sin lectura válida (variación 1136)
+17:32:29  t= 10.0s  Temperatura:         24.8 °C
+17:32:29  t= 10.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1136 )
+17:32:29  t= 10.0s  Estado de sensores:  AVISO
+17:32:29  t= 10.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:29  t= 10.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:29  t= 10.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 59 ms
+17:32:29  t= 10.0s  =================================
+17:32:34  t= 15.0s  =================================
+17:32:34  t= 15.0s         MEDIDOR DE ESTRÉS IoT
+17:32:34  t= 15.0s  =================================
+17:32:34  t= 15.0s  Frecuencia cardíaca: Sin lectura válida (variación 1160)
+17:32:34  t= 15.0s  Temperatura:         24.8 °C
+17:32:34  t= 15.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1160 )
+17:32:34  t= 15.0s  Estado de sensores:  AVISO
+17:32:34  t= 15.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:34  t= 15.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:34  t= 15.0s  Muestras de pulso: 245 en 5 s | pausa máxima: 51 ms
+17:32:34  t= 15.0s  =================================
+17:32:39  t= 20.0s  =================================
+17:32:39  t= 20.0s         MEDIDOR DE ESTRÉS IoT
+17:32:39  t= 20.0s  =================================
+17:32:39  t= 20.0s  Frecuencia cardíaca: Sin lectura válida (variación 1140)
+17:32:39  t= 20.0s  Temperatura:         24.8 °C
+17:32:39  t= 20.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1140 )
+17:32:39  t= 20.0s  Estado de sensores:  AVISO
+17:32:39  t= 20.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:39  t= 20.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:39  t= 20.0s  Muestras de pulso: 247 en 5 s | pausa máxima: 48 ms
+17:32:39  t= 20.0s  =================================
+17:32:44  t= 25.0s  =================================
+17:32:44  t= 25.0s         MEDIDOR DE ESTRÉS IoT
+17:32:44  t= 25.0s  =================================
+17:32:44  t= 25.0s  Frecuencia cardíaca: Sin lectura válida (variación 1376)
+17:32:44  t= 25.0s  Temperatura:         24.7 °C
+17:32:44  t= 25.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1376 )
+17:32:44  t= 25.0s  Estado de sensores:  AVISO
+17:32:44  t= 25.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:44  t= 25.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:44  t= 25.0s  Muestras de pulso: 245 en 5 s | pausa máxima: 49 ms
+17:32:44  t= 25.0s  =================================
+17:32:49  t= 30.0s  =================================
+17:32:49  t= 30.0s         MEDIDOR DE ESTRÉS IoT
+17:32:49  t= 30.0s  =================================
+17:32:49  t= 30.0s  Frecuencia cardíaca: Sin lectura válida (variación 1216)
+17:32:49  t= 30.0s  Temperatura:         24.8 °C
+17:32:49  t= 30.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1216 )
+17:32:49  t= 30.0s  Estado de sensores:  AVISO
+17:32:49  t= 30.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:49  t= 30.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:49  t= 30.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 59 ms
+17:32:49  t= 30.0s  =================================
+17:32:54  t= 35.0s  =================================
+17:32:54  t= 35.0s         MEDIDOR DE ESTRÉS IoT
+17:32:54  t= 35.0s  =================================
+17:32:54  t= 35.0s  Frecuencia cardíaca: Sin lectura válida (variación 908)
+17:32:54  t= 35.0s  Temperatura:         24.8 °C
+17:32:54  t= 35.0s  Calidad de señal:    SEÑAL DÉBIL (variación 908 )
+17:32:54  t= 35.0s  Estado de sensores:  AVISO
+17:32:54  t= 35.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:54  t= 35.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:54  t= 35.0s  Muestras de pulso: 245 en 5 s | pausa máxima: 52 ms
+17:32:54  t= 35.0s  =================================
+17:32:59  t= 40.0s  =================================
+17:32:59  t= 40.0s         MEDIDOR DE ESTRÉS IoT
+17:32:59  t= 40.0s  =================================
+17:32:59  t= 40.0s  Frecuencia cardíaca: Sin lectura válida (variación 1052)
+17:32:59  t= 40.0s  Temperatura:         24.8 °C
+17:32:59  t= 40.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1052 )
+17:32:59  t= 40.0s  Estado de sensores:  AVISO
+17:32:59  t= 40.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:32:59  t= 40.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:32:59  t= 40.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 59 ms
+17:32:59  t= 40.0s  =================================
+17:33:04  t= 45.0s  =================================
+17:33:04  t= 45.0s         MEDIDOR DE ESTRÉS IoT
+17:33:04  t= 45.0s  =================================
+17:33:04  t= 45.0s  Frecuencia cardíaca: Sin lectura válida (variación 856)
+17:33:04  t= 45.0s  Temperatura:         24.8 °C
+17:33:04  t= 45.0s  Calidad de señal:    SEÑAL DÉBIL (variación 856 )
+17:33:04  t= 45.0s  Estado de sensores:  AVISO
+17:33:04  t= 45.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:33:04  t= 45.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:33:04  t= 45.0s  Muestras de pulso: 245 en 5 s | pausa máxima: 52 ms
+17:33:04  t= 45.0s  =================================
+17:33:09  t= 50.0s  =================================
+17:33:09  t= 50.0s         MEDIDOR DE ESTRÉS IoT
+17:33:09  t= 50.0s  =================================
+17:33:09  t= 50.0s  Frecuencia cardíaca: Sin lectura válida (variación 1160)
+17:33:09  t= 50.0s  Temperatura:         24.8 °C
+17:33:09  t= 50.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1160 )
+17:33:09  t= 50.0s  Estado de sensores:  AVISO
+17:33:09  t= 50.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:33:09  t= 50.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:33:09  t= 50.0s  Muestras de pulso: 246 en 5 s | pausa máxima: 60 ms
+17:33:09  t= 50.0s  =================================
+17:33:14  t= 55.0s  =================================
+17:33:14  t= 55.0s         MEDIDOR DE ESTRÉS IoT
+17:33:14  t= 55.0s  =================================
+17:33:14  t= 55.0s  Frecuencia cardíaca: Sin lectura válida (variación 1216)
+17:33:14  t= 55.0s  Temperatura:         24.7 °C
+17:33:14  t= 55.0s  Calidad de señal:    SEÑAL DÉBIL (variación 1216 )
+17:33:14  t= 55.0s  Estado de sensores:  AVISO
+17:33:14  t= 55.0s    - Pulso: señal débil. Ajusta la posición del dedo
+17:33:14  t= 55.0s  Semáforo (solo informativo): SEÑAL DÉBIL | LED: todos apagados (prueba muñeca)
+17:33:14  t= 55.0s  Muestras de pulso: 245 en 5 s | pausa máxima: 52 ms
+17:33:14  t= 55.0s  =================================
+17:33:19  t= 60.0s  =================================
+17:33:19  t= 60.0s         MEDIDOR DE ESTRÉS IoT
+17:33:19  t= 60.0s  =================================
+17:33:19  t= 60.0s  Frecuencia cardíaca: Sin latidos recientes
+17:33:19  t= 60.0s  Temperatura:         24.8 °C
+17:33:19  t= 60.0s  Calidad de señal:    SIN DATOS (variación 160
+Fin: 2026-11-28 17:33:20
+Tras la prueba: GPIO18/19/21 = 0 0 0
+
+--- Resumen ---
+Conteo manual (el participante, t=5 a 35 s, fuera de la muneca del sensor): 36 latidos x 2 = 72 BPM
+Paneles con BPM valido: 0 / 12 -> sin BPM minimo/maximo/promedio
+Paneles: t=5 "Sin latidos recientes" (variacion 1856, >= 1500 pero 0 intervalos detectados);
+         t=10-55 "Sin lectura valida" / SENAL DEBIL (variacion 856-1376, < 1500);
+         t=60 "Sin latidos recientes" (linea de variacion cortada al cerrar la lectura en el PC: empieza por "160..", valor exacto desconocido, >= 1500)
+Variacion: min 856, max 1856 (t=5) | 10 de 12 ventanas bajo RANGO_MINIMO=1500
+Perdida de senal: toda la prueba (60 s); no hubo ningun latido detectado
+Pausa maxima del muestreo: 27-60 ms (245-247 muestras / 5 s)
+LED: siempre apagados; verificado GPIO18/19/21 = 0 0 0 al final (tras reinicio por fallo conocido de raw repl)
+Temperatura DS18B20: 24,7-24,8 C (solo informativa)
+Conclusion: con este montaje en la muneca el algoritmo NO obtiene BPM; la senal no es suficiente para integrar los LED.
+Comparacion dedo (hoy 16:03 y 16:05, prueba_bpm.py): 10/12 y 12/12 validos, -1,4 % a +3,0 % frente al conteo manual.

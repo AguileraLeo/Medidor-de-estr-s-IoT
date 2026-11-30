@@ -1,0 +1,64 @@
+Prueba: primera prueba fisica LED amarillo (GPIO19 -> 330 ohm -> anodo; catodo -> GND), montaje reorganizado
+Programa: esp32-micropython/pruebas/prueba_led_amarillo_gpio19.py (nuevo, estructura de prueba_led_verde_gpio18.py), mpremote run
+GPIO18 (verde) y GPIO21 (rojo) no activados; GPIO27/34/33 no usados
+Inicio: 2026-11-28 16:55:44
+
+16:55:45  Prueba LED amarillo iniciada (GPIO 19), 5 ciclos de 1 s encendido / 1 s apagado
+16:55:45  Ciclo 1 de 5 : ENCENDIDO
+16:55:46  Ciclo 1 de 5 : apagado
+16:55:47  Ciclo 2 de 5 : ENCENDIDO
+16:55:48  Ciclo 2 de 5 : apagado
+16:55:49  Ciclo 3 de 5 : ENCENDIDO
+16:55:50  Ciclo 3 de 5 : apagado
+16:55:51  Ciclo 4 de 5 : ENCENDIDO
+16:55:52  Ciclo 4 de 5 : apagado
+16:55:53  Ciclo 5 de 5 : ENCENDIDO
+16:55:54  Ciclo 5 de 5 : apagado
+16:55:55  Prueba terminada. GPIO 19 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 16:55:55
+
+Confirmacion visual del participante (ejecucion 1): no informada; el participante pidio repetir
+
+=== Ejecucion 2 (repeticion solicitada por el participante) ===
+Inicio: 2026-11-28 16:56:41
+16:56:41  Prueba LED amarillo iniciada (GPIO 19), 5 ciclos de 1 s encendido / 1 s apagado
+16:56:41  Ciclo 1 de 5 : ENCENDIDO
+16:56:42  Ciclo 1 de 5 : apagado
+16:56:43  Ciclo 2 de 5 : ENCENDIDO
+16:56:44  Ciclo 2 de 5 : apagado
+16:56:45  Ciclo 3 de 5 : ENCENDIDO
+16:56:46  Ciclo 3 de 5 : apagado
+16:56:47  Ciclo 4 de 5 : ENCENDIDO
+16:56:48  Ciclo 4 de 5 : apagado
+16:56:49  Ciclo 5 de 5 : ENCENDIDO
+16:56:50  Ciclo 5 de 5 : apagado
+16:56:51  Prueba terminada. GPIO 19 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 16:56:52
+
+Confirmacion visual del participante (ejecucion 2): "parece que parpadeo solo 4 veces"; brillo, apagado final y LED verde apagado: correctos. El programa registro 5 ciclos. Posible primer parpadeo no visto (sin aviso de inicio). Se repite con 3 pitidos del PC antes de iniciar.
+
+=== Ejecucion 3 (con 3 pitidos de aviso en el PC antes de iniciar; programa ESP32 sin cambios) ===
+Inicio: 2026-11-28 16:57:28
+16:57:29  Prueba LED amarillo iniciada (GPIO 19), 5 ciclos de 1 s encendido / 1 s apagado
+16:57:29  Ciclo 1 de 5 : ENCENDIDO
+16:57:30  Ciclo 1 de 5 : apagado
+16:57:31  Ciclo 2 de 5 : ENCENDIDO
+16:57:32  Ciclo 2 de 5 : apagado
+16:57:33  Ciclo 3 de 5 : ENCENDIDO
+16:57:34  Ciclo 3 de 5 : apagado
+16:57:35  Ciclo 4 de 5 : ENCENDIDO
+16:57:36  Ciclo 4 de 5 : apagado
+16:57:37  Ciclo 5 de 5 : ENCENDIDO
+16:57:38  Ciclo 5 de 5 : apagado
+16:57:39  Prueba terminada. GPIO 19 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 16:57:39
+
+Confirmacion visual del participante (ejecucion 3): 5 parpadeos, todo correcto.
+
+--- Resultado ---
+Programa: 3/3 ejecuciones sin errores, 5 ciclos registrados en cada una, GPIO19 final = 0.
+Visual: ejecucion 2 se vieron 4 parpadeos (probablemente el primero no se vio por falta de aviso); ejecucion 3 con aviso sonoro: 5 parpadeos confirmados, apagado al final, LED verde apagado durante la prueba.
+LED amarillo en GPIO19: COMPROBADO.

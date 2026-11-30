@@ -1,0 +1,43 @@
+Prueba: primera prueba fisica LED verde (GPIO18 -> 330 ohm -> anodo; catodo -> GND), montaje reorganizado
+Programa: esp32-micropython/pruebas/prueba_led_verde_gpio18.py (nuevo), mpremote run
+LED amarillo y rojo no instalados; GPIO27/34/33 no usados
+Inicio: 2026-11-28 16:24:13
+
+16:24:14  Prueba LED verde iniciada (GPIO 18), 5 ciclos de 1 s encendido / 1 s apagado
+16:24:14  Ciclo 1 de 5 : ENCENDIDO
+16:24:15  Ciclo 1 de 5 : apagado
+16:24:16  Ciclo 2 de 5 : ENCENDIDO
+16:24:17  Ciclo 2 de 5 : apagado
+16:24:18  Ciclo 3 de 5 : ENCENDIDO
+16:24:19  Ciclo 3 de 5 : apagado
+16:24:20  Ciclo 4 de 5 : ENCENDIDO
+16:24:21  Ciclo 4 de 5 : apagado
+16:24:22  Ciclo 5 de 5 : ENCENDIDO
+16:24:23  Ciclo 5 de 5 : apagado
+16:24:24  Prueba terminada. GPIO 18 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 16:24:24
+
+Confirmacion visual del participante (ejecucion 1): el LED se ilumino con brillo excelente; no conto los parpadeos -> se repite
+
+=== Ejecucion 2 (repeticion para contar parpadeos) ===
+Inicio: 2026-11-28 16:25:56
+16:25:57  Prueba LED verde iniciada (GPIO 18), 5 ciclos de 1 s encendido / 1 s apagado
+16:25:57  Ciclo 1 de 5 : ENCENDIDO
+16:25:58  Ciclo 1 de 5 : apagado
+16:25:59  Ciclo 2 de 5 : ENCENDIDO
+16:26:00  Ciclo 2 de 5 : apagado
+16:26:01  Ciclo 3 de 5 : ENCENDIDO
+16:26:02  Ciclo 3 de 5 : apagado
+16:26:03  Ciclo 4 de 5 : ENCENDIDO
+16:26:04  Ciclo 4 de 5 : apagado
+16:26:05  Ciclo 5 de 5 : ENCENDIDO
+16:26:06  Ciclo 5 de 5 : apagado
+16:26:07  Prueba terminada. GPIO 18 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 16:26:07
+
+--- Resultado ---
+Confirmacion visual del participante (ejecucion 2): el LED parpadeo 5 veces y quedo apagado al final. Brillo excelente (ejecucion 1).
+Programa: 2/2 ejecuciones sin errores, GPIO18 final = 0.
+LED verde en GPIO18: COMPROBADO.

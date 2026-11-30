@@ -1,0 +1,31 @@
+Prueba: Pulse Sensor tras MONTAJE REORGANIZADO (ESP32 reubicado entre dos protoboards)
+Programa: esp32-micropython/pruebas/prueba_bpm.py sin modificar (GPIO34, UMBRAL=400, RANGO_MINIMO=1500), mpremote run
+Conexiones: S->GPIO34, VCC->3V3, GND->GND; DS18B20 sigue en GPIO27
+Conteo manual: t=5 a t=35 s con ventana auxiliar de cuenta regresiva + pitidos; fin t=60 s
+Inicio: 2026-11-28 16:03:33
+
+16:03:35  t=  0.0s  Prueba de BPM iniciada. Coloca el dedo en el sensor. Ctrl+C para detener.
+16:03:40  t=  5.0s  Lectura NO valida: pocos latidos detectados. Revisa el dedo o el sensor.
+16:03:45  t= 10.0s  Sin dedo o señal debil (variacion: 1448 ). Lectura NO valida.
+16:03:50  t= 15.0s  BPM: 65  (intervalos usados: 6 )
+16:03:55  t= 20.0s  BPM: 67  (intervalos usados: 5 )
+16:04:00  t= 25.0s  BPM: 68  (intervalos usados: 5 )
+16:04:05  t= 30.0s  BPM: 67  (intervalos usados: 6 )
+16:04:10  t= 35.0s  BPM: 73  (intervalos usados: 6 )
+16:04:15  t= 40.0s  BPM: 68  (intervalos usados: 6 )
+16:04:20  t= 45.0s  BPM: 84  (intervalos usados: 6 )
+16:04:25  t= 50.0s  BPM: 84  (intervalos usados: 6 )
+16:04:30  t= 55.0s  BPM: 71  (intervalos usados: 6 )
+16:04:35  t= 60.0s  BPM: 72  (intervalos usados: 6 )
+Fin: 2026-11-28 16:04:36
+
+--- Resumen ---
+Conteo manual (el participante, t=5 a 35 s): 33 latidos x 2 = 66 BPM
+Informes: 12 | validos 10 | NO validos 2 (t=5 pocos latidos; t=10 variacion 1448 < 1500), ambos al inicio
+Todos los BPM validos (t=15-60): 65, 67, 68, 67, 73, 68, 84, 84, 71, 72 -> min 65, max 84, promedio 71,9
+Ventana del conteo (informes t=10-35; t=10 no valido): 65, 67, 68, 67, 73 -> promedio 68,0
+Diferencia con el conteo: +2,0 BPM (+3,0 %) -> dentro del criterio de +-5 BPM
+Variacion de senal: prueba_bpm.py solo la imprime en lecturas NO validas; unico valor registrado 1448 (t=10)
+Perdidas de lectura tras t=15 s: 0
+Observacion: 84, 84 a t=45-50 s (fuera de la ventana de conteo); prueba_bpm.py no imprime intervalos ni tiene filtro de regularidad, asi que no se puede saber si fue un cambio real o un artefacto.
+Comparacion: prueba 22 (19-11) 8/8 validos, -2,8 BPM; Fase 2 (16-11) mediana ~73 vs 68 manual; prueba 21 tambien tuvo 1 invalida al inicio (1408).

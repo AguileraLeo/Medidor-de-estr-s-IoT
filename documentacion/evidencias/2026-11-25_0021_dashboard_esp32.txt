@@ -1,0 +1,1423 @@
+00:22:09.912  Prueba de integracion (dashboard) iniciada. Coloca el dedo en el sensor. Ctrl+C para detener.
+00:22:09.934  DS18B20 encontrado. Direccion ROM: 2897756f0000009f
+00:22:14.911  =================================
+00:22:14.911         MEDIDOR DE ESTRÉS IoT
+00:22:14.912  =================================
+00:22:14.923  Frecuencia cardíaca: Sin latidos recientes
+00:22:14.924  Temperatura:         18.8 °C
+00:22:14.924  Estado de sensores:   AVISO
+00:22:14.925    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:22:14.937  Muestras de pulso: 247 en 5 s | pausa máxima: 24 ms
+00:22:14.938  Control: intervalos (ms): [766] nuevos: 1
+00:22:14.938  =================================
+00:22:14.964  DATOS:{"t_ms": 21735, "temp_c": 18.8, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 247, "pausa_max_ms": 24, "intervalos": [766], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:22:19.917  =================================
+00:22:19.918         MEDIDOR DE ESTRÉS IoT
+00:22:19.918  =================================
+00:22:19.919  Frecuencia cardíaca: Señal inestable
+00:22:19.930  Temperatura:         18.8 °C
+00:22:19.930  Estado de sensores:   AVISO
+00:22:19.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:22:19.942  Muestras de pulso: 246 en 5 s | pausa máxima: 62 ms
+00:22:19.945  Control: intervalos (ms): [521, 643, 2097, 355, 361, 481] nuevos: 7 irregulares: 3
+00:22:19.945  =================================
+00:22:19.971  DATOS:{"t_ms": 26735, "temp_c": 18.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 62, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:22:24.918  ����������������������������������������������������������������=
+00:22:24.918         MEDIDOR DE ESTRÉS IoT
+00:22:24.919  =================================
+00:22:24.920  Frecuencia cardíaca: Señal inestable
+00:22:24.921  Temperatura:         18.8 °C
+00:22:24.922  Estado de sensores:   AVISO
+00:22:24.935    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:22:24.936  Muestras de pulso: 245 en 5 s | pausa máxima: 70 ms
+00:22:24.938  Control: intervalos (ms): [363, 364, 487, 362, 725, 687] nuevos: 10 irregulares: 5
+00:22:24.949  =================================
+00:22:24.965  DATOS:{"t_ms": 31735, "temp_c": 18.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 70, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:22:29.915  =================================
+00:22:29.915         MEDIDOR DE ESTRÉS IoT
+00:22:29.916  =================================
+00:22:29.927  Frecuencia cardíaca: 45 BPM
+00:22:29.927  Temperatura:         18.9 °C
+00:22:29.928  Estado de sensores:   OK
+00:22:29.929  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:22:29.931  Control: intervalos (ms): [1326, 1464, 1196, 662] nuevos: 4
+00:22:29.942  =================================
+00:22:29.957  DATOS:{"t_ms": 36736, "temp_c": 18.9, "problemas": [], "muestras": 246, "pausa_max_ms": 73, "intervalos": [1326, 1464, 1196, 662], "bpm": 45, "estado_sensores": "OK", "bpm_texto": "45 BPM"}
+00:22:34.914  =================================
+00:22:34.915         MEDIDOR DE ESTRÉS IoT
+00:22:34.915  =================================
+00:22:34.916  Frecuencia cardíaca: Señal inestable
+00:22:34.927  Temperatura:         18.9 °C
+00:22:34.927  Estado de sensores:   AVISO
+00:22:34.928    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:22:34.929  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:22:34.942  Control: intervalos (ms): [424, 384, 370, 363, 645, 2465] nuevos: 6 irregulares: 2
+00:22:34.942  =================================
+00:22:34.968  DATOS:{"t_ms": 41736, "temp_c": 18.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:22:39.916  =================================
+00:22:39.917         MEDIDOR DE ESTRÉS IoT
+00:22:39.917  =================================
+00:22:39.918  Frecuencia cardíaca: Sin lectura válida (variación 1408)
+00:22:39.929  Temperatura:         18.9 °C
+00:22:39.930  Estado de sensores:   AVISO
+00:22:39.931    - Pulso: señal débil. Ajusta la posición del dedo
+00:22:39.932  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:22:39.943  =================================
+00:22:39.958  DATOS:{"t_ms": 46736, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1408)"}
+00:22:44.910  =================================
+00:22:44.911         MEDIDOR DE ESTRÉS IoT
+00:22:44.911  =================================
+00:22:44.923  Frecuencia cardíaca: Sin lectura válida (variación 1200)
+00:22:44.924  Temperatura:         19.0 °C
+00:22:44.924  Estado de sensores:   AVISO
+00:22:44.925    - Pulso: señal débil. Ajusta la posición del dedo
+00:22:44.937  Muestras de pulso: 246 en 5 s | pausa máxima: 60 ms
+00:22:44.937  =================================
+00:22:44.963  DATOS:{"t_ms": 51736, "temp_c": 19.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 60, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1200)"}
+00:22:49.913  =================================
+00:22:49.914         MEDIDOR DE ESTRÉS IoT
+00:22:49.914  =================================
+00:22:49.925  Frecuencia cardíaca: Sin latidos recientes
+00:22:49.926  Temperatura:         19.0 °C
+00:22:49.927  Estado de sensores:   AVISO
+00:22:49.928    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:22:49.939  Muestras de pulso: 246 en 5 s | pausa máxima: 58 ms
+00:22:49.941  Control: intervalos (ms): [1377, 862] nuevos: 2
+00:22:49.941  =================================
+00:22:49.967  DATOS:{"t_ms": 56738, "temp_c": 19.0, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 58, "intervalos": [1377, 862], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:22:54.915  ����������������������������������������������������������������=
+00:22:54.916         MEDIDOR DE ESTRÉS IoT
+00:22:54.917  =================================
+00:22:54.919  Frecuencia cardíaca: Sin lectura válida (variación 924)
+00:22:54.920  Temperatura:         19.0 °C
+00:22:54.922  Estado de sensores:   AVISO
+00:22:54.934    - Pulso: señal débil. Ajusta la posición del dedo
+00:22:54.936  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:22:54.937  =================================
+00:22:54.965  DATOS:{"t_ms": 61738, "temp_c": 19.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 924)"}
+00:22:59.914  =================================
+00:22:59.915         MEDIDOR DE ESTRÉS IoT
+00:22:59.916  =================================
+00:22:59.927  Frecuencia cardíaca: Sin lectura válida (variación 908)
+00:22:59.928  Temperatura:         19.0 °C
+00:22:59.929  Estado de sensores:   AVISO
+00:22:59.930    - Pulso: señal débil. Ajusta la posición del dedo
+00:22:59.943  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:22:59.943  =================================
+00:22:59.960  DATOS:{"t_ms": 66739, "temp_c": 19.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 908)"}
+00:23:04.913  =================================
+00:23:04.913         MEDIDOR DE ESTRÉS IoT
+00:23:04.914  =================================
+00:23:04.927  Frecuencia cardíaca: Sin lectura válida (variación 824)
+00:23:04.927  Temperatura:         19.1 °C
+00:23:04.928  Estado de sensores:   AVISO
+00:23:04.929    - Pulso: señal débil. Ajusta la posición del dedo
+00:23:04.942  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:23:04.943  =================================
+00:23:04.959  DATOS:{"t_ms": 71739, "temp_c": 19.1, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 824)"}
+00:23:09.915  ����������������������������������������������������������������=
+00:23:09.916         MEDIDOR DE ESTRÉS IoT
+00:23:09.917  =================================
+00:23:09.918  Frecuencia cardíaca: Sin lectura válida (variación 816)
+00:23:09.919  Temperatura:         19.1 °C
+00:23:09.930  Estado de sensores:   AVISO
+00:23:09.931    - Pulso: señal débil. Ajusta la posición del dedo
+00:23:09.932  Muestras de pulso: 246 en 5 s | pausa máxima: 74 ms
+00:23:09.944  =================================
+00:23:09.960  DATOS:{"t_ms": 76739, "temp_c": 19.1, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 74, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 816)"}
+00:23:14.915  =================================
+00:23:14.916         MEDIDOR DE ESTRÉS IoT
+00:23:14.917  =================================
+00:23:14.918  Frecuencia cardíaca: Sin lectura válida (variación 832)
+00:23:14.919  Temperatura:         19.1 °C
+00:23:14.930  Estado de sensores:   AVISO
+00:23:14.932    - Pulso: señal débil. Ajusta la posición del dedo
+00:23:14.933  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:23:14.944  =================================
+00:23:14.961  DATOS:{"t_ms": 81739, "temp_c": 19.1, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 832)"}
+00:23:19.914  =================================
+00:23:19.914         MEDIDOR DE ESTRÉS IoT
+00:23:19.915  =================================
+00:23:19.927  Frecuencia cardíaca: Sin lectura válida (variación 868)
+00:23:19.928  Temperatura:         19.1 °C
+00:23:19.929  Estado de sensores:   AVISO
+00:23:19.930    - Pulso: señal débil. Ajusta la posición del dedo
+00:23:19.941  Muestras de pulso: 246 en 5 s | pausa máxima: 74 ms
+00:23:19.942  =================================
+00:23:19.958  DATOS:{"t_ms": 86739, "temp_c": 19.1, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 74, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 868)"}
+00:23:24.911  =================================
+00:23:24.912         MEDIDOR DE ESTRÉS IoT
+00:23:24.912  =================================
+00:23:24.923  Frecuencia cardíaca: Calculando...
+00:23:24.924  Temperatura:         19.1 °C
+00:23:24.924  Estado de sensores:   OK
+00:23:24.925  Muestras de pulso: 245 en 5 s | pausa máxima: 72 ms
+00:23:24.938  Control: intervalos (ms): [2512, 1257, 362, 496] nuevos: 4
+00:23:24.938  =================================
+00:23:24.953  DATOS:{"t_ms": 91739, "temp_c": 19.1, "problemas": [], "muestras": 245, "pausa_max_ms": 72, "intervalos": [2512, 1257, 362, 496], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:23:29.915  =================================
+00:23:29.916         MEDIDOR DE ESTRÉS IoT
+00:23:29.916  =================================
+00:23:29.917  Frecuencia cardíaca: Señal inestable
+00:23:29.928  Temperatura:         19.1 °C
+00:23:29.929  Estado de sensores:   AVISO
+00:23:29.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:23:29.932  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:23:29.944  Control: intervalos (ms): [401, 362, 362, 531, 642, 1104] nuevos: 7 irregulares: 3
+00:23:29.945  =================================
+00:23:29.972  DATOS:{"t_ms": 96740, "temp_c": 19.1, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:23:34.912  =================================
+00:23:34.912         MEDIDOR DE ESTRÉS IoT
+00:23:34.924  =================================
+00:23:34.925  Frecuencia cardíaca: Señal inestable
+00:23:34.926  Temperatura:         19.1 °C
+00:23:34.926  Estado de sensores:   AVISO
+00:23:34.938    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:23:34.939  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:23:34.941  Control: intervalos (ms): [1128, 601, 583, 1076, 561, 597] nuevos: 6 irregulares: 2
+00:23:34.942  =================================
+00:23:34.968  DATOS:{"t_ms": 101740, "temp_c": 19.1, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:23:39.919  =================================
+00:23:39.920         MEDIDOR DE ESTRÉS IoT
+00:23:39.921  =================================
+00:23:39.921  Frecuencia cardíaca: Señal inestable
+00:23:39.922  Temperatura:         19.2 °C
+00:23:39.933  Estado de sensores:   AVISO
+00:23:39.934    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:23:39.935  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:23:39.947  Control: intervalos (ms): [364, 1245, 361, 442, 462, 1092] nuevos: 7 irregulares: 2
+00:23:39.948  =================================
+00:23:39.963  DATOS:{"t_ms": 106741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:23:44.916  =================================
+00:23:44.917         MEDIDOR DE ESTRÉS IoT
+00:23:44.917  =================================
+00:23:44.918  Frecuencia cardíaca: Calculando...
+00:23:44.929  Temperatura:         19.2 °C
+00:23:44.930  Estado de sensores:   OK
+00:23:44.931  Muestras de pulso: 246 en 5 s | pausa máxima: 71 ms
+00:23:44.932  Control: intervalos (ms): [361, 1368, 362, 2736] nuevos: 4
+00:23:44.943  =================================
+00:23:44.958  DATOS:{"t_ms": 111741, "temp_c": 19.2, "problemas": [], "muestras": 246, "pausa_max_ms": 71, "intervalos": [361, 1368, 362, 2736], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:23:49.914  =================================
+00:23:49.915         MEDIDOR DE ESTRÉS IoT
+00:23:49.916  =================================
+00:23:49.917  Frecuencia cardíaca: Sin latidos recientes
+00:23:49.927  Temperatura:         19.2 °C
+00:23:49.928  Estado de sensores:   AVISO
+00:23:49.929    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:23:49.942  Muestras de pulso: 246 en 5 s | pausa máxima: 43 ms
+00:23:49.943  Control: intervalos (ms): [361, 1368, 362, 2736, 1085, 2118] nuevos: 2
+00:23:49.943  =================================
+00:23:49.969  DATOS:{"t_ms": 116741, "temp_c": 19.2, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 43, "intervalos": [361, 1368, 362, 2736, 1085, 2118], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:23:54.919  =================================
+00:23:54.920         MEDIDOR DE ESTRÉS IoT
+00:23:54.920  =================================
+00:23:54.921  Frecuencia cardíaca: Señal inestable
+00:23:54.921  Temperatura:         19.2 °C
+00:23:54.932  Estado de sensores:   AVISO
+00:23:54.934    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:23:54.935  Muestras de pulso: 246 en 5 s | pausa máxima: 72 ms
+00:23:54.947  Control: intervalos (ms): [522, 502, 374, 361, 361, 984] nuevos: 9 irregulares: 4
+00:23:54.947  =================================
+00:23:54.962  DATOS:{"t_ms": 121741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 72, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:23:59.916  =================================
+00:23:59.917         MEDIDOR DE ESTRÉS IoT
+00:23:59.917  =================================
+00:23:59.918  Frecuencia cardíaca: Señal inestable
+00:23:59.929  Temperatura:         19.2 °C
+00:23:59.930  Estado de sensores:   AVISO
+00:23:59.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:23:59.933  Muestras de pulso: 246 en 5 s | pausa máxima: 53 ms
+00:23:59.946  Control: intervalos (ms): [505, 482, 501, 883, 623, 1014] nuevos: 7 irregulares: 2
+00:23:59.947  =================================
+00:23:59.962  DATOS:{"t_ms": 126741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:24:04.914  =================================
+00:24:04.915         MEDIDOR DE ESTRÉS IoT
+00:24:04.916  =================================
+00:24:04.927  Frecuencia cardíaca: Señal inestable
+00:24:04.928  Temperatura:         19.2 °C
+00:24:04.928  Estado de sensores:   AVISO
+00:24:04.940    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:24:04.941  Muestras de pulso: 246 en 5 s | pausa máxima: 71 ms
+00:24:04.943  Control: intervalos (ms): [362, 364, 702, 1459, 361, 1164] nuevos: 6 irregulares: 5
+00:24:04.943  =================================
+00:24:04.969  DATOS:{"t_ms": 131741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:24:09.910  =================================
+00:24:09.911         MEDIDOR DE ESTRÉS IoT
+00:24:09.922  =================================
+00:24:09.923  Frecuencia cardíaca: Señal inestable
+00:24:09.924  Temperatura:         19.2 °C
+00:24:09.924  Estado de sensores:   AVISO
+00:24:09.936    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:24:09.937  Muestras de pulso: 246 en 5 s | pausa máxima: 53 ms
+00:24:09.939  Control: intervalos (ms): [1147, 726, 867, 361] nuevos: 4 irregulares: 2
+00:24:09.949  =================================
+00:24:09.965  DATOS:{"t_ms": 136741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:24:14.907  =================================
+00:24:14.918         MEDIDOR DE ESTRÉS IoT
+00:24:14.919  =================================
+00:24:14.920  Frecuencia cardíaca: Sin lectura válida (variación 1392)
+00:24:14.931  Temperatura:         19.2 °C
+00:24:14.932  Estado de sensores:   AVISO
+00:24:14.933    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:14.934  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:24:14.934  =================================
+00:24:14.960  DATOS:{"t_ms": 141741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 64, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1392)"}
+00:24:19.915  =================================
+00:24:19.915         MEDIDOR DE ESTRÉS IoT
+00:24:19.916  =================================
+00:24:19.927  Frecuencia cardíaca: Sin lectura válida (variación 1468)
+00:24:19.928  Temperatura:         19.2 °C
+00:24:19.928  Estado de sensores:   AVISO
+00:24:19.929    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:19.941  Muestras de pulso: 246 en 5 s | pausa máxima: 53 ms
+00:24:19.942  =================================
+00:24:19.957  DATOS:{"t_ms": 146741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1468)"}
+00:24:24.910  =================================
+00:24:24.911         MEDIDOR DE ESTRÉS IoT
+00:24:24.922  =================================
+00:24:24.923  Frecuencia cardíaca: Sin latidos recientes
+00:24:24.924  Temperatura:         19.2 °C
+00:24:24.924  Estado de sensores:   AVISO
+00:24:24.935    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:24:24.937  Muestras de pulso: 246 en 5 s | pausa máxima: 72 ms
+00:24:24.938  Control: intervalos (ms): [626, 3866] nuevos: 2
+00:24:24.938  =================================
+00:24:24.964  DATOS:{"t_ms": 151741, "temp_c": 19.2, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 72, "intervalos": [626, 3866], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:24:29.910  =================================
+00:24:29.911         MEDIDOR DE ESTRÉS IoT
+00:24:29.922  =================================
+00:24:29.923  Frecuencia cardíaca: Señal inestable
+00:24:29.924  Temperatura:         19.2 °C
+00:24:29.925  Estado de sensores:   AVISO
+00:24:29.936    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:24:29.939  Muestras de pulso: 246 en 5 s | pausa máxima: 53 ms
+00:24:29.941  Control: intervalos (ms): [3866, 748, 582, 667, 681, 361] nuevos: 5 irregulares: 2
+00:24:29.941  =================================
+00:24:29.966  DATOS:{"t_ms": 156741, "temp_c": 19.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:24:34.907  =================================
+00:24:34.919         MEDIDOR DE ESTRÉS IoT
+00:24:34.920  =================================
+00:24:34.923  Frecuencia cardíaca: Sin lectura válida (variación 1436)
+00:24:34.924  Temperatura:         19.2 °C
+00:24:34.925  Estado de sensores:   AVISO
+00:24:34.927    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:34.939  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:24:34.941  =================================
+00:24:34.963  DATOS:{"t_ms": 161741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1436)"}
+00:24:39.915  =================================
+00:24:39.916         MEDIDOR DE ESTRÉS IoT
+00:24:39.917  =================================
+00:24:39.918  Frecuencia cardíaca: Sin lectura válida (variación 1128)
+00:24:39.929  Temperatura:         19.2 °C
+00:24:39.930  Estado de sensores:   AVISO
+00:24:39.932    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:39.933  Muestras de pulso: 246 en 5 s | pausa máxima: 72 ms
+00:24:39.944  =================================
+00:24:39.960  DATOS:{"t_ms": 166741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 72, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1128)"}
+00:24:44.912  =================================
+00:24:44.912         MEDIDOR DE ESTRÉS IoT
+00:24:44.913  =================================
+00:24:44.925  Frecuencia cardíaca: Sin lectura válida (variación 1320)
+00:24:44.926  Temperatura:         19.2 °C
+00:24:44.926  Estado de sensores:   AVISO
+00:24:44.927    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:44.939  Muestras de pulso: 246 en 5 s | pausa máxima: 72 ms
+00:24:44.940  =================================
+00:24:44.965  DATOS:{"t_ms": 171741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 72, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1320)"}
+00:24:49.906  =================================
+00:24:49.917         MEDIDOR DE ESTRÉS IoT
+00:24:49.918  =================================
+00:24:49.919  Frecuencia cardíaca: Sin lectura válida (variación 1336)
+00:24:49.930  Temperatura:         19.2 °C
+00:24:49.930  Estado de sensores:   AVISO
+00:24:49.931    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:49.932  Muestras de pulso: 246 en 5 s | pausa máxima: 68 ms
+00:24:49.943  =================================
+00:24:49.960  DATOS:{"t_ms": 176741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 68, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1336)"}
+00:24:54.916  =================================
+00:24:54.917         MEDIDOR DE ESTRÉS IoT
+00:24:54.917  =================================
+00:24:54.918  Frecuencia cardíaca: Sin lectura válida (variación 1412)
+00:24:54.929  Temperatura:         19.2 °C
+00:24:54.930  Estado de sensores:   AVISO
+00:24:54.931    - Pulso: señal débil. Ajusta la posición del dedo
+00:24:54.932  Muestras de pulso: 246 en 5 s | pausa máxima: 71 ms
+00:24:54.943  =================================
+00:24:54.959  DATOS:{"t_ms": 181741, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1412)"}
+00:24:59.908  =================================
+00:24:59.919         MEDIDOR DE ESTRÉS IoT
+00:24:59.920  =================================
+00:24:59.921  Frecuencia cardíaca: 63 BPM
+00:24:59.921  Temperatura:         19.2 °C
+00:24:59.922  Estado de sensores:   OK
+00:24:59.933  Muestras de pulso: 246 en 5 s | pausa máxima: 54 ms
+00:24:59.935  Control: intervalos (ms): [822, 966, 963, 935, 942] nuevos: 5
+00:24:59.936  =================================
+00:24:59.950  DATOS:{"t_ms": 186742, "temp_c": 19.2, "problemas": [], "muestras": 246, "pausa_max_ms": 54, "intervalos": [822, 966, 963, 935, 942], "bpm": 63, "estado_sensores": "OK", "bpm_texto": "63 BPM"}
+00:25:04.910  =================================
+00:25:04.910         MEDIDOR DE ESTRÉS IoT
+00:25:04.921  =================================
+00:25:04.923  Frecuencia cardíaca: Sin lectura válida (variación 1492)
+00:25:04.923  Temperatura:         19.2 °C
+00:25:04.924  Estado de sensores:   AVISO
+00:25:04.935    - Pulso: señal débil. Ajusta la posición del dedo
+00:25:04.936  Muestras de pulso: 246 en 5 s | pausa máxima: 61 ms
+00:25:04.937  =================================
+00:25:04.963  DATOS:{"t_ms": 191742, "temp_c": 19.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1492)"}
+00:25:09.915  =================================
+00:25:09.916         MEDIDOR DE ESTRÉS IoT
+00:25:09.917  =================================
+00:25:09.918  Frecuencia cardíaca: 63 BPM
+00:25:09.929  Temperatura:         19.2 °C
+00:25:09.929  Estado de sensores:   OK
+00:25:09.931  Muestras de pulso: 246 en 5 s | pausa máxima: 52 ms
+00:25:09.932  Control: intervalos (ms): [762, 866, 983, 955, 943] nuevos: 5
+00:25:09.943  =================================
+00:25:09.958  DATOS:{"t_ms": 196743, "temp_c": 19.2, "problemas": [], "muestras": 246, "pausa_max_ms": 52, "intervalos": [762, 866, 983, 955, 943], "bpm": 63, "estado_sensores": "OK", "bpm_texto": "63 BPM"}
+00:25:14.911  =================================
+00:25:14.911         MEDIDOR DE ESTRÉS IoT
+00:25:14.923  =================================
+00:25:14.924  Frecuencia cardíaca: 62 BPM
+00:25:14.924  Temperatura:         19.1 °C
+00:25:14.925  Estado de sensores:   OK
+00:25:14.926  Muestras de pulso: 246 en 5 s | pausa máxima: 60 ms
+00:25:14.937  Control: intervalos (ms): [943, 984, 955, 883, 937, 983] nuevos: 5
+00:25:14.938  =================================
+00:25:14.952  DATOS:{"t_ms": 201743, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 60, "intervalos": [943, 984, 955, 883, 937, 983], "bpm": 62, "estado_sensores": "OK", "bpm_texto": "62 BPM"}
+00:25:19.912  =================================
+00:25:19.913         MEDIDOR DE ESTRÉS IoT
+00:25:19.924  =================================
+00:25:19.925  Frecuencia cardíaca: 67 BPM
+00:25:19.926  Temperatura:         19.1 °C
+00:25:19.927  Estado de sensores:   OK
+00:25:19.927  Muestras de pulso: 247 en 5 s | pausa máxima: 43 ms
+00:25:19.939  Control: intervalos (ms): [859, 883, 914, 882, 857, 903] nuevos: 6
+00:25:19.940  =================================
+00:25:19.954  DATOS:{"t_ms": 206743, "temp_c": 19.1, "problemas": [], "muestras": 247, "pausa_max_ms": 43, "intervalos": [859, 883, 914, 882, 857, 903], "bpm": 67, "estado_sensores": "OK", "bpm_texto": "67 BPM"}
+00:25:24.915  =================================
+00:25:24.916         MEDIDOR DE ESTRÉS IoT
+00:25:24.917  =================================
+00:25:24.917  Frecuencia cardíaca: 66 BPM
+00:25:24.928  Temperatura:         19.1 °C
+00:25:24.929  Estado de sensores:   OK
+00:25:24.930  Muestras de pulso: 246 en 5 s | pausa máxima: 41 ms
+00:25:24.931  Control: intervalos (ms): [903, 815, 843, 897, 923, 837] nuevos: 6
+00:25:24.942  =================================
+00:25:24.957  DATOS:{"t_ms": 211743, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 41, "intervalos": [903, 815, 843, 897, 923, 837], "bpm": 66, "estado_sensores": "OK", "bpm_texto": "66 BPM"}
+00:25:29.912  =================================
+00:25:29.912         MEDIDOR DE ESTRÉS IoT
+00:25:29.923  =================================
+00:25:29.924  Frecuencia cardíaca: 63 BPM
+00:25:29.925  Temperatura:         19.1 °C
+00:25:29.925  Estado de sensores:   OK
+00:25:29.926  Muestras de pulso: 247 en 5 s | pausa máxima: 43 ms
+00:25:29.938  Control: intervalos (ms): [837, 945, 954, 862, 904, 1016] nuevos: 5
+00:25:29.939  =================================
+00:25:29.954  DATOS:{"t_ms": 216743, "temp_c": 19.1, "problemas": [], "muestras": 247, "pausa_max_ms": 43, "intervalos": [837, 945, 954, 862, 904, 1016], "bpm": 63, "estado_sensores": "OK", "bpm_texto": "63 BPM"}
+00:25:34.914  =================================
+00:25:34.915         MEDIDOR DE ESTRÉS IoT
+00:25:34.915  =================================
+00:25:34.926  Frecuencia cardíaca: 62 BPM
+00:25:34.927  Temperatura:         19.1 °C
+00:25:34.929  Estado de sensores:   OK
+00:25:34.930  Muestras de pulso: 246 en 5 s | pausa máxima: 41 ms
+00:25:34.932  Control: intervalos (ms): [1016, 964, 855, 964, 936, 863] nuevos: 5
+00:25:34.943  =================================
+00:25:34.957  DATOS:{"t_ms": 221743, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 41, "intervalos": [1016, 964, 855, 964, 936, 863], "bpm": 62, "estado_sensores": "OK", "bpm_texto": "62 BPM"}
+00:25:39.915  =================================
+00:25:39.915         MEDIDOR DE ESTRÉS IoT
+00:25:39.916  =================================
+00:25:39.916  Frecuencia cardíaca: 67 BPM
+00:25:39.927  Temperatura:         19.1 °C
+00:25:39.928  Estado de sensores:   OK
+00:25:39.929  Muestras de pulso: 247 en 5 s | pausa máxima: 43 ms
+00:25:39.930  Control: intervalos (ms): [860, 922, 814, 782, 884, 916] nuevos: 6
+00:25:39.942  =================================
+00:25:39.956  DATOS:{"t_ms": 226743, "temp_c": 19.1, "problemas": [], "muestras": 247, "pausa_max_ms": 43, "intervalos": [860, 922, 814, 782, 884, 916], "bpm": 67, "estado_sensores": "OK", "bpm_texto": "67 BPM"}
+00:25:44.915  =================================
+00:25:44.916         MEDIDOR DE ESTRÉS IoT
+00:25:44.917  =================================
+00:25:44.917  Frecuencia cardíaca: 64 BPM
+00:25:44.928  Temperatura:         19.1 °C
+00:25:44.929  Estado de sensores:   OK
+00:25:44.929  Muestras de pulso: 246 en 5 s | pausa máxima: 41 ms
+00:25:44.931  Control: intervalos (ms): [823, 936, 963, 937, 882, 998] nuevos: 6
+00:25:44.942  =================================
+00:25:44.956  DATOS:{"t_ms": 231744, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 41, "intervalos": [823, 936, 963, 937, 882, 998], "bpm": 64, "estado_sensores": "OK", "bpm_texto": "64 BPM"}
+00:25:49.916  =================================
+00:25:49.916         MEDIDOR DE ESTRÉS IoT
+00:25:49.917  =================================
+00:25:49.918  Frecuencia cardíaca: 64 BPM
+00:25:49.929  Temperatura:         19.1 °C
+00:25:49.929  Estado de sensores:   OK
+00:25:49.930  Muestras de pulso: 247 en 5 s | pausa máxima: 43 ms
+00:25:49.931  Control: intervalos (ms): [998, 925, 874, 922, 964, 896] nuevos: 5
+00:25:49.942  =================================
+00:25:49.956  DATOS:{"t_ms": 236744, "temp_c": 19.1, "problemas": [], "muestras": 247, "pausa_max_ms": 43, "intervalos": [998, 925, 874, 922, 964, 896], "bpm": 64, "estado_sensores": "OK", "bpm_texto": "64 BPM"}
+00:25:54.913  =================================
+00:25:54.914         MEDIDOR DE ESTRÉS IoT
+00:25:54.915  =================================
+00:25:54.926  Frecuencia cardíaca: 69 BPM
+00:25:54.927  Temperatura:         19.1 °C
+00:25:54.927  Estado de sensores:   OK
+00:25:54.928  Muestras de pulso: 246 en 5 s | pausa máxima: 50 ms
+00:25:54.940  Control: intervalos (ms): [936, 1007, 866, 771, 786, 745] nuevos: 6
+00:25:54.941  =================================
+00:25:54.956  DATOS:{"t_ms": 241744, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 50, "intervalos": [936, 1007, 866, 771, 786, 745], "bpm": 69, "estado_sensores": "OK", "bpm_texto": "69 BPM"}
+00:25:59.917  =================================
+00:25:59.918         MEDIDOR DE ESTRÉS IoT
+00:25:59.919  =================================
+00:25:59.919  Frecuencia cardíaca: 76 BPM
+00:25:59.920  Temperatura:         19.1 °C
+00:25:59.920  Estado de sensores:   OK
+00:25:59.932  Muestras de pulso: 247 en 5 s | pausa máxima: 52 ms
+00:25:59.933  Control: intervalos (ms): [721, 705, 803, 782, 803, 774] nuevos: 6
+00:25:59.934  =================================
+00:25:59.959  DATOS:{"t_ms": 246744, "temp_c": 19.1, "problemas": [], "muestras": 247, "pausa_max_ms": 52, "intervalos": [721, 705, 803, 782, 803, 774], "bpm": 76, "estado_sensores": "OK", "bpm_texto": "76 BPM"}
+00:26:04.912  =================================
+00:26:04.913         MEDIDOR DE ESTRÉS IoT
+00:26:04.914  =================================
+00:26:04.925  Frecuencia cardíaca: 62 BPM
+00:26:04.925  Temperatura:         19.1 °C
+00:26:04.926  Estado de sensores:   OK
+00:26:04.927  Muestras de pulso: 246 en 5 s | pausa máxima: 52 ms
+00:26:04.939  Control: intervalos (ms): [953, 907, 943, 977, 883, 996] nuevos: 6
+00:26:04.940  =================================
+00:26:04.955  DATOS:{"t_ms": 251744, "temp_c": 19.1, "problemas": [], "muestras": 246, "pausa_max_ms": 52, "intervalos": [953, 907, 943, 977, 883, 996], "bpm": 62, "estado_sensores": "OK", "bpm_texto": "62 BPM"}
+00:26:09.914  =================================
+00:26:09.915         MEDIDOR DE ESTRÉS IoT
+00:26:09.915  =================================
+00:26:09.926  Frecuencia cardíaca: 67 BPM
+00:26:09.927  Temperatura:         19.0 °C
+00:26:09.927  Estado de sensores:   OK
+00:26:09.928  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:26:09.940  Control: intervalos (ms): [915, 883, 924, 883, 756, 682] nuevos: 6
+00:26:09.941  =================================
+00:26:09.956  DATOS:{"t_ms": 256744, "temp_c": 19.0, "problemas": [], "muestras": 247, "pausa_max_ms": 53, "intervalos": [915, 883, 924, 883, 756, 682], "bpm": 67, "estado_sensores": "OK", "bpm_texto": "67 BPM"}
+00:26:14.917  =================================
+00:26:14.917         MEDIDOR DE ESTRÉS IoT
+00:26:14.918  =================================
+00:26:14.919  Frecuencia cardíaca: 67 BPM
+00:26:14.919  Temperatura:         19.0 °C
+00:26:14.919  Estado de sensores:   OK
+00:26:14.931  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:26:14.932  Control: intervalos (ms): [682, 696, 746, 986, 952, 886] nuevos: 5
+00:26:14.933  =================================
+00:26:14.958  DATOS:{"t_ms": 261744, "temp_c": 19.0, "problemas": [], "muestras": 246, "pausa_max_ms": 51, "intervalos": [682, 696, 746, 986, 952, 886], "bpm": 67, "estado_sensores": "OK", "bpm_texto": "67 BPM"}
+00:26:19.911  =================================
+00:26:19.911         MEDIDOR DE ESTRÉS IoT
+00:26:19.922  =================================
+00:26:19.923  Frecuencia cardíaca: 68 BPM
+00:26:19.924  Temperatura:         19.0 °C
+00:26:19.925  Estado de sensores:   OK
+00:26:19.925  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:26:19.937  Control: intervalos (ms): [885, 662, 685, 722, 882, 1036] nuevos: 6
+00:26:19.938  =================================
+00:26:19.952  DATOS:{"t_ms": 266745, "temp_c": 19.0, "problemas": [], "muestras": 247, "pausa_max_ms": 53, "intervalos": [885, 662, 685, 722, 882, 1036], "bpm": 68, "estado_sensores": "OK", "bpm_texto": "68 BPM"}
+00:26:24.911  =================================
+00:26:24.912         MEDIDOR DE ESTRÉS IoT
+00:26:24.923  =================================
+00:26:24.924  Frecuencia cardíaca: 59 BPM
+00:26:24.925  Temperatura:         18.9 °C
+00:26:24.925  Estado de sensores:   OK
+00:26:24.926  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:26:24.938  Control: intervalos (ms): [1073, 1047, 1003, 956, 883, 843] nuevos: 6
+00:26:24.939  =================================
+00:26:24.953  DATOS:{"t_ms": 271745, "temp_c": 18.9, "problemas": [], "muestras": 246, "pausa_max_ms": 51, "intervalos": [1073, 1047, 1003, 956, 883, 843], "bpm": 59, "estado_sensores": "OK", "bpm_texto": "59 BPM"}
+00:26:29.911  =================================
+00:26:29.912         MEDIDOR DE ESTRÉS IoT
+00:26:29.924  =================================
+00:26:29.924  Frecuencia cardíaca: 71 BPM
+00:26:29.925  Temperatura:         18.9 °C
+00:26:29.925  Estado de sensores:   OK
+00:26:29.926  Muestras de pulso: 247 en 5 s | pausa máxima: 68 ms
+00:26:29.938  Control: intervalos (ms): [883, 843, 789, 806, 962, 843] nuevos: 4
+00:26:29.939  =================================
+00:26:29.953  DATOS:{"t_ms": 276745, "temp_c": 18.9, "problemas": [], "muestras": 247, "pausa_max_ms": 68, "intervalos": [883, 843, 789, 806, 962, 843], "bpm": 71, "estado_sensores": "OK", "bpm_texto": "71 BPM"}
+00:26:34.912  =================================
+00:26:34.913         MEDIDOR DE ESTRÉS IoT
+00:26:34.913  =================================
+00:26:34.925  Frecuencia cardíaca: Sin lectura válida (variación 1240)
+00:26:34.926  Temperatura:         18.9 °C
+00:26:34.926  Estado de sensores:   AVISO
+00:26:34.927    - Pulso: señal débil. Ajusta la posición del dedo
+00:26:34.939  Muestras de pulso: 246 en 5 s | pausa máxima: 50 ms
+00:26:34.940  =================================
+00:26:34.966  DATOS:{"t_ms": 281746, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 50, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1240)"}
+00:26:39.910  =================================
+00:26:39.911         MEDIDOR DE ESTRÉS IoT
+00:26:39.922  =================================
+00:26:39.923  Frecuencia cardíaca: Sin latidos recientes
+00:26:39.924  Temperatura:         18.9 °C
+00:26:39.925  Estado de sensores:   AVISO
+00:26:39.936    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:26:39.937  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:26:39.938  Control: intervalos (ms): [] nuevos: 0
+00:26:39.938  =================================
+00:26:39.964  DATOS:{"t_ms": 286746, "temp_c": 18.9, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 247, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:26:44.916  =================================
+00:26:44.917         MEDIDOR DE ESTRÉS IoT
+00:26:44.918  =================================
+00:26:44.919  Frecuencia cardíaca: Sin lectura válida (variación 1176)
+00:26:44.930  Temperatura:         18.9 °C
+00:26:44.931  Estado de sensores:   AVISO
+00:26:44.932    - Pulso: señal débil. Ajusta la posición del dedo
+00:26:44.933  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:26:44.944  =================================
+00:26:44.959  DATOS:{"t_ms": 291746, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1176)"}
+00:26:49.908  =================================
+00:26:49.919         MEDIDOR DE ESTRÉS IoT
+00:26:49.920  =================================
+00:26:49.922  Frecuencia cardíaca: Sin lectura válida (variación 1468)
+00:26:49.922  Temperatura:         18.9 °C
+00:26:49.923  Estado de sensores:   AVISO
+00:26:49.935    - Pulso: señal débil. Ajusta la posición del dedo
+00:26:49.936  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:26:49.936  =================================
+00:26:49.962  DATOS:{"t_ms": 296746, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 247, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1468)"}
+00:26:54.906  =================================
+00:26:54.918         MEDIDOR DE ESTRÉS IoT
+00:26:54.919  =================================
+00:26:54.920  Frecuencia cardíaca: Sin lectura válida (variación 1460)
+00:26:54.920  Temperatura:         18.9 °C
+00:26:54.921  Estado de sensores:   AVISO
+00:26:54.933    - Pulso: señal débil. Ajusta la posición del dedo
+00:26:54.934  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:26:54.934  =================================
+00:26:54.961  DATOS:{"t_ms": 301746, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1460)"}
+00:26:59.913  =================================
+00:26:59.913         MEDIDOR DE ESTRÉS IoT
+00:26:59.914  =================================
+00:26:59.926  Frecuencia cardíaca: Sin lectura válida (variación 1380)
+00:26:59.926  Temperatura:         18.9 °C
+00:26:59.927  Estado de sensores:   AVISO
+00:26:59.928    - Pulso: señal débil. Ajusta la posición del dedo
+00:26:59.939  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:26:59.940  =================================
+00:26:59.956  DATOS:{"t_ms": 306746, "temp_c": 18.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 247, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1380)"}
+00:27:04.908  =================================
+00:27:04.909         MEDIDOR DE ESTRÉS IoT
+00:27:04.920  =================================
+00:27:04.922  Frecuencia cardíaca: Sin lectura válida (variación 1120)
+00:27:04.922  Temperatura:         19.0 °C
+00:27:04.923  Estado de sensores:   AVISO
+00:27:04.935    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:04.935  Muestras de pulso: 246 en 5 s | pausa máxima: 52 ms
+00:27:04.936  =================================
+00:27:04.962  DATOS:{"t_ms": 311746, "temp_c": 19.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 52, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1120)"}
+00:27:09.911  =================================
+00:27:09.912         MEDIDOR DE ESTRÉS IoT
+00:27:09.913  =================================
+00:27:09.924  Frecuencia cardíaca: Calculando...
+00:27:09.926  Temperatura:         19.3 °C
+00:27:09.926  Estado de sensores:   OK
+00:27:09.928  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:27:09.940  Control: intervalos (ms): [782, 2069, 522] nuevos: 3
+00:27:09.941  =================================
+00:27:09.957  DATOS:{"t_ms": 316746, "temp_c": 19.3, "problemas": [], "muestras": 247, "pausa_max_ms": 53, "intervalos": [782, 2069, 522], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:27:14.912  =================================
+00:27:14.913         MEDIDOR DE ESTRÉS IoT
+00:27:14.914  =================================
+00:27:14.926  Frecuencia cardíaca: Sin lectura válida (variación 1268)
+00:27:14.927  Temperatura:         19.8 °C
+00:27:14.928  Estado de sensores:   AVISO
+00:27:14.930    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:14.932  Muestras de pulso: 246 en 5 s | pausa máxima: 50 ms
+00:27:14.944  =================================
+00:27:14.964  DATOS:{"t_ms": 321746, "temp_c": 19.8, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 50, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1268)"}
+00:27:19.913  =================================
+00:27:19.914         MEDIDOR DE ESTRÉS IoT
+00:27:19.915  =================================
+00:27:19.916  Frecuencia cardíaca: Sin latidos recientes
+00:27:19.927  Temperatura:         20.0 °C
+00:27:19.928  Estado de sensores:   AVISO
+00:27:19.929    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:27:19.930  Muestras de pulso: 247 en 5 s | pausa máxima: 54 ms
+00:27:19.942  Control: intervalos (ms): [] nuevos: 0
+00:27:19.943  =================================
+00:27:19.960  DATOS:{"t_ms": 326746, "temp_c": 20.0, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 247, "pausa_max_ms": 54, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:27:24.915  =================================
+00:27:24.916         MEDIDOR DE ESTRÉS IoT
+00:27:24.917  =================================
+00:27:24.919  Frecuencia cardíaca: Sin lectura válida (variación 1140)
+00:27:24.920  Temperatura:         20.2 °C
+00:27:24.921  Estado de sensores:   AVISO
+00:27:24.933    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:24.934  Muestras de pulso: 246 en 5 s | pausa máxima: 52 ms
+00:27:24.936  =================================
+00:27:24.964  DATOS:{"t_ms": 331746, "temp_c": 20.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 52, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1140)"}
+00:27:29.907  =================================
+00:27:29.908         MEDIDOR DE ESTRÉS IoT
+00:27:29.920  =================================
+00:27:29.921  Frecuencia cardíaca: Sin lectura válida (variación 1464)
+00:27:29.922  Temperatura:         20.3 °C
+00:27:29.923  Estado de sensores:   AVISO
+00:27:29.935    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:29.936  Muestras de pulso: 247 en 5 s | pausa máxima: 53 ms
+00:27:29.937  =================================
+00:27:29.964  DATOS:{"t_ms": 336746, "temp_c": 20.3, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 247, "pausa_max_ms": 53, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1464)"}
+00:27:34.911  =================================
+00:27:34.911         MEDIDOR DE ESTRÉS IoT
+00:27:34.912  =================================
+00:27:34.923  Frecuencia cardíaca: Sin latidos recientes
+00:27:34.924  Temperatura:         20.4 °C
+00:27:34.925  Estado de sensores:   AVISO
+00:27:34.926    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:27:34.938  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:27:34.939  Control: intervalos (ms): [] nuevos: 0
+00:27:34.940  =================================
+00:27:34.957  DATOS:{"t_ms": 341747, "temp_c": 20.4, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:27:39.907  =================================
+00:27:39.918         MEDIDOR DE ESTRÉS IoT
+00:27:39.919  =================================
+00:27:39.921  Frecuencia cardíaca: Sin latidos recientes
+00:27:39.922  Temperatura:         21.0 °C
+00:27:39.923  Estado de sensores:   AVISO
+00:27:39.935    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:27:39.937  Muestras de pulso: 247 en 5 s | pausa máxima: 54 ms
+00:27:39.938  Control: intervalos (ms): [5000, 925] nuevos: 2
+00:27:39.939  =================================
+00:27:39.967  DATOS:{"t_ms": 346747, "temp_c": 21.0, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 247, "pausa_max_ms": 54, "intervalos": [5000, 925], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:27:44.916  ����������������������������������������������������������������=
+00:27:44.917         MEDIDOR DE ESTRÉS IoT
+00:27:44.917  =================================
+00:27:44.919  Frecuencia cardíaca: Sin lectura válida (variación 1392)
+00:27:44.929  Temperatura:         22.2 °C
+00:27:44.931  Estado de sensores:   AVISO
+00:27:44.932    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:44.933  Muestras de pulso: 246 en 5 s | pausa máxima: 62 ms
+00:27:44.945  =================================
+00:27:44.962  DATOS:{"t_ms": 351748, "temp_c": 22.2, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 62, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1392)"}
+00:27:49.912  =================================
+00:27:49.913         MEDIDOR DE ESTRÉS IoT
+00:27:49.913  =================================
+00:27:49.925  Frecuencia cardíaca: Sin lectura válida (variación 1324)
+00:27:49.926  Temperatura:         23.0 °C
+00:27:49.927  Estado de sensores:   AVISO
+00:27:49.928    - Pulso: señal débil. Ajusta la posición del dedo
+00:27:49.941  Muestras de pulso: 247 en 5 s | pausa máxima: 54 ms
+00:27:49.942  =================================
+00:27:49.959  DATOS:{"t_ms": 356748, "temp_c": 23.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 247, "pausa_max_ms": 54, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1324)"}
+00:27:54.911  =================================
+00:27:54.912         MEDIDOR DE ESTRÉS IoT
+00:27:54.913  =================================
+00:27:54.925  Frecuencia cardíaca: Sin latidos recientes
+00:27:54.926  Temperatura:         24.0 °C
+00:27:54.927  Estado de sensores:   AVISO
+00:27:54.929    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:27:54.931  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:27:54.942  Control: intervalos (ms): [637] nuevos: 1
+00:27:54.943  =================================
+00:27:54.961  DATOS:{"t_ms": 361748, "temp_c": 24.0, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [637], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:27:59.916  =================================
+00:27:59.917         MEDIDOR DE ESTRÉS IoT
+00:27:59.918  =================================
+00:27:59.919  Frecuencia cardíaca: Sin latidos recientes
+00:27:59.920  Temperatura:         24.7 °C
+00:27:59.921  Estado de sensores:   AVISO
+00:27:59.932    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:27:59.934  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:27:59.936  Control: intervalos (ms): [637, 4363] nuevos: 1
+00:27:59.947  =================================
+00:27:59.963  DATOS:{"t_ms": 366748, "temp_c": 24.7, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 64, "intervalos": [637, 4363], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:04.914  =================================
+00:28:04.915         MEDIDOR DE ESTRÉS IoT
+00:28:04.916  =================================
+00:28:04.917  Frecuencia cardíaca: Sin latidos recientes
+00:28:04.929  Temperatura:         25.4 °C
+00:28:04.930  Estado de sensores:   AVISO
+00:28:04.931    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:04.933  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:28:04.945  Control: intervalos (ms): [637, 4363, 5020] nuevos: 1
+00:28:04.946  =================================
+00:28:04.963  DATOS:{"t_ms": 371748, "temp_c": 25.4, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [637, 4363, 5020], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:09.909  =================================
+00:28:09.920         MEDIDOR DE ESTRÉS IoT
+00:28:09.921  =================================
+00:28:09.922  Frecuencia cardíaca: Sin latidos recientes
+00:28:09.923  Temperatura:         25.8 °C
+00:28:09.924  Estado de sensores:   AVISO
+00:28:09.935    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:09.937  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:28:09.938  Control: intervalos (ms): [637, 4363, 5020, 4980] nuevos: 1
+00:28:09.939  =================================
+00:28:09.968  DATOS:{"t_ms": 376749, "temp_c": 25.8, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [637, 4363, 5020, 4980], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:14.912  =================================
+00:28:14.913         MEDIDOR DE ESTRÉS IoT
+00:28:14.914  =================================
+00:28:14.925  Frecuencia cardíaca: Sin latidos recientes
+00:28:14.926  Temperatura:         26.2 °C
+00:28:14.927  Estado de sensores:   AVISO
+00:28:14.928    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:14.940  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:28:14.942  Control: intervalos (ms): [637, 4363, 5020, 4980, 5000] nuevos: 1
+00:28:14.943  =================================
+00:28:14.970  DATOS:{"t_ms": 381749, "temp_c": 26.2, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [637, 4363, 5020, 4980, 5000], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:19.915  =================================
+00:28:19.916         MEDIDOR DE ESTRÉS IoT
+00:28:19.916  =================================
+00:28:19.918  Frecuencia cardíaca: Sin latidos recientes
+00:28:19.918  Temperatura:         26.4 °C
+00:28:19.929  Estado de sensores:   AVISO
+00:28:19.931    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:19.932  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:28:19.944  Control: intervalos (ms): [4363, 5020, 4980, 5000, 5000, 541] nuevos: 2
+00:28:19.945  =================================
+00:28:19.972  DATOS:{"t_ms": 386749, "temp_c": 26.4, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 64, "intervalos": [4363, 5020, 4980, 5000, 5000, 541], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:24.916  =================================
+00:28:24.916         MEDIDOR DE ESTRÉS IoT
+00:28:24.917  =================================
+00:28:24.918  Frecuencia cardíaca: Sin latidos recientes
+00:28:24.919  Temperatura:         26.6 °C
+00:28:24.930  Estado de sensores:   AVISO
+00:28:24.932    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:24.934  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:28:24.947  Control: intervalos (ms): [4980, 5000, 5000, 541, 4459, 3839] nuevos: 2
+00:28:24.948  =================================
+00:28:24.967  DATOS:{"t_ms": 391749, "temp_c": 26.6, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [4980, 5000, 5000, 541, 4459, 3839], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:29.911  =================================
+00:28:29.912         MEDIDOR DE ESTRÉS IoT
+00:28:29.913  =================================
+00:28:29.925  Frecuencia cardíaca: Calculando...
+00:28:29.926  Temperatura:         26.4 °C
+00:28:29.927  Estado de sensores:   OK
+00:28:29.929  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:28:29.941  Control: intervalos (ms): [541, 4459, 3839, 1161, 762, 3355] nuevos: 3
+00:28:29.942  =================================
+00:28:29.959  DATOS:{"t_ms": 396749, "temp_c": 26.4, "problemas": [], "muestras": 246, "pausa_max_ms": 64, "intervalos": [541, 4459, 3839, 1161, 762, 3355], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:28:34.910  =================================
+00:28:34.910         MEDIDOR DE ESTRÉS IoT
+00:28:34.921  =================================
+00:28:34.923  Frecuencia cardíaca: Sin latidos recientes
+00:28:34.924  Temperatura:         26.2 °C
+00:28:34.924  Estado de sensores:   AVISO
+00:28:34.936    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:28:34.938  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:28:34.940  Control: intervalos (ms): [3839, 1161, 762, 3355, 873, 1067] nuevos: 2
+00:28:34.941  =================================
+00:28:34.969  DATOS:{"t_ms": 401749, "temp_c": 26.2, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [3839, 1161, 762, 3355, 873, 1067], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:28:39.908  =================================
+00:28:39.919         MEDIDOR DE ESTRÉS IoT
+00:28:39.920  =================================
+00:28:39.921  Frecuencia cardíaca: Señal inestable
+00:28:39.921  Temperatura:         26.0 °C
+00:28:39.922  Estado de sensores:   AVISO
+00:28:39.934    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:28:39.936  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:28:39.949  Control: intervalos (ms): [1837, 622, 723, 362, 493, 362] nuevos: 7 irregulares: 5
+00:28:39.950  =================================
+00:28:39.966  DATOS:{"t_ms": 406749, "temp_c": 26.0, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:28:44.915  =================================
+00:28:44.916         MEDIDOR DE ESTRÉS IoT
+00:28:44.917  =================================
+00:28:44.918  Frecuencia cardíaca: Señal inestable
+00:28:44.930  Temperatura:         25.8 °C
+00:28:44.930  Estado de sensores:   AVISO
+00:28:44.932    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:28:44.934  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:28:44.947  Control: intervalos (ms): [361, 583, 353, 361, 521, 1045] nuevos: 9 irregulares: 4
+00:28:44.948  =================================
+00:28:44.964  DATOS:{"t_ms": 411749, "temp_c": 25.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:28:49.915  =================================
+00:28:49.916         MEDIDOR DE ESTRÉS IoT
+00:28:49.917  =================================
+00:28:49.918  Frecuencia cardíaca: Señal inestable
+00:28:49.929  Temperatura:         25.6 °C
+00:28:49.930  Estado de sensores:   AVISO
+00:28:49.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:28:49.932  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:28:49.946  Control: intervalos (ms): [1636, 401, 361, 462, 623, 1216] nuevos: 6 irregulares: 3
+00:28:49.947  =================================
+00:28:49.962  DATOS:{"t_ms": 416750, "temp_c": 25.6, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:28:54.909  =================================
+00:28:54.921         MEDIDOR DE ESTRÉS IoT
+00:28:54.922  =================================
+00:28:54.923  Frecuencia cardíaca: Señal inestable
+00:28:54.924  Temperatura:         25.4 °C
+00:28:54.925  Estado de sensores:   AVISO
+00:28:54.939    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:28:54.941  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:28:54.943  Control: intervalos (ms): [362, 361, 603, 1738, 402, 354] nuevos: 8 irregulares: 2
+00:28:54.944  =================================
+00:28:54.971  DATOS:{"t_ms": 421751, "temp_c": 25.4, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:28:59.913  =================================
+00:28:59.913         MEDIDOR DE ESTRÉS IoT
+00:28:59.924  =================================
+00:28:59.926  Frecuencia cardíaca: Señal inestable
+00:28:59.927  Temperatura:         25.9 °C
+00:28:59.928  Estado de sensores:   AVISO
+00:28:59.929    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:28:59.940  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:28:59.943  Control: intervalos (ms): [993, 622, 362, 375, 421, 461] nuevos: 9 irregulares: 2
+00:28:59.944  =================================
+00:28:59.972  DATOS:{"t_ms": 426751, "temp_c": 25.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:29:04.918  =================================
+00:29:04.919         MEDIDOR DE ESTRÉS IoT
+00:29:04.920  =================================
+00:29:04.920  Frecuencia cardíaca: Señal inestable
+00:29:04.921  Temperatura:         27.1 °C
+00:29:04.933  Estado de sensores:   AVISO
+00:29:04.934    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:29:04.936  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:29:04.949  Control: intervalos (ms): [562, 503, 872, 462, 663, 375] nuevos: 9 irregulares: 2
+00:29:04.950  =================================
+00:29:04.966  DATOS:{"t_ms": 431751, "temp_c": 27.1, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:29:09.914  ����������������������������������������������������������������=
+00:29:09.915         MEDIDOR DE ESTRÉS IoT
+00:29:09.915  =================================
+00:29:09.926  Frecuencia cardíaca: 119 BPM
+00:29:09.927  Temperatura:         27.3 °C
+00:29:09.928  Estado de sensores:   OK
+00:29:09.929  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:29:09.941  Control: intervalos (ms): [431, 501, 541, 523, 435, 361] nuevos: 9
+00:29:09.943  =================================
+00:29:09.958  DATOS:{"t_ms": 436751, "temp_c": 27.3, "problemas": [], "muestras": 246, "pausa_max_ms": 63, "intervalos": [431, 501, 541, 523, 435, 361], "bpm": 119, "estado_sensores": "OK", "bpm_texto": "119 BPM"}
+00:29:14.920  ����������������������������������������������������������������=
+00:29:14.921         MEDIDOR DE ESTRÉS IoT
+00:29:14.922  =================================
+00:29:14.923  Frecuencia cardíaca: Señal inestable
+00:29:14.923  Temperatura:         27.2 °C
+00:29:14.924  Estado de sensores:   AVISO
+00:29:14.936    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:29:14.937  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:29:14.939  Control: intervalos (ms): [504, 362, 502, 743, 394, 1705] nuevos: 8 irregulares: 3
+00:29:14.950  =================================
+00:29:14.967  DATOS:{"t_ms": 441751, "temp_c": 27.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:29:19.915  =================================
+00:29:19.916         MEDIDOR DE ESTRÉS IoT
+00:29:19.917  =================================
+00:29:19.918  Frecuencia cardíaca: Sin latidos recientes
+00:29:19.929  Temperatura:         27.1 °C
+00:29:19.929  Estado de sensores:   AVISO
+00:29:19.931    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:29:19.932  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:29:19.944  Control: intervalos (ms): [653, 2622] nuevos: 2
+00:29:19.945  =================================
+00:29:19.961  DATOS:{"t_ms": 446751, "temp_c": 27.1, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [653, 2622], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:29:24.916  =================================
+00:29:24.917         MEDIDOR DE ESTRÉS IoT
+00:29:24.918  =================================
+00:29:24.919  Frecuencia cardíaca: Señal inestable
+00:29:24.930  Temperatura:         26.9 °C
+00:29:24.931  Estado de sensores:   AVISO
+00:29:24.932    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:29:24.933  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:29:24.947  Control: intervalos (ms): [2622, 642, 543, 1799, 474, 502] nuevos: 5 irregulares: 2
+00:29:24.948  =================================
+00:29:24.965  DATOS:{"t_ms": 451752, "temp_c": 26.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:29:29.917  =================================
+00:29:29.918         MEDIDOR DE ESTRÉS IoT
+00:29:29.919  =================================
+00:29:29.920  Frecuencia cardíaca: Sin latidos recientes
+00:29:29.921  Temperatura:         26.8 °C
+00:29:29.933  Estado de sensores:   AVISO
+00:29:29.934    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:29:29.936  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:29:29.937  Control: intervalos (ms): [2738] nuevos: 1
+00:29:29.948  =================================
+00:29:29.965  DATOS:{"t_ms": 456753, "temp_c": 26.8, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [2738], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:29:34.914  =================================
+00:29:34.915         MEDIDOR DE ESTRÉS IoT
+00:29:34.916  =================================
+00:29:34.928  Frecuencia cardíaca: Sin latidos recientes
+00:29:34.929  Temperatura:         26.6 °C
+00:29:34.929  Estado de sensores:   AVISO
+00:29:34.930    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:29:34.943  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:29:34.944  Control: intervalos (ms): [2738, 4644, 1699] nuevos: 2
+00:29:34.945  =================================
+00:29:34.971  DATOS:{"t_ms": 461753, "temp_c": 26.6, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [2738, 4644, 1699], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:29:39.909  =================================
+00:29:39.921         MEDIDOR DE ESTRÉS IoT
+00:29:39.922  =================================
+00:29:39.923  Frecuencia cardíaca: Calculando...
+00:29:39.923  Temperatura:         26.5 °C
+00:29:39.924  Estado de sensores:   OK
+00:29:39.936  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:29:39.938  Control: intervalos (ms): [2738, 4644, 1699, 1099, 3677, 481] nuevos: 3
+00:29:39.939  =================================
+00:29:39.955  DATOS:{"t_ms": 466753, "temp_c": 26.5, "problemas": [], "muestras": 246, "pausa_max_ms": 63, "intervalos": [2738, 4644, 1699, 1099, 3677, 481], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:29:44.913  =================================
+00:29:44.914         MEDIDOR DE ESTRÉS IoT
+00:29:44.925  =================================
+00:29:44.926  Frecuencia cardíaca: 149 BPM
+00:29:44.927  Temperatura:         26.2 °C
+00:29:44.927  Estado de sensores:   OK
+00:29:44.928  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:29:44.941  Control: intervalos (ms): [1881, 361, 421, 401, 402, 393] nuevos: 8
+00:29:44.942  =================================
+00:29:44.957  DATOS:{"t_ms": 471753, "temp_c": 26.2, "problemas": [], "muestras": 245, "pausa_max_ms": 61, "intervalos": [1881, 361, 421, 401, 402, 393], "bpm": 149, "estado_sensores": "OK", "bpm_texto": "149 BPM"}
+00:29:49.914  =================================
+00:29:49.915         MEDIDOR DE ESTRÉS IoT
+00:29:49.916  =================================
+00:29:49.928  Frecuencia cardíaca: Señal inestable
+00:29:49.929  Temperatura:         26.2 °C
+00:29:49.930  Estado de sensores:   AVISO
+00:29:49.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:29:49.943  Muestras de pulso: 247 en 5 s | pausa máxima: 54 ms
+00:29:49.945  Control: intervalos (ms): [401, 402, 393, 415, 602, 1688] nuevos: 3 irregulares: 2
+00:29:49.946  =================================
+00:29:49.973  DATOS:{"t_ms": 476754, "temp_c": 26.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 247, "pausa_max_ms": 54, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:29:54.915  =================================
+00:29:54.915         MEDIDOR DE ESTRÉS IoT
+00:29:54.916  =================================
+00:29:54.928  Frecuencia cardíaca: Sin lectura válida (variación 1432)
+00:29:54.929  Temperatura:         26.0 °C
+00:29:54.930  Estado de sensores:   AVISO
+00:29:54.931    - Pulso: señal débil. Ajusta la posición del dedo
+00:29:54.943  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:29:54.944  =================================
+00:29:54.960  DATOS:{"t_ms": 481754, "temp_c": 26.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1432)"}
+00:29:59.918  =================================
+00:29:59.918         MEDIDOR DE ESTRÉS IoT
+00:29:59.919  =================================
+00:29:59.920  Frecuencia cardíaca: Calculando...
+00:29:59.921  Temperatura:         25.9 °C
+00:29:59.932  Estado de sensores:   OK
+00:29:59.934  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:29:59.936  Control: intervalos (ms): [1023, 795, 2861] nuevos: 3
+00:29:59.936  =================================
+00:29:59.952  DATOS:{"t_ms": 486754, "temp_c": 25.9, "problemas": [], "muestras": 246, "pausa_max_ms": 64, "intervalos": [1023, 795, 2861], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:30:04.910  =================================
+00:30:04.921         MEDIDOR DE ESTRÉS IoT
+00:30:04.923  =================================
+00:30:04.924  Frecuencia cardíaca: Señal inestable
+00:30:04.925  Temperatura:         25.8 °C
+00:30:04.926  Estado de sensores:   AVISO
+00:30:04.938    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:04.940  Muestras de pulso: 246 en 5 s | pausa máxima: 51 ms
+00:30:04.943  Control: intervalos (ms): [2861, 351, 503, 424, 942, 2837] nuevos: 5 irregulares: 4
+00:30:04.943  =================================
+00:30:04.970  DATOS:{"t_ms": 491754, "temp_c": 25.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 51, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:09.916  =================================
+00:30:09.917         MEDIDOR DE ESTRÉS IoT
+00:30:09.918  =================================
+00:30:09.919  Frecuencia cardíaca: Sin latidos recientes
+00:30:09.930  Temperatura:         25.7 °C
+00:30:09.931  Estado de sensores:   AVISO
+00:30:09.932    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:30:09.934  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:30:09.946  Control: intervalos (ms): [822] nuevos: 1
+00:30:09.947  =================================
+00:30:09.964  DATOS:{"t_ms": 496754, "temp_c": 25.7, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [822], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:30:14.917  =================================
+00:30:14.918         MEDIDOR DE ESTRÉS IoT
+00:30:14.918  =================================
+00:30:14.919  Frecuencia cardíaca: Calculando...
+00:30:14.920  Temperatura:         25.6 °C
+00:30:14.930  Estado de sensores:   OK
+00:30:14.932  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:30:14.933  Control: intervalos (ms): [822, 4268, 362, 2294, 1364] nuevos: 4
+00:30:14.934  =================================
+00:30:14.961  DATOS:{"t_ms": 501754, "temp_c": 25.6, "problemas": [], "muestras": 245, "pausa_max_ms": 60, "intervalos": [822, 4268, 362, 2294, 1364], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:30:19.917  =================================
+00:30:19.919         MEDIDOR DE ESTRÉS IoT
+00:30:19.920  =================================
+00:30:19.921  Frecuencia cardíaca: Sin lectura válida (variación 1184)
+00:30:19.932  Temperatura:         25.5 °C
+00:30:19.933  Estado de sensores:   AVISO
+00:30:19.935    - Pulso: señal débil. Ajusta la posición del dedo
+00:30:19.937  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:30:19.938  =================================
+00:30:19.967  DATOS:{"t_ms": 506754, "temp_c": 25.5, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1184)"}
+00:30:24.910  =================================
+00:30:24.921         MEDIDOR DE ESTRÉS IoT
+00:30:24.922  =================================
+00:30:24.923  Frecuencia cardíaca: Señal inestable
+00:30:24.923  Temperatura:         25.3 °C
+00:30:24.924  Estado de sensores:   AVISO
+00:30:24.936    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:24.938  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:30:24.950  Control: intervalos (ms): [637, 521, 401, 401, 1177, 1599] nuevos: 6 irregulares: 2
+00:30:24.951  =================================
+00:30:24.967  DATOS:{"t_ms": 511754, "temp_c": 25.3, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:29.913  =================================
+00:30:29.914         MEDIDOR DE ESTRÉS IoT
+00:30:29.914  =================================
+00:30:29.926  Frecuencia cardíaca: Sin latidos recientes
+00:30:29.926  Temperatura:         25.1 °C
+00:30:29.927  Estado de sensores:   AVISO
+00:30:29.928    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:30:29.940  Muestras de pulso: 246 en 5 s | pausa máxima: 74 ms
+00:30:29.941  Control: intervalos (ms): [1287, 2679] nuevos: 2
+00:30:29.942  =================================
+00:30:29.961  DATOS:{"t_ms": 516754, "temp_c": 25.1, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 74, "intervalos": [1287, 2679], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:30:34.911  =================================
+00:30:34.922         MEDIDOR DE ESTRÉS IoT
+00:30:34.923  =================================
+00:30:34.924  Frecuencia cardíaca: Señal inestable
+00:30:34.925  Temperatura:         24.9 °C
+00:30:34.926  Estado de sensores:   AVISO
+00:30:34.937    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:34.939  Muestras de pulso: 245 en 5 s | pausa máxima: 62 ms
+00:30:34.940  Control: intervalos (ms): [2679, 845, 1035, 422, 623, 1177] nuevos: 5 irregulares: 4
+00:30:34.951  =================================
+00:30:34.969  DATOS:{"t_ms": 521754, "temp_c": 24.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 62, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:39.916  =================================
+00:30:39.916         MEDIDOR DE ESTRÉS IoT
+00:30:39.917  =================================
+00:30:39.929  Frecuencia cardíaca: Señal inestable
+00:30:39.929  Temperatura:         24.8 °C
+00:30:39.930  Estado de sensores:   AVISO
+00:30:39.931    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:39.933  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:30:39.945  Control: intervalos (ms): [544, 1444, 937, 361, 561] nuevos: 5 irregulares: 3
+00:30:39.946  =================================
+00:30:39.963  DATOS:{"t_ms": 526755, "temp_c": 24.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:44.912  =================================
+00:30:44.913         MEDIDOR DE ESTRÉS IoT
+00:30:44.925  =================================
+00:30:44.926  Frecuencia cardíaca: Señal inestable
+00:30:44.927  Temperatura:         24.4 °C
+00:30:44.927  Estado de sensores:   AVISO
+00:30:44.939    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:44.941  Muestras de pulso: 245 en 5 s | pausa máxima: 70 ms
+00:30:44.943  Control: intervalos (ms): [702, 562, 362, 876, 944, 574] nuevos: 7 irregulares: 2
+00:30:44.943  =================================
+00:30:44.970  DATOS:{"t_ms": 531755, "temp_c": 24.4, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 70, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:49.916  =================================
+00:30:49.916         MEDIDOR DE ESTRÉS IoT
+00:30:49.917  =================================
+00:30:49.929  Frecuencia cardíaca: 166 BPM
+00:30:49.930  Temperatura:         24.2 °C
+00:30:49.930  Estado de sensores:   OK
+00:30:49.932  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:30:49.934  Control: intervalos (ms): [361, 382, 361, 352, 361, 361] nuevos: 9
+00:30:49.946  =================================
+00:30:49.961  DATOS:{"t_ms": 536755, "temp_c": 24.2, "problemas": [], "muestras": 246, "pausa_max_ms": 73, "intervalos": [361, 382, 361, 352, 361, 361], "bpm": 166, "estado_sensores": "OK", "bpm_texto": "166 BPM"}
+00:30:54.918  =================================
+00:30:54.919         MEDIDOR DE ESTRÉS IoT
+00:30:54.919  =================================
+00:30:54.920  Frecuencia cardíaca: Señal inestable
+00:30:54.921  Temperatura:         24.0 °C
+00:30:54.932  Estado de sensores:   AVISO
+00:30:54.934    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:54.935  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:30:54.948  Control: intervalos (ms): [362, 354, 1504, 677, 982, 837] nuevos: 7 irregulares: 4
+00:30:54.949  =================================
+00:30:54.965  DATOS:{"t_ms": 541755, "temp_c": 24.0, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:30:59.912  =================================
+00:30:59.912         MEDIDOR DE ESTRÉS IoT
+00:30:59.924  =================================
+00:30:59.925  Frecuencia cardíaca: Señal inestable
+00:30:59.926  Temperatura:         24.5 °C
+00:30:59.927  Estado de sensores:   AVISO
+00:30:59.929    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:30:59.941  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:30:59.943  Control: intervalos (ms): [1287, 1123, 883, 353, 621] nuevos: 5 irregulares: 4
+00:30:59.944  =================================
+00:30:59.962  DATOS:{"t_ms": 546755, "temp_c": 24.5, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:31:04.916  =================================
+00:31:04.917         MEDIDOR DE ESTRÉS IoT
+00:31:04.917  =================================
+00:31:04.918  Frecuencia cardíaca: 57 BPM
+00:31:04.929  Temperatura:         26.0 °C
+00:31:04.930  Estado de sensores:   OK
+00:31:04.932  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:31:04.935  Control: intervalos (ms): [927, 521, 1198, 1043] nuevos: 4
+00:31:04.936  =================================
+00:31:04.951  DATOS:{"t_ms": 551755, "temp_c": 26.0, "problemas": [], "muestras": 245, "pausa_max_ms": 71, "intervalos": [927, 521, 1198, 1043], "bpm": 57, "estado_sensores": "OK", "bpm_texto": "57 BPM"}
+00:31:09.910  =================================
+00:31:09.922         MEDIDOR DE ESTRÉS IoT
+00:31:09.923  =================================
+00:31:09.924  Frecuencia cardíaca: 50 BPM
+00:31:09.925  Temperatura:         26.6 °C
+00:31:09.925  Estado de sensores:   OK
+00:31:09.926  Muestras de pulso: 247 en 5 s | pausa máxima: 52 ms
+00:31:09.939  Control: intervalos (ms): [1198, 1043, 1331, 1648, 942, 1437] nuevos: 4
+00:31:09.940  =================================
+00:31:09.956  DATOS:{"t_ms": 556755, "temp_c": 26.6, "problemas": [], "muestras": 247, "pausa_max_ms": 52, "intervalos": [1198, 1043, 1331, 1648, 942, 1437], "bpm": 50, "estado_sensores": "OK", "bpm_texto": "50 BPM"}
+00:31:14.914  =================================
+00:31:14.915         MEDIDOR DE ESTRÉS IoT
+00:31:14.915  =================================
+00:31:14.927  Frecuencia cardíaca: Señal inestable
+00:31:14.927  Temperatura:         26.9 °C
+00:31:14.928  Estado de sensores:   AVISO
+00:31:14.929    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:31:14.940  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:31:14.942  Control: intervalos (ms): [802, 501, 677, 1183, 442, 375] nuevos: 8 irregulares: 4
+00:31:14.943  =================================
+00:31:14.969  DATOS:{"t_ms": 561755, "temp_c": 26.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:31:19.914  =================================
+00:31:19.915         MEDIDOR DE ESTRÉS IoT
+00:31:19.915  =================================
+00:31:19.926  Frecuencia cardíaca: Calculando...
+00:31:19.927  Temperatura:         26.9 °C
+00:31:19.928  Estado de sensores:   OK
+00:31:19.929  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:31:19.940  Control: intervalos (ms): [2070, 1536, 441, 382] nuevos: 4
+00:31:19.941  =================================
+00:31:19.956  DATOS:{"t_ms": 566756, "temp_c": 26.9, "problemas": [], "muestras": 246, "pausa_max_ms": 73, "intervalos": [2070, 1536, 441, 382], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:31:24.910  =================================
+00:31:24.921         MEDIDOR DE ESTRÉS IoT
+00:31:24.922  =================================
+00:31:24.923  Frecuencia cardíaca: Sin lectura válida (variación 1420)
+00:31:24.924  Temperatura:         26.8 °C
+00:31:24.924  Estado de sensores:   AVISO
+00:31:24.936    - Pulso: señal débil. Ajusta la posición del dedo
+00:31:24.937  Muestras de pulso: 245 en 5 s | pausa máxima: 60 ms
+00:31:24.938  =================================
+00:31:24.964  DATOS:{"t_ms": 571757, "temp_c": 26.8, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 60, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1420)"}
+00:31:29.914  =================================
+00:31:29.915         MEDIDOR DE ESTRÉS IoT
+00:31:29.916  =================================
+00:31:29.927  Frecuencia cardíaca: Sin latidos recientes
+00:31:29.928  Temperatura:         26.8 °C
+00:31:29.928  Estado de sensores:   AVISO
+00:31:29.929    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:31:29.941  Muestras de pulso: 247 en 5 s | pausa máxima: 64 ms
+00:31:29.942  Control: intervalos (ms): [3622] nuevos: 1
+00:31:29.943  =================================
+00:31:29.968  DATOS:{"t_ms": 576757, "temp_c": 26.8, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 247, "pausa_max_ms": 64, "intervalos": [3622], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:31:34.912  =================================
+00:31:34.913         MEDIDOR DE ESTRÉS IoT
+00:31:34.925  =================================
+00:31:34.926  Frecuencia cardíaca: Sin lectura válida (variación 1400)
+00:31:34.926  Temperatura:         26.8 °C
+00:31:34.927  Estado de sensores:   AVISO
+00:31:34.938    - Pulso: señal débil. Ajusta la posición del dedo
+00:31:34.940  Muestras de pulso: 245 en 5 s | pausa máxima: 65 ms
+00:31:34.940  =================================
+00:31:34.966  DATOS:{"t_ms": 581757, "temp_c": 26.8, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 65, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1400)"}
+00:31:39.917  =================================
+00:31:39.917         MEDIDOR DE ESTRÉS IoT
+00:31:39.918  =================================
+00:31:39.930  Frecuencia cardíaca: Sin lectura válida (variación 1300)
+00:31:39.930  Temperatura:         26.8 °C
+00:31:39.931  Estado de sensores:   AVISO
+00:31:39.932    - Pulso: señal débil. Ajusta la posición del dedo
+00:31:39.944  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:31:39.945  =================================
+00:31:39.961  DATOS:{"t_ms": 586757, "temp_c": 26.8, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1300)"}
+00:31:44.912  =================================
+00:31:44.913         MEDIDOR DE ESTRÉS IoT
+00:31:44.924  =================================
+00:31:44.925  Frecuencia cardíaca: Sin latidos recientes
+00:31:44.925  Temperatura:         26.8 °C
+00:31:44.926  Estado de sensores:   AVISO
+00:31:44.937    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:31:44.939  Muestras de pulso: 246 en 5 s | pausa máxima: 60 ms
+00:31:44.940  Control: intervalos (ms): [422] nuevos: 1
+00:31:44.940  =================================
+00:31:44.967  DATOS:{"t_ms": 591757, "temp_c": 26.8, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 246, "pausa_max_ms": 60, "intervalos": [422], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:31:49.913  =================================
+00:31:49.913         MEDIDOR DE ESTRÉS IoT
+00:31:49.924  =================================
+00:31:49.925  Frecuencia cardíaca: Señal inestable
+00:31:49.926  Temperatura:         26.9 °C
+00:31:49.926  Estado de sensores:   AVISO
+00:31:49.938    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:31:49.939  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:31:49.941  Control: intervalos (ms): [422, 4578, 2339, 1278, 401, 822] nuevos: 5 irregulares: 5
+00:31:49.952  =================================
+00:31:49.967  DATOS:{"t_ms": 596757, "temp_c": 26.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 64, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:31:54.917  =================================
+00:31:54.918         MEDIDOR DE ESTRÉS IoT
+00:31:54.919  =================================
+00:31:54.920  Frecuencia cardíaca: Sin lectura válida (variación 1328)
+00:31:54.931  Temperatura:         26.8 °C
+00:31:54.932  Estado de sensores:   AVISO
+00:31:54.933    - Pulso: señal débil. Ajusta la posición del dedo
+00:31:54.934  Muestras de pulso: 246 en 5 s | pausa máxima: 70 ms
+00:31:54.945  =================================
+00:31:54.960  DATOS:{"t_ms": 601757, "temp_c": 26.8, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 70, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1328)"}
+00:31:59.916  =================================
+00:31:59.916         MEDIDOR DE ESTRÉS IoT
+00:31:59.917  =================================
+00:31:59.918  Frecuencia cardíaca: Calculando...
+00:31:59.929  Temperatura:         26.6 °C
+00:31:59.930  Estado de sensores:   OK
+00:31:59.931  Muestras de pulso: 246 en 5 s | pausa máxima: 57 ms
+00:31:59.932  Control: intervalos (ms): [1596, 441, 2221] nuevos: 3
+00:31:59.943  =================================
+00:31:59.957  DATOS:{"t_ms": 606757, "temp_c": 26.6, "problemas": [], "muestras": 246, "pausa_max_ms": 57, "intervalos": [1596, 441, 2221], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:32:04.911  =================================
+00:32:04.912         MEDIDOR DE ESTRÉS IoT
+00:32:04.923  =================================
+00:32:04.924  Frecuencia cardíaca: Señal inestable
+00:32:04.925  Temperatura:         26.4 °C
+00:32:04.925  Estado de sensores:   AVISO
+00:32:04.936    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:04.938  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:32:04.949  Control: intervalos (ms): [1117, 582, 917, 702, 823, 362] nuevos: 7 irregulares: 3
+00:32:04.950  =================================
+00:32:04.965  DATOS:{"t_ms": 611757, "temp_c": 26.4, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:09.914  =================================
+00:32:09.914         MEDIDOR DE ESTRÉS IoT
+00:32:09.915  =================================
+00:32:09.926  Frecuencia cardíaca: Señal inestable
+00:32:09.927  Temperatura:         26.2 °C
+00:32:09.927  Estado de sensores:   AVISO
+00:32:09.939    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:09.940  Muestras de pulso: 246 en 5 s | pausa máxima: 74 ms
+00:32:09.942  Control: intervalos (ms): [702, 926, 361, 822, 1417] nuevos: 5 irregulares: 2
+00:32:09.953  =================================
+00:32:09.968  DATOS:{"t_ms": 616757, "temp_c": 26.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 74, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:14.913  =================================
+00:32:14.914         MEDIDOR DE ESTRÉS IoT
+00:32:14.925  =================================
+00:32:14.925  Frecuencia cardíaca: Señal inestable
+00:32:14.926  Temperatura:         25.9 °C
+00:32:14.926  Estado de sensores:   AVISO
+00:32:14.939    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:14.940  Muestras de pulso: 245 en 5 s | pausa máxima: 70 ms
+00:32:14.941  Control: intervalos (ms): [1007, 662, 482, 937, 461, 642] nuevos: 6 irregulares: 4
+00:32:14.953  =================================
+00:32:14.968  DATOS:{"t_ms": 621757, "temp_c": 25.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 70, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:19.913  =================================
+00:32:19.914         MEDIDOR DE ESTRÉS IoT
+00:32:19.915  =================================
+00:32:19.927  Frecuencia cardíaca: Señal inestable
+00:32:19.928  Temperatura:         25.8 °C
+00:32:19.928  Estado de sensores:   AVISO
+00:32:19.929    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:19.941  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:32:19.942  Control: intervalos (ms): [1065, 362, 983, 1276, 1003] nuevos: 5 irregulares: 2
+00:32:19.943  =================================
+00:32:19.968  DATOS:{"t_ms": 626757, "temp_c": 25.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:24.908  =================================
+00:32:24.919         MEDIDOR DE ESTRÉS IoT
+00:32:24.920  =================================
+00:32:24.920  Frecuencia cardíaca: Calculando...
+00:32:24.921  Temperatura:         25.4 °C
+00:32:24.921  Estado de sensores:   OK
+00:32:24.933  Muestras de pulso: 245 en 5 s | pausa máxima: 70 ms
+00:32:24.934  Control: intervalos (ms): [1729, 1217, 882] nuevos: 3
+00:32:24.935  =================================
+00:32:24.949  DATOS:{"t_ms": 631757, "temp_c": 25.4, "problemas": [], "muestras": 245, "pausa_max_ms": 70, "intervalos": [1729, 1217, 882], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:32:29.913  =================================
+00:32:29.913         MEDIDOR DE ESTRÉS IoT
+00:32:29.924  =================================
+00:32:29.925  Frecuencia cardíaca: Señal inestable
+00:32:29.926  Temperatura:         25.2 °C
+00:32:29.926  Estado de sensores:   AVISO
+00:32:29.938    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:29.939  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:32:29.941  Control: intervalos (ms): [522, 582, 532, 863, 775, 361] nuevos: 8 irregulares: 3
+00:32:29.952  =================================
+00:32:29.966  DATOS:{"t_ms": 636757, "temp_c": 25.2, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 64, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:34.921  ����������������������������������������������������������������=
+00:32:34.921         MEDIDOR DE ESTRÉS IoT
+00:32:34.922  =================================
+00:32:34.923  Frecuencia cardíaca: Señal inestable
+00:32:34.924  Temperatura:         24.9 °C
+00:32:34.924  Estado de sensores:   AVISO
+00:32:34.935    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:34.936  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:32:34.949  Control: intervalos (ms): [462, 586, 581, 1498, 1224, 355] nuevos: 6 irregulares: 3
+00:32:34.950  =================================
+00:32:34.966  DATOS:{"t_ms": 641757, "temp_c": 24.9, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:39.912  =================================
+00:32:39.923         MEDIDOR DE ESTRÉS IoT
+00:32:39.923  =================================
+00:32:39.924  Frecuencia cardíaca: Señal inestable
+00:32:39.925  Temperatura:         24.8 °C
+00:32:39.925  Estado de sensores:   AVISO
+00:32:39.937    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:32:39.938  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:32:39.950  Control: intervalos (ms): [362, 541, 362, 1144, 472, 802] nuevos: 7 irregulares: 4
+00:32:39.951  =================================
+00:32:39.966  DATOS:{"t_ms": 646757, "temp_c": 24.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 73, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:32:44.912  =================================
+00:32:44.913         MEDIDOR DE ESTRÉS IoT
+00:32:44.923  =================================
+00:32:44.924  Frecuencia cardíaca: 148 BPM
+00:32:44.925  Temperatura:         24.6 °C
+00:32:44.925  Estado de sensores:   OK
+00:32:44.926  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:32:44.939  Control: intervalos (ms): [405, 361, 361, 462, 1737, 482] nuevos: 7
+00:32:44.939  =================================
+00:32:44.954  DATOS:{"t_ms": 651757, "temp_c": 24.6, "problemas": [], "muestras": 245, "pausa_max_ms": 71, "intervalos": [405, 361, 361, 462, 1737, 482], "bpm": 148, "estado_sensores": "OK", "bpm_texto": "148 BPM"}
+00:32:49.911  =================================
+00:32:49.911         MEDIDOR DE ESTRÉS IoT
+00:32:49.923  =================================
+00:32:49.924  Frecuencia cardíaca: Calculando...
+00:32:49.925  Temperatura:         24.6 °C
+00:32:49.925  Estado de sensores:   OK
+00:32:49.927  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:32:49.939  Control: intervalos (ms): [1737, 482, 840, 1545, 413, 1959] nuevos: 4
+00:32:49.940  =================================
+00:32:49.955  DATOS:{"t_ms": 656757, "temp_c": 24.6, "problemas": [], "muestras": 246, "pausa_max_ms": 64, "intervalos": [1737, 482, 840, 1545, 413, 1959], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:32:54.910  =================================
+00:32:54.911         MEDIDOR DE ESTRÉS IoT
+00:32:54.922  =================================
+00:32:54.923  Frecuencia cardíaca: Calculando...
+00:32:54.924  Temperatura:         24.4 °C
+00:32:54.924  Estado de sensores:   OK
+00:32:54.925  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:32:54.937  Control: intervalos (ms): [1545, 413, 1959, 1063, 3257, 1399] nuevos: 3
+00:32:54.938  =================================
+00:32:54.952  DATOS:{"t_ms": 661757, "temp_c": 24.4, "problemas": [], "muestras": 245, "pausa_max_ms": 61, "intervalos": [1545, 413, 1959, 1063, 3257, 1399], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:32:59.912  =================================
+00:32:59.913         MEDIDOR DE ESTRÉS IoT
+00:32:59.914  =================================
+00:32:59.916  Frecuencia cardíaca: Calculando...
+00:32:59.927  Temperatura:         24.2 °C
+00:32:59.930  Estado de sensores:   OK
+00:32:59.935  Muestras de pulso: 246 en 5 s | pausa máxima: 64 ms
+00:32:59.938  Control: intervalos (ms): [1063, 3257, 1399, 364, 1576, 1926] nuevos: 3
+00:32:59.940  =================================
+00:32:59.959  DATOS:{"t_ms": 666757, "temp_c": 24.2, "problemas": [], "muestras": 246, "pausa_max_ms": 64, "intervalos": [1063, 3257, 1399, 364, 1576, 1926], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:33:04.911  ����������������������������������������������������������������=
+00:33:04.913         MEDIDOR DE ESTRÉS IoT
+00:33:04.914  =================================
+00:33:04.917  Frecuencia cardíaca: Sin lectura válida (variación 1452)
+00:33:04.929  Temperatura:         23.9 °C
+00:33:04.931  Estado de sensores:   AVISO
+00:33:04.933    - Pulso: señal débil. Ajusta la posición del dedo
+00:33:04.934  Muestras de pulso: 245 en 5 s | pausa máxima: 61 ms
+00:33:04.935  =================================
+00:33:04.966  DATOS:{"t_ms": 671757, "temp_c": 23.9, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 245, "pausa_max_ms": 61, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1452)"}
+00:33:09.917  ����������������������������������������������������������������=
+00:33:09.917         MEDIDOR DE ESTRÉS IoT
+00:33:09.918  =================================
+00:33:09.919  Frecuencia cardíaca: Señal inestable
+00:33:09.920  Temperatura:         23.8 °C
+00:33:09.930  Estado de sensores:   AVISO
+00:33:09.932    - Pulso: latidos irregulares. Mantén el dedo quieto
+00:33:09.934  Muestras de pulso: 246 en 5 s | pausa máxima: 63 ms
+00:33:09.946  Control: intervalos (ms): [962, 1356, 541, 998] nuevos: 4 irregulares: 2
+00:33:09.947  =================================
+00:33:09.963  DATOS:{"t_ms": 676757, "temp_c": 23.8, "problemas": ["Pulso: latidos irregulares. Mantén el dedo quieto"], "muestras": 246, "pausa_max_ms": 63, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Señal inestable"}
+00:33:14.913  =================================
+00:33:14.914         MEDIDOR DE ESTRÉS IoT
+00:33:14.915  =================================
+00:33:14.917  Frecuencia cardíaca: Sin latidos recientes
+00:33:14.928  Temperatura:         23.5 °C
+00:33:14.929  Estado de sensores:   AVISO
+00:33:14.931    - Pulso: no llegaron latidos nuevos. Revisa el dedo
+00:33:14.933  Muestras de pulso: 245 en 5 s | pausa máxima: 71 ms
+00:33:14.934  Control: intervalos (ms): [586] nuevos: 1
+00:33:14.945  =================================
+00:33:14.960  DATOS:{"t_ms": 681757, "temp_c": 23.5, "problemas": ["Pulso: no llegaron latidos nuevos. Revisa el dedo"], "muestras": 245, "pausa_max_ms": 71, "intervalos": [586], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin latidos recientes"}
+00:33:19.911  =================================
+00:33:19.912         MEDIDOR DE ESTRÉS IoT
+00:33:19.912  =================================
+00:33:19.923  Frecuencia cardíaca: Calculando...
+00:33:19.924  Temperatura:         23.4 °C
+00:33:19.924  Estado de sensores:   OK
+00:33:19.925  Muestras de pulso: 246 en 5 s | pausa máxima: 73 ms
+00:33:19.937  Control: intervalos (ms): [586, 4414, 3373, 353, 1042] nuevos: 4
+00:33:19.938  =================================
+00:33:19.953  DATOS:{"t_ms": 686757, "temp_c": 23.4, "problemas": [], "muestras": 246, "pausa_max_ms": 73, "intervalos": [586, 4414, 3373, 353, 1042], "bpm": null, "estado_sensores": "OK", "bpm_texto": "Calculando..."}
+00:33:24.912  =================================
+00:33:24.912         MEDIDOR DE ESTRÉS IoT
+00:33:24.913  =================================
+00:33:24.925  Frecuencia cardíaca: Sin lectura válida (variación 1404)
+00:33:24.926  Temperatura:         23.1 °C
+00:33:24.926  Estado de sensores:   AVISO
+00:33:24.927    - Pulso: señal débil. Ajusta la posición del dedo
+00:33:24.939  Muestras de pulso: 246 en 5 s | pausa máxima: 62 ms
+00:33:24.939  =================================
+00:33:24.955  DATOS:{"t_ms": 691757, "temp_c": 23.1, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 62, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1404)"}
+00:33:29.908  =================================
+00:33:29.910         MEDIDOR DE ESTRÉS IoT
+00:33:29.921  =================================
+00:33:29.923  Frecuencia cardíaca: Sin lectura válida (variación 1164)
+00:33:29.923  Temperatura:         23.0 °C
+00:33:29.924  Estado de sensores:   AVISO
+00:33:29.925    - Pulso: señal débil. Ajusta la posición del dedo
+00:33:29.938  Muestras de pulso: 246 en 5 s | pausa máxima: 58 ms
+00:33:29.938  =================================
+00:33:29.955  DATOS:{"t_ms": 696757, "temp_c": 23.0, "problemas": ["Pulso: señal débil. Ajusta la posición del dedo"], "muestras": 246, "pausa_max_ms": 58, "intervalos": [], "bpm": null, "estado_sensores": "AVISO", "bpm_texto": "Sin lectura válida (variación 1164)"}

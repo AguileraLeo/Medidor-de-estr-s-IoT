@@ -1,0 +1,35 @@
+Prueba: CONTROL del Pulse Sensor en el DEDO (tras 0 BPM en integracion LED 17:21 y en 3 pruebas de muneca)
+Programa: esp32-micropython/pruebas/prueba_bpm.py sin modificar (sha256 ab58dd85...19f8c9, mismo que 16:05; GPIO34, UMBRAL=400, RANGO_MINIMO=1500), mpremote run
+LED: prueba_bpm.py no usa GPIO18/19/21. Dashboard no ejecutado.
+Ventana PC: contador 00-60 s, pitidos en 00 (inicio), 05 (contar), 35 (detener), 60 (fin)
+Limitaciones: prueba_bpm.py solo imprime la variacion en lecturas NO validas y no informa la pausa maxima
+Inicio tras el 'listo' del participante: 2026-11-28 19:20:20
+
+19:20:22  t=  0.0s  Prueba de BPM iniciada. Coloca el dedo en el sensor. Ctrl+C para detener.
+19:20:27  t=  5.0s  BPM: 68  (intervalos usados: 5 )
+19:20:32  t= 10.0s  BPM: 84  (intervalos usados: 6 )
+19:20:37  t= 15.0s  BPM: 79  (intervalos usados: 6 )
+19:20:42  t= 20.0s  BPM: 81  (intervalos usados: 6 )
+19:20:47  t= 25.0s  BPM: 92  (intervalos usados: 6 )
+19:20:52  t= 30.0s  BPM: 84  (intervalos usados: 6 )
+19:20:57  t= 35.0s  BPM: 82  (intervalos usados: 6 )
+19:21:02  t= 40.0s  BPM: 89  (intervalos usados: 6 )
+19:21:07  t= 45.0s  BPM: 98  (intervalos usados: 6 )
+19:21:12  t= 50.0s  BPM: 89  (intervalos usados: 6 )
+19:21:17  t= 55.0s  BPM: 81  (intervalos usados: 6 )
+19:21:22  t= 60.0s  BPM: 84  (intervalos usados: 6 )
+Fin: 2026-11-28 19:21:24
+Tras la prueba: GPIO18/19/21 = 0 0 0
+
+--- Resumen ---
+Conteo manual (el participante, t=5 a 35 s, sin mover el dedo): 42 latidos x 2 = 84 BPM
+Paneles con BPM valido: 12 / 12 | Errores: ninguno
+Todos los BPM: 68, 84, 79, 81, 92, 84, 82, 89, 98, 89, 81, 84 -> min 68, max 98, promedio 84,25
+Ventana del conteo (informes t=10-35): 84, 79, 81, 92, 84, 82 -> promedio 83,7
+Diferencia con el conteo: -0,3 BPM (-0,4 %) -> dentro del criterio de +-5 BPM
+Variacion de senal: >= 1500 en las 12 ventanas (prueba_bpm.py no imprime el valor exacto en lecturas validas)
+Calidad de senal: valida en los 12 paneles
+Pausa maxima: no disponible (prueba_bpm.py no la informa)
+LED: no usados por el programa; verificado GPIO18/19/21 = 0 0 0 al final
+Conclusion: el Pulse Sensor y su cableado FUNCIONAN. Las 3 pruebas fallidas en la muneca se deben a la posicion/sujecion en la muneca, no al sensor.
+La integracion con LED en el dedo de las 17:21 (0/12, variacion 760-1288) probablemente fallo porque el dedo no estaba puesto al iniciar (se inicio sin esperar el "listo").

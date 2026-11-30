@@ -1,0 +1,1 @@
+13:42:05.665  [APP] app_monitoreo.py | origen=esp32 | datos=<proyecto>\registros_participantes | prueba inicial 60 s | programa ESP32=esp32-micropython\pruebas\prueba_dashboard_vivo.py (sin nombres de participantes en este registro)

@@ -1,0 +1,27 @@
+Prueba: primera prueba fisica LED rojo, montaje reorganizado
+Montaje (confirmado por el participante): GPIO21->H53; 330 ohm G53-G55; anodo F55; catodo F56 -> G56 -> C20 (GND); GND ESP32->A20, puente B20-A10
+Programa: esp32-micropython/pruebas/prueba_led_rojo_gpio21.py (nuevo, estructura de prueba_led_amarillo_gpio19.py), mpremote run
+GPIO18 (verde) y GPIO19 (amarillo) no activados; GPIO27/34/33 no usados
+Aviso: 3 pitidos del PC antes de iniciar
+Inicio: 2026-11-28 17:16:27
+
+17:16:27  Prueba LED rojo iniciada (GPIO 21), 5 ciclos de 1 s encendido / 1 s apagado
+17:16:27  Ciclo 1 de 5 : ENCENDIDO
+17:16:28  Ciclo 1 de 5 : apagado
+17:16:29  Ciclo 2 de 5 : ENCENDIDO
+17:16:30  Ciclo 2 de 5 : apagado
+17:16:31  Ciclo 3 de 5 : ENCENDIDO
+17:16:32  Ciclo 3 de 5 : apagado
+17:16:33  Ciclo 4 de 5 : ENCENDIDO
+17:16:34  Ciclo 4 de 5 : apagado
+17:16:35  Ciclo 5 de 5 : ENCENDIDO
+17:16:36  Ciclo 5 de 5 : apagado
+17:16:37  Prueba terminada. GPIO 21 en estado: 0 (0 = apagado)
+codigo de salida mpremote: 0
+Fin: 2026-11-28 17:16:37
+
+Confirmacion visual del participante: "si, todo ok" -> 5 parpadeos, brillo correcto, apagado al final, LED verde y amarillo apagados durante la prueba.
+
+--- Resultado ---
+Programa: 1/1 ejecucion sin errores, 5 ciclos registrados, GPIO21 final = 0.
+LED rojo en GPIO21: COMPROBADO.
